@@ -1,0 +1,22 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "rules": {
+        "catalog": "off"
+    },
+    "workspaces": {
+        ".": {
+            "ignoreDependencies": ["lint-staged"]
+        },
+        "client": {
+            "entry": ["src/routes/**/*.{ts,tsx}"],
+            "project": ["src/**/*.{ts,tsx,css}"]
+        },
+        "server": {
+            "entry": ["src/scripts/*.ts"],
+            "project": ["src/**/*.ts"]
+        },
+        "packages/shared": {
+            "project": ["src/**/*.ts"]
+        }
+    }
+}
