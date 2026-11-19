@@ -30,7 +30,7 @@ export const useCreateRoom = ({ onOpenChange }: UseCreateRoomOptions) => {
 
     const { mutate: submitCreateRoom, isPending } = useMutation({
         mutationFn: createRoom,
-        async onSuccess(_1, _2, _3, context) {
+        onSuccess: async (_1, _2, _3, context) => {
             await Promise.all([
                 context.client.invalidateQueries({ queryKey: roomQueries.lists() }),
                 context.client.invalidateQueries({ queryKey: bookingCalendarQueries.all() }),

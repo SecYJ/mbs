@@ -22,7 +22,7 @@ const auth = createAuth(memoryAdapter({ user: [], session: [], account: [], veri
 
 type Actor = { id: string; headers: Headers };
 
-async function createAccount(name: string, role: string): Promise<Actor> {
+const createAccount = async (name: string, role: string) => {
     const context = await auth.$context;
     const email = `${name}@example.test`;
     const user = await context.internalAdapter.createUser({ email, name, role, emailVerified: true });
@@ -41,14 +41,14 @@ async function createAccount(name: string, role: string): Promise<Actor> {
         .join("; ");
 
     return { id: user.id, headers: new Headers({ cookie }) };
-}
+};
 
-async function roleOf(actor: Actor) {
+const roleOf = async (actor: Actor) => {
     const context = await auth.$context;
     const user = await context.internalAdapter.findUserById(actor.id);
 
     return (user as { role?: string } | null)?.role;
-}
+};
 
 const forbidden = { statusCode: 403 };
 

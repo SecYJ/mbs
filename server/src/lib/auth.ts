@@ -10,7 +10,7 @@ import { adminAuthGuard, adminAuthRoles } from "#app/middleware/admin-auth";
 
 const RESET_PASSWORD_TOKEN_EXPIRES_IN_SECONDS = 60 * 60;
 const RESET_PASSWORD_TOKEN_EXPIRES_IN_MINUTES = RESET_PASSWORD_TOKEN_EXPIRES_IN_SECONDS / 60;
-function buildResetEmail(resetUrl: string) {
+const buildResetEmail = (resetUrl: string) => {
     const text = [
         "We received a request to re-key your Meridian suite.",
         "",
@@ -81,13 +81,13 @@ function buildResetEmail(resetUrl: string) {
     `;
 
     return { text, html };
-}
+};
 
 const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 const fromAddress = env.RESEND_FROM_EMAIL ?? "Meridian <onboarding@resend.dev>";
 
 // The database is a parameter so tests can run the real configuration against an in-memory adapter.
-export function createAuth(database: BetterAuthOptions["database"]) {
+export const createAuth = (database: BetterAuthOptions["database"]) => {
     return betterAuth({
         baseURL: env.SERVER_ORIGIN,
         basePath: `/api/${env.API_VERSION}/auth/`,
@@ -118,7 +118,7 @@ export function createAuth(database: BetterAuthOptions["database"]) {
             enabled: true,
             resetPasswordTokenExpiresIn: RESET_PASSWORD_TOKEN_EXPIRES_IN_SECONDS,
             revokeSessionsOnPasswordReset: true,
-            async sendResetPassword({ user, token }) {
+            sendResetPassword: async ({ user, token }) => {
                 // The link points at the client app, which reads `token` and posts the new password to Better Auth.
                 // Never log this URL or the token.
                 const resetUrl = `${env.CLIENT_ORIGIN}/reset-password?token=${encodeURIComponent(token)}`;
@@ -168,7 +168,7 @@ export function createAuth(database: BetterAuthOptions["database"]) {
             }),
         ],
     });
-}
+};
 
 export const auth = createAuth(
     drizzleAdapter(db, {

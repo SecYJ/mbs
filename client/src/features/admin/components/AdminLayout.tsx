@@ -37,7 +37,7 @@ export const AdminLayout = () => {
         <div className="admin-shell flex h-dvh">
             <aside
                 data-collapsed={collapsed ? "" : undefined}
-                className="group sticky top-0 bottom-0 z-30 grid flex-none grid-rows-[auto_1fr_auto] overflow-hidden border-r border-(--a-border-hover) bg-(--a-surface-0) transition-[width] duration-300 ease-in-out"
+                className="group sticky inset-y-0 z-30 grid flex-none grid-rows-[auto_1fr_auto] overflow-hidden border-r border-(--a-border-hover) bg-(--a-surface-0) transition-[width] duration-300 ease-in-out"
                 style={{ width: sidebarWidth }}
             >
                 <AdminSidebarBrand collapsed={collapsed} sidebarToggle={sidebarToggle} />
@@ -60,7 +60,7 @@ const AdminSidebarToggle = ({ collapsed, onToggle }: { collapsed: boolean; onTog
         type="button"
         aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         onClick={onToggle}
-        className="admin-sidebar-collapse-btn flex size-7 shrink-0 items-center justify-center rounded-md text-(--a-text-muted) transition-colors hover:bg-(--a-surface-2) hover:text-(--a-text)"
+        className="flex size-7 shrink-0 items-center justify-center rounded-md text-(--a-text-muted) transition-colors hover:bg-(--a-surface-2) hover:text-(--a-text)"
     >
         {collapsed ? (
             <ChevronsRight className="size-4.5" strokeWidth={1.8} />

@@ -3,13 +3,13 @@ import { and, eq, sql } from "drizzle-orm";
 
 import { db, pool } from "./db.ts";
 
-async function findRoom(name: string) {
+const findRoom = async (name: string) => {
     const [row] = await db.select().from(rooms).where(eq(rooms.name, name));
     if (!row) throw new Error(`Room not found: ${name}`);
     return row;
-}
+};
 
-async function findEquipment(brand: string, model: string) {
+const findEquipment = async (brand: string, model: string) => {
     const rows = await db
         .select()
         .from(equipment)
@@ -17,7 +17,7 @@ async function findEquipment(brand: string, model: string) {
     if (rows.length === 0) throw new Error(`Equipment not found: ${brand} ${model}`);
     if (rows.length > 1) throw new Error(`Equipment lookup is ambiguous: ${brand} ${model}`);
     return rows[0];
-}
+};
 
 type Assignment = {
     roomName: string;

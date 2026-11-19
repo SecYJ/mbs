@@ -5,7 +5,7 @@ import {
     markNotificationAsRead,
 } from "#app/modules/notification/notification.repo";
 
-export async function getNotificationsService(userId: string, filter?: "unread") {
+export const getNotificationsService = async (userId: string, filter?: "unread") => {
     const [notifications, counts] = await Promise.all([
         getNotifications(userId, filter),
         getNotificationCounts(userId),
@@ -26,12 +26,12 @@ export async function getNotificationsService(userId: string, filter?: "unread")
         })),
         ...counts,
     };
-}
+};
 
-export async function markAllNotificationsAsReadService(userId: string) {
+export const markAllNotificationsAsReadService = async (userId: string) => {
     await markAllNotificationsAsRead(userId);
-}
+};
 
-export async function markNotificationAsReadService(userId: string, notificationId: string) {
+export const markNotificationAsReadService = async (userId: string, notificationId: string) => {
     await markNotificationAsRead(userId, notificationId);
-}
+};

@@ -10,7 +10,7 @@ export const RegisterShell = ({ children }: Props) => {
 
     return (
         <div className="relative flex min-h-dvh bg-[#050505] text-(--bone)">
-            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.016]">
+            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 size-full opacity-[0.016]">
                 <filter id="grain-register">
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
                 </filter>
@@ -20,7 +20,7 @@ export const RegisterShell = ({ children }: Props) => {
             <aside className="relative hidden overflow-hidden bg-[#050505] lg:flex lg:w-[58%]">
                 <div
                     aria-hidden
-                    className="hairline-draw-in pointer-events-none absolute top-0 bottom-0 left-24 w-px bg-(--hairline) [animation-delay:300ms]"
+                    className="hairline-draw-in pointer-events-none absolute inset-y-0 left-24 w-px bg-(--hairline) [animation-delay:300ms]"
                 />
 
                 <div className="animate-fade-up animation-duration-700 absolute top-14 right-14 flex items-start gap-3 [animation-delay:100ms]">
@@ -116,7 +116,7 @@ export const RegisterShell = ({ children }: Props) => {
                     </div>
                 </div>
 
-                <div className="animate-fade-up animation-duration-700 absolute right-0 bottom-6 left-0 flex items-center justify-between px-8 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
+                <div className="animate-fade-up animation-duration-700 absolute inset-x-0 bottom-6 flex items-center justify-between px-8 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
                     <span className="tabular-num text-[0.62rem] tracking-[0.2em] text-(--bone-faint)">
                         &copy; {year}
                     </span>

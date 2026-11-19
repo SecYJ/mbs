@@ -18,7 +18,9 @@ const hour = 3_600_000;
 const bookingId = "00000000-0000-4000-8000-0000000000b1";
 const roomId = "00000000-0000-4000-8000-000000000001";
 
-function existingBooking(overrides: Partial<NonNullable<Awaited<ReturnType<typeof repo.getBookingForChange>>>> = {}) {
+const existingBooking = (
+    overrides: Partial<NonNullable<Awaited<ReturnType<typeof repo.getBookingForChange>>>> = {},
+) => {
     return {
         id: bookingId,
         roomId,
@@ -31,9 +33,9 @@ function existingBooking(overrides: Partial<NonNullable<Awaited<ReturnType<typeo
         roomLocation: "East Wing",
         ...overrides,
     };
-}
+};
 
-function updateInput(existing: ReturnType<typeof existingBooking>, overrides = {}) {
+const updateInput = (existing: ReturnType<typeof existingBooking>, overrides = {}) => {
     return {
         bookingId,
         roomId: existing.roomId,
@@ -44,19 +46,19 @@ function updateInput(existing: ReturnType<typeof existingBooking>, overrides = {
         attendeeIds: [],
         ...overrides,
     };
-}
+};
 
 // The ICU version decides whether a narrow no-break space sits before AM/PM, so compare with plain spaces.
-function plain(message: unknown) {
+const plain = (message: unknown) => {
     return String(message).replaceAll(/\s/g, " ");
-}
+};
 
-function exclusionViolation() {
+const exclusionViolation = () => {
     // Drizzle wraps the driver error, and the original one (with the code) is its cause.
     return Object.assign(new Error("Failed query: insert into bookings"), {
         cause: Object.assign(new Error("conflicting key value violates exclusion constraint"), { code: "23P01" }),
     });
-}
+};
 
 beforeEach(() => {
     vi.mocked(repo.lockBookingRoom).mockResolvedValue({ available: true, maxBookingDurationHours: 8 });

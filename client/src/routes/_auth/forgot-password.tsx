@@ -5,10 +5,12 @@ import { ForgotPasswordShell } from "@/features/forgot-password/components/Forgo
 import { redirectAuthenticatedUser } from "@/lib/session";
 
 export const Route = createFileRoute("/_auth/forgot-password")({
-    head: () => ({
-        meta: [{ title: "Forgot Password | Meridian" }],
-    }),
     beforeLoad: redirectAuthenticatedUser,
+    head: () => {
+        return {
+            meta: [{ title: "Forgot Password | Meridian" }],
+        };
+    },
     component: () => {
         return (
             <ForgotPasswordShell>

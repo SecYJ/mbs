@@ -10,11 +10,13 @@ const resetPasswordSearchSchema = z.object({
 });
 
 export const Route = createFileRoute("/_auth/reset-password")({
-    head: () => ({
-        meta: [{ title: "Reset Password | Meridian" }],
-    }),
     validateSearch: resetPasswordSearchSchema,
     beforeLoad: redirectAuthenticatedUser,
+    head: () => {
+        return {
+            meta: [{ title: "Reset Password | Meridian" }],
+        };
+    },
     component: ResetPasswordPage,
 });
 

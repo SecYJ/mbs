@@ -15,14 +15,16 @@ export type AdminBookingsQueryData = Awaited<ReturnType<typeof getAdminBookingsF
 export const adminBookingQueries = {
     all: () => ["admin", "bookings"],
     lists: () => [...adminBookingQueries.all(), "list"],
-    list: (filters: AdminBookingFilters) =>
-        queryOptions({
+    list: (filters: AdminBookingFilters) => {
+        return queryOptions({
             queryKey: [...adminBookingQueries.lists(), filters],
             queryFn: () => getAdminBookingsFn({ data: filters }),
-        }),
-    stats: () =>
-        queryOptions({
+        });
+    },
+    stats: () => {
+        return queryOptions({
             queryKey: [...adminBookingQueries.all(), "stats"],
             queryFn: getAdminBookingStatsFn,
-        }),
+        });
+    },
 };

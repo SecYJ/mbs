@@ -7,12 +7,19 @@ const Route = getRouteApi("/admin/rooms");
 
 export const RoomCollectionViewToggleButton = ({ view }: { view: "grid" | "list" }) => {
     const navigate = Route.useNavigate();
-    const isActiveView = Route.useSearch({ select: (s) => (s?.view ? s.view : "grid") === view });
+    const isActiveView = Route.useSearch({
+        select: (s) => (s?.view ? s.view : "grid") === view,
+    });
 
     return (
         <button
             type="button"
-            onClick={() => navigate({ search: (prev) => ({ ...prev, view }), replace: true })}
+            onClick={() =>
+                navigate({
+                    search: (prev) => ({ ...prev, view }),
+                    replace: true,
+                })
+            }
             className={cn(
                 "flex size-7 items-center justify-center rounded-md text-(--a-text-muted) transition-colors hover:text-(--a-text)",
                 isActiveView && "bg-(--a-surface-2) text-(--a-text)",

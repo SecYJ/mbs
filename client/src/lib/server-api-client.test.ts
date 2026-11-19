@@ -19,12 +19,12 @@ vi.mock("@/env", () => ({ env: { SERVER_ORIGIN: "http://127.0.0.1:3000", SERVER_
 
 const fetchMock = vi.fn<(request: Request) => Promise<Response>>();
 
-function jsonResponse(body: unknown, init: { status?: number; setCookies?: string[] } = {}) {
+const jsonResponse = (body: unknown, init: { status?: number; setCookies?: string[] } = {}) => {
     const headers = new Headers({ "content-type": "application/json" });
     for (const setCookie of init.setCookies ?? []) headers.append("set-cookie", setCookie);
 
     return new Response(JSON.stringify(body), { status: init.status, headers });
-}
+};
 
 beforeEach(() => {
     requestHeaders.clear();

@@ -43,10 +43,8 @@ export const BookingDetailsPage = () => {
                             {bookingState.label}
                         </span>
                     </div>
-                    <h1 className="display-serif mt-3 text-4xl leading-none text-(--bone) md:text-5xl">
-                        {booking.title}
-                    </h1>
-                    <p className="mt-4 max-w-3xl text-sm leading-6 text-(--bone-muted)">
+                    <h1 className="mt-3 text-4xl leading-none text-(--bone) md:text-5xl">{booking.title}</h1>
+                    <p className="mt-4 max-w-3xl text-sm/6 text-(--bone-muted)">
                         {booking.description || "No description was added for this booking."}
                     </p>
                 </div>
@@ -78,7 +76,7 @@ export const BookingDetailsPage = () => {
                             ) : null}
                         </div>
                         <p className="text-xs text-(--bone-dim)">Your RSVP is {attendanceStatus ?? "pending"}.</p>
-                        {rsvpError ? <p className="max-w-xs text-sm leading-5 text-red-100">{rsvpError}</p> : null}
+                        {rsvpError ? <p className="max-w-xs text-sm/5 text-red-100">{rsvpError}</p> : null}
                     </div>
                 ) : null}
             </header>
@@ -188,7 +186,7 @@ const DetailItem = ({ icon, label, children }: { icon: ReactNode; label: string;
         </div>
         <div className="min-w-0">
             <p className="eyebrow">{label}</p>
-            <div className="mt-1 text-sm leading-6 text-(--bone)">{children}</div>
+            <div className="mt-1 text-sm/6 text-(--bone)">{children}</div>
         </div>
     </div>
 );

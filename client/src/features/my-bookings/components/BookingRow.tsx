@@ -112,13 +112,13 @@ export const BookingRow = ({
                     </p>
 
                     {booking.status === "cancelled" ? (
-                        <p className="mt-3 text-xs leading-5 text-(--bone-muted)">
+                        <p className="mt-3 text-xs/5 text-(--bone-muted)">
                             Cancelled{booking.cancelledBy ? ` by ${booking.cancelledBy.name}` : ""}
                             {booking.cancelReason ? `: ${booking.cancelReason}` : ""}
                         </p>
                     ) : null}
 
-                    {rsvpMessage ? <p className="mt-3 text-xs leading-5 text-red-100">{rsvpMessage}</p> : null}
+                    {rsvpMessage ? <p className="mt-3 text-xs/5 text-red-100">{rsvpMessage}</p> : null}
 
                     {isConfirmingCancel ? (
                         <BookingCancellationForm

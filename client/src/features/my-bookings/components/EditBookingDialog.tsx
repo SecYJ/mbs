@@ -4,7 +4,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { EditBookingForm } from "@/features/my-bookings/components/EditBookingForm";
 import { useMyBookingsEdit } from "@/features/my-bookings/components/MyBookingsEditProvider";
 
-export function EditBookingDialog() {
+export const EditBookingDialog = () => {
     const booking = useMyBookingsEdit((state) => state.editingBooking);
     const { closeEdit } = useMyBookingsEdit((state) => state.actions);
 
@@ -30,4 +30,4 @@ export function EditBookingDialog() {
             ) : null}
         </Dialog>
     );
-}
+};

@@ -33,34 +33,34 @@ export type RoomBookingDaySegment =
           bookableSlot: RoomBookingSlot | null;
       };
 
-function getDayBounds(date: Date) {
+const getDayBounds = (date: Date) => {
     const start = set(date, { hours: 7, minutes: 0, seconds: 0, milliseconds: 0 });
     const end = addDays(startOfDay(date), 1);
     return { start, end };
-}
+};
 
-function roundUpToHalfHour(date: Date) {
+const roundUpToHalfHour = (date: Date) => {
     const withoutSeconds = set(date, { seconds: 0, milliseconds: 0 });
     const remainder = withoutSeconds.getMinutes() % 30;
     const rounded = remainder > 0 ? addMinutes(withoutSeconds, 30 - remainder) : withoutSeconds;
 
     return rounded.getTime() <= date.getTime() ? addMinutes(rounded, 30) : rounded;
-}
+};
 
-function getBookableSlot(start: Date, end: Date, now: Date) {
+const getBookableSlot = (start: Date, end: Date, now: Date) => {
     const slotStart = maxDate([start, roundUpToHalfHour(now)]);
     const slotEnd = minDate([addMinutes(slotStart, 60), end]);
 
     return isAfter(slotEnd, slotStart) ? { start: slotStart, end: slotEnd } : null;
-}
+};
 
-function getRoomDayEvents(events: BookingCalendarEvent[], dayStart: Date, dayEnd: Date) {
+const getRoomDayEvents = (events: BookingCalendarEvent[], dayStart: Date, dayEnd: Date) => {
     return events
         .filter((event) => isBefore(new Date(event.start), dayEnd) && isAfter(new Date(event.end), dayStart))
         .toSorted((a, b) => compareAsc(new Date(a.start), new Date(b.start)));
-}
+};
 
-function getDaySegments(events: BookingCalendarEvent[], dayStart: Date, dayEnd: Date, now: Date) {
+const getDaySegments = (events: BookingCalendarEvent[], dayStart: Date, dayEnd: Date, now: Date) => {
     const segments: RoomBookingDaySegment[] = [];
     let cursor = dayStart;
 
@@ -96,9 +96,9 @@ function getDaySegments(events: BookingCalendarEvent[], dayStart: Date, dayEnd: 
     }
 
     return segments;
-}
+};
 
-function getFirstBookableSlot(segments: RoomBookingDaySegment[]) {
+const getFirstBookableSlot = (segments: RoomBookingDaySegment[]) => {
     for (const segment of segments) {
         if (segment.type === "free" && segment.bookableSlot) {
             return segment.bookableSlot;
@@ -106,9 +106,9 @@ function getFirstBookableSlot(segments: RoomBookingDaySegment[]) {
     }
 
     return null;
-}
+};
 
-function collectOccupiedWindows(events: BookingCalendarEvent[], dayStart: Date, dayEnd: Date) {
+const collectOccupiedWindows = (events: BookingCalendarEvent[], dayStart: Date, dayEnd: Date) => {
     const windows: RoomBookingSlot[] = [];
 
     for (const event of events) {
@@ -128,9 +128,9 @@ function collectOccupiedWindows(events: BookingCalendarEvent[], dayStart: Date, 
     }
 
     return windows;
-}
+};
 
-export function getRoomDayModel(events: BookingCalendarEvent[], date: string | undefined, now = new Date()) {
+export const getRoomDayModel = (events: BookingCalendarEvent[], date: string | undefined, now = new Date()) => {
     const selectedDate = parseRoomBookingDateKey(date);
     const { start: dayStart, end: dayEnd } = getDayBounds(selectedDate);
     const dayEvents = getRoomDayEvents(events, dayStart, dayEnd);
@@ -150,4 +150,4 @@ export function getRoomDayModel(events: BookingCalendarEvent[], date: string | u
             hasLiveBooking: dayEvents.some((event) => new Date(event.start) <= now && now < new Date(event.end)),
         },
     };
-}
+};

@@ -135,7 +135,7 @@ const CalendarControls = () => {
                             {viewKey}
                             <span
                                 className={cn(
-                                    "pointer-events-none absolute right-2 bottom-0 left-2 h-px transition-all duration-300",
+                                    "pointer-events-none absolute inset-x-2 bottom-0 h-px transition-all duration-300",
                                     view === viewKey ? "bg-(--gold)" : "bg-transparent",
                                 )}
                             />

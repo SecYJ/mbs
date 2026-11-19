@@ -15,7 +15,7 @@ httpServer.on("error", (error) => {
 
 let shuttingDown = false;
 
-function shutdown(signal: NodeJS.Signals) {
+const shutdown = (signal: NodeJS.Signals) => {
     if (shuttingDown) return;
     shuttingDown = true;
 
@@ -42,7 +42,7 @@ function shutdown(signal: NodeJS.Signals) {
 
     // Keep-alive connections from the BFF would otherwise hold close() open until they time out.
     httpServer.closeIdleConnections();
-}
+};
 
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);

@@ -103,8 +103,9 @@ export const useAdminBookingsPage = () => {
         variables: cancellingVariables,
     } = useMutation({
         mutationFn: cancelAdminBooking,
-        onSuccess: (_data, variables, _onMutateResult, context) =>
-            invalidateBookingQueries(context.client, variables.data.bookingId),
+        onSuccess: (_data, variables, _onMutateResult, context) => {
+            return invalidateBookingQueries(context.client, variables.data.bookingId);
+        },
         onError: (error) => {
             toast.error(error instanceof Error ? error.message : "Failed to cancel booking");
         },
@@ -129,7 +130,7 @@ export const useAdminBookingsPage = () => {
                 },
             },
             {
-                onSuccess() {
+                onSuccess: () => {
                     toast.error(`"${booking.title}" cancelled`);
                     removeCancellation(booking.id);
                 },

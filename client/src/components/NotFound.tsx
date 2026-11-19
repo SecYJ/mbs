@@ -13,7 +13,7 @@ export const NotFound = () => {
     return (
         <div className="relative flex min-h-dvh bg-[#050505] text-(--bone)">
             {/* Film grain overlay — unique filter id per route per §6 */}
-            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.016]">
+            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 size-full opacity-[0.016]">
                 <filter id="grain-not-found">
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
                 </filter>
@@ -30,7 +30,7 @@ export const NotFound = () => {
                 {/* Margin rule — centered at 50%, standing in for the ledger's spine */}
                 <div
                     aria-hidden
-                    className="hairline-draw-in pointer-events-none absolute top-0 bottom-0 left-1/2 w-px bg-(--hairline) [animation-delay:300ms]"
+                    className="hairline-draw-in pointer-events-none absolute inset-y-0 left-1/2 w-px bg-(--hairline) [animation-delay:300ms]"
                 />
 
                 {/* Top-left: closing bracket + errata mark */}
@@ -187,7 +187,7 @@ export const NotFound = () => {
                 </div>
 
                 {/* Footer — tabular colophon matches login/register */}
-                <div className="animate-fade-up animation-duration-700 absolute right-0 bottom-6 left-0 flex items-center justify-between px-8 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
+                <div className="animate-fade-up animation-duration-700 absolute inset-x-0 bottom-6 flex items-center justify-between px-8 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
                     <span className="tabular-num text-[0.62rem] tracking-[0.2em] text-(--bone-faint)">
                         &copy; {year}
                     </span>

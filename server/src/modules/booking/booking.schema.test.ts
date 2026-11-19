@@ -11,9 +11,9 @@ const booking = {
     endTime: "2099-01-01T02:00:00.000Z",
 };
 
-function daysAfter(start: string, days: number) {
+const daysAfter = (start: string, days: number) => {
     return new Date(Date.parse(start) + days * 86_400_000).toISOString();
-}
+};
 
 describe("calendar event range", () => {
     it("accepts a week and a full year", () => {

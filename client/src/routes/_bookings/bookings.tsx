@@ -9,9 +9,6 @@ import { bookingCalendarQueries } from "@/features/bookings/services/queries";
 import { getBookingCalendarSearchRange } from "@/features/bookings/utils/date-formatter";
 
 export const Route = createFileRoute("/_bookings/bookings")({
-    head: () => ({
-        meta: [{ title: "Bookings | Meridian" }],
-    }),
     validateSearch: bookingCalendarSearchSchema,
     search: {
         middlewares: [
@@ -34,6 +31,11 @@ export const Route = createFileRoute("/_bookings/bookings")({
             bookingCalendarQueries.events({ ...getBookingCalendarSearchRange({ view }), filters }),
         );
         queryClient.ensureQueryData(bookingCalendarQueries.summary());
+    },
+    head: () => {
+        return {
+            meta: [{ title: "Bookings | Meridian" }],
+        };
     },
     component: BookingCalendarPage,
 });

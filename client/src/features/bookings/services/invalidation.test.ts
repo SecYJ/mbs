@@ -132,8 +132,9 @@ describe("booking cache invalidation", () => {
         const unsubscribe = observer.subscribe(() => {});
         const mutation = new MutationObserver(client, {
             mutationFn: async () => ({ id: bookingId }),
-            onSuccess: (data, _variables, _onMutateResult, context) =>
-                invalidateBookingQueries(context.client, data.id),
+            onSuccess: (data, _variables, _onMutateResult, context) => {
+                return invalidateBookingQueries(context.client, data.id);
+            },
         });
 
         try {

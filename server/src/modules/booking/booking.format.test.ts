@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { formatBookingSlot } from "#app/modules/booking/booking.format";
 
 // The ICU version decides whether a narrow no-break space sits before AM/PM, so compare with plain spaces.
-function plain(value: string) {
+const plain = (value: string) => {
     return value.replaceAll(/\s/g, " ");
-}
+};
 
 describe("booking time formatting", () => {
     it("uses the app time zone rather than UTC or the server's zone", () => {

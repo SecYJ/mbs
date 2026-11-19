@@ -79,7 +79,7 @@ export const EditBookingAttendeesField = () => {
 
             <div className="max-h-40 scrollbar-thin overflow-y-auto border border-(--hairline) bg-(--surface-02)">
                 {matches.length === 0 ? (
-                    <p className="px-3 py-3 text-[0.78rem] text-(--bone-faint)">No people match your search.</p>
+                    <p className="p-3 text-[0.78rem] text-(--bone-faint)">No people match your search.</p>
                 ) : (
                     matches.map((user) => {
                         const isSelected = selectedIds.includes(user.id);

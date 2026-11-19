@@ -5,10 +5,12 @@ import { LoginShell } from "@/features/login/components/LoginShell";
 import { redirectAuthenticatedUser } from "@/lib/session";
 
 export const Route = createFileRoute("/_auth/login")({
-    head: () => ({
-        meta: [{ title: "Login | Meridian" }],
-    }),
     beforeLoad: redirectAuthenticatedUser,
+    head: () => {
+        return {
+            meta: [{ title: "Login | Meridian" }],
+        };
+    },
     component: () => {
         return (
             <LoginShell>

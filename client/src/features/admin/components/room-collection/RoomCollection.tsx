@@ -9,7 +9,7 @@ import { RoomCollectionList } from "@/features/admin/components/room-collection/
 import { RoomCollectionToolbar } from "@/features/admin/components/room-collection/RoomCollectionToolbar";
 import { roomQueries, type RoomsQueryData } from "@/features/admin/services/rooms/queries";
 
-function selectRoomCollection(rows: RoomsQueryData) {
+const selectRoomCollection = (rows: RoomsQueryData) => {
     return rows.map((row) => ({
         id: row.roomId,
         name: row.name,
@@ -19,9 +19,9 @@ function selectRoomCollection(rows: RoomsQueryData) {
         active: row.available,
         equipment: row.equipment,
     }));
-}
+};
 
-export function RoomCollection() {
+export const RoomCollection = () => {
     const search = useSearch({
         from: "/admin/rooms",
         select: (s) => ({ ...s, view: s.view ?? "grid" }),
@@ -52,4 +52,4 @@ export function RoomCollection() {
             )}
         </div>
     );
-}
+};

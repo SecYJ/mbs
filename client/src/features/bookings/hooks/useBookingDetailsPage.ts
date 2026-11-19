@@ -50,8 +50,9 @@ export const useBookingDetailsPage = () => {
 
     const rsvpMutation = useMutation({
         mutationFn: rsvpBookingInvite,
-        onSuccess: (_1, variables, _3, context) =>
-            invalidateBookingAttendanceQueries(context.client, variables.data.bookingId),
+        onSuccess: (_1, variables, _3, context) => {
+            return invalidateBookingAttendanceQueries(context.client, variables.data.bookingId);
+        },
     });
 
     const attendanceStatus = data.currentUserAttendance?.status ?? null;

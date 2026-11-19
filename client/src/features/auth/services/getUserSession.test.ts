@@ -6,18 +6,18 @@ import { ServerApiError } from "@/lib/server-api-error";
 const { json, getRequest } = vi.hoisted(() => ({ json: vi.fn(), getRequest: vi.fn() }));
 
 vi.mock("@tanstack/react-start", () => ({
-    createServerFn() {
+    createServerFn: () => {
         return {
-            handler(handler: () => unknown) {
-                return handler;
-            },
+            handler: (handler: () => unknown) => handler,
         };
     },
 }));
 vi.mock("@tanstack/react-start/server", () => ({ getRequest }));
 vi.mock("@/lib/server-api-client", () => ({
-    getServerApiClient() {
-        return { get: () => ({ json }) };
+    getServerApiClient: () => {
+        return {
+            get: () => ({ json }),
+        };
     },
 }));
 

@@ -22,9 +22,9 @@ vi.mock("#app/db/index", async () => {
     };
 });
 
-function uuid(value: number) {
+const uuid = (value: number) => {
     return `00000000-0000-0000-0000-${String(value).padStart(12, "0")}`;
-}
+};
 
 const now = new Date("2026-09-20T12:30:00Z");
 

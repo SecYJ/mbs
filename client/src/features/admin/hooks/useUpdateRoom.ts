@@ -29,7 +29,7 @@ export const useUpdateRoom = (defaults: Props) => {
 
     const { mutate: submit, isPending } = useMutation({
         mutationFn: updateRoom,
-        async onSuccess(_1, _2, _3, context) {
+        onSuccess: async (_1, _2, _3, context) => {
             await Promise.all([
                 context.client.invalidateQueries({ queryKey: roomQueries.all() }),
                 invalidateBookingQueries(context.client),

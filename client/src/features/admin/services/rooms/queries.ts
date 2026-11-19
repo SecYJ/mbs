@@ -9,15 +9,17 @@ export type RoomsQueryData = Awaited<ReturnType<typeof getRoomsFn>>;
 export const roomQueries = {
     all: () => ["admin", "rooms"],
     lists: () => [...roomQueries.all(), "list"],
-    list: (filters?: RoomsSearch) =>
-        queryOptions({
+    list: (filters?: RoomsSearch) => {
+        return queryOptions({
             queryKey: [...roomQueries.lists(), filters],
             queryFn: () => getRoomsFn({ data: filters ?? {} }),
-        }),
+        });
+    },
     details: () => [...roomQueries.all(), "detail"],
-    detail: (roomId: string) =>
-        queryOptions({
+    detail: (roomId: string) => {
+        return queryOptions({
             queryKey: [...roomQueries.details(), roomId],
             queryFn: () => getRoomFn({ data: { roomId } }),
-        }),
+        });
+    },
 };

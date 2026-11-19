@@ -31,7 +31,7 @@ export const RoomNotFound = () => {
                 <h1 className="display-italic mt-4 text-[clamp(2.4rem,5vw,3.5rem)] leading-none font-normal text-(--bone)">
                     This room isn&rsquo;t in the ledger.
                 </h1>
-                <p className="mt-4 max-w-2xl text-sm leading-6 text-(--bone-muted)">
+                <p className="mt-4 max-w-2xl text-sm/6 text-(--bone-muted)">
                     The room you followed doesn&rsquo;t correspond to any space on record &mdash; it may have been
                     withdrawn, or the address mistyped. Any reservations you hold remain available from your bookings.
                 </p>

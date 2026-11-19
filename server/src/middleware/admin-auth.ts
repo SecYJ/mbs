@@ -32,32 +32,32 @@ const ENDPOINTS_WITHOUT_TARGET = new Set([
     "/admin/stop-impersonating",
 ]);
 
-function forbidden(message: string) {
+const forbidden = (message: string) => {
     return new APIError("FORBIDDEN", { message, code: "ACCOUNT_NOT_MANAGEABLE" });
-}
+};
 
-function getString(value: unknown) {
+const getString = (value: unknown) => {
     return typeof value === "string" ? value : undefined;
-}
+};
 
 // Users read straight from the database adapter are not typed with the admin plugin's `role` field.
-function getRole(user: object) {
+const getRole = (user: object) => {
     return "role" in user && typeof user.role === "string" ? user.role : "user";
-}
+};
 
-function getRecord(value: unknown): Record<string, unknown> {
+const getRecord = (value: unknown) => {
     return typeof value === "object" && value !== null ? Object.fromEntries(Object.entries(value)) : {};
-}
+};
 
 // Roles are checked as one plain string: a list such as ["admin", "user"] is stored as "admin,user"
 // by the plugin and would slip past the role rules.
-function assertAssignableRole(actorRole: string, requestedRole: unknown) {
+const assertAssignableRole = (actorRole: string, requestedRole: unknown) => {
     const role = getString(requestedRole);
 
     if (role === undefined || !assignableRoles(actorRole).some((assignable) => assignable === role)) {
         throw forbidden("You are not allowed to assign this role.");
     }
-}
+};
 
 export const adminAuthGuard = createAuthMiddleware(async (ctx) => {
     if (!ctx.path.startsWith("/admin/")) return;

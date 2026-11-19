@@ -1,7 +1,7 @@
 import { findAdminUsers } from "#app/modules/admin-user/admin-user.repo";
 import type { AdminUsersQuery } from "#app/modules/admin-user/admin-user.schema";
 
-export async function getAdminUsersService(input: AdminUsersQuery) {
+export const getAdminUsersService = async (input: AdminUsersQuery) => {
     const users = await findAdminUsers(input);
 
     return users.map((user) => ({
@@ -9,4 +9,4 @@ export async function getAdminUsersService(input: AdminUsersQuery) {
         createdAt: user.createdAt.toISOString(),
         lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
     }));
-}
+};

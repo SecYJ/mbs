@@ -167,7 +167,7 @@ const RoomDeleteDialog = ({ roomId, roomName }: { roomId: string; roomName: stri
                 showCloseButton={false}
                 className="admin-shell overflow-hidden border-(--a-border-hover) bg-(--a-surface-0) p-0 text-(--a-text) shadow-2xl sm:max-w-105"
             >
-                <div className="flex items-start justify-between gap-4 border-b border-(--a-border) px-5 py-5">
+                <div className="flex items-start justify-between gap-4 border-b border-(--a-border) p-5">
                     <div className="flex min-w-0 items-start gap-3">
                         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--a-danger-subtle) text-(--a-danger)">
                             <AlertTriangle className="size-4" strokeWidth={2} />
@@ -176,7 +176,7 @@ const RoomDeleteDialog = ({ roomId, roomName }: { roomId: string; roomName: stri
                             <DialogTitle className="text-[0.9375rem] font-bold tracking-tight text-(--a-text)">
                                 Delete room
                             </DialogTitle>
-                            <DialogDescription className="mt-1 text-[0.75rem] leading-5 text-(--a-text-muted)">
+                            <DialogDescription className="mt-1 text-xs/5 text-(--a-text-muted)">
                                 This action cannot be undone.
                             </DialogDescription>
                         </div>
@@ -192,9 +192,9 @@ const RoomDeleteDialog = ({ roomId, roomName }: { roomId: string; roomName: stri
                     </button>
                 </div>
 
-                <div className="px-5 py-5">
+                <div className="p-5">
                     <p className="text-[0.875rem] font-semibold text-(--a-text)">Delete {roomName}?</p>
-                    <p className="mt-2 text-[0.75rem] leading-5 text-(--a-text-muted)">
+                    <p className="mt-2 text-xs/5 text-(--a-text-muted)">
                         The room will be removed from admin room lists and booking availability. Associated bookings,
                         attendees, and notifications for this room will also be deleted.
                     </p>

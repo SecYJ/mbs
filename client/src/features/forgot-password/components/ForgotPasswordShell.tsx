@@ -10,7 +10,7 @@ export const ForgotPasswordShell = ({ children }: Props) => {
 
     return (
         <div className="relative min-h-dvh bg-[#050505] text-(--bone)">
-            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.016]">
+            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 size-full opacity-[0.016]">
                 <filter id="grain-forgot">
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
                 </filter>

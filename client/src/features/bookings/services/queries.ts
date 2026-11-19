@@ -58,9 +58,7 @@ export const bookingCalendarQueries = {
             queryFn: getBookingCalendarDataFn,
         });
     },
-    eventsKey: () => {
-        return [...bookingCalendarQueries.all(), "events"];
-    },
+    eventsKey: () => [...bookingCalendarQueries.all(), "events"],
     events: (scope: BookingCalendarEventsScope) => {
         const data = normalizeBookingCalendarEventsScope(scope);
 
@@ -85,11 +83,12 @@ export const bookingCalendarQueries = {
     },
     // Single entry point for the room day page: callers pass the raw `date`
     // search param and never touch the parse/range helpers themselves.
-    roomDayEvents: ({ roomId, date }: { roomId: string; date: string | undefined }) =>
-        bookingCalendarQueries.events({
+    roomDayEvents: ({ roomId, date }: { roomId: string; date: string | undefined }) => {
+        return bookingCalendarQueries.events({
             ...getRoomBookingDayRange(parseRoomBookingDateKey(date)),
             roomId,
-        }),
+        });
+    },
     roomCatalog: () => {
         return queryOptions({
             queryKey: [...bookingCalendarQueries.all(), "room-catalog"],

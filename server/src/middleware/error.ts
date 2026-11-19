@@ -2,7 +2,7 @@ import { STATUS_CODES } from "node:http";
 
 import type { NextFunction, Request, Response } from "express";
 import { status } from "http-status";
-import { ZodError } from "zod";
+import { z } from "zod";
 
 import { ForbiddenError } from "#app/errors/forbiddenError";
 import { NotFoundError } from "#app/errors/notFoundError";
@@ -13,26 +13,26 @@ import { getLoggablePath } from "#app/middleware/request-logger";
 const POSTGRES_UNIQUE_VIOLATION = "23505";
 
 // body-parser and other middleware throw http-errors with a 4xx `status` and `statusCode`.
-function getClientErrorStatus(err: unknown) {
+const getClientErrorStatus = (err: unknown) => {
     if (typeof err !== "object" || err === null) return undefined;
 
     const code = "status" in err ? err.status : "statusCode" in err ? err.statusCode : undefined;
 
     return typeof code === "number" && code >= 400 && code < 500 ? code : undefined;
-}
+};
 
 // Drizzle wraps the driver error, so look through `cause` for the Postgres error code.
-function hasPostgresErrorCode(err: unknown, code: string) {
+const hasPostgresErrorCode = (err: unknown, code: string) => {
     for (let current = err, depth = 0; current instanceof Error && depth < 5; depth++) {
         if ("code" in current && current.code === code) return true;
         current = current.cause;
     }
 
     return false;
-}
+};
 
-export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction) {
-    if (err instanceof ZodError || (err instanceof SyntaxError && "status" in err && err.status === 400)) {
+export const errorHandler = (err: unknown, req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof z.ZodError || (err instanceof SyntaxError && "status" in err && err.status === 400)) {
         const error = new ValidationError();
         res.status(error.statusCode).json({ message: error.message });
         return;
@@ -65,4 +65,4 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     }
 
     res.status(status.INTERNAL_SERVER_ERROR).json({ message: "Internal Server Error" });
-}
+};

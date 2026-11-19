@@ -29,7 +29,7 @@ vi.mock("#app/db/index", async () => {
 
 const roomId = "00000000-0000-4000-8000-000000000001";
 
-function bookingInput(overrides = {}) {
+const bookingInput = (overrides = {}) => {
     return {
         title: "Planning",
         roomId,
@@ -39,7 +39,7 @@ function bookingInput(overrides = {}) {
         attendeeIds: ["guest"],
         ...overrides,
     };
-}
+};
 
 describe.skipIf(!process.env.TEST_DATABASE_URL)("booking mutations against PostgreSQL", () => {
     beforeAll(async () => {

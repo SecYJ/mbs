@@ -11,7 +11,7 @@ type UserSession = ReturnType<typeof authSessionSchema.parse>;
 // One page render runs several route guards and middlewares; share one lookup per request.
 const sessionLookups = new WeakMap<Request, Promise<UserSession>>();
 
-async function fetchUserSession() {
+const fetchUserSession = async () => {
     try {
         const payload = await getServerApiClient().get("auth/get-session").json();
 
@@ -25,7 +25,7 @@ async function fetchUserSession() {
 
         throw error;
     }
-}
+};
 
 export const getUserSession = createServerFn({ method: "GET" }).handler(() => {
     const request = getRequest();

@@ -18,7 +18,7 @@ export const MyBookingsHeader = () => {
                 <h1 className="display-italic mt-3 text-4xl leading-none font-normal text-(--bone) md:text-5xl">
                     My Bookings
                 </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-(--bone-muted)">
+                <p className="mt-3 max-w-2xl text-sm/6 text-(--bone-muted)">
                     Meetings you organize or attend, grouped by what needs attention now.
                 </p>
             </div>

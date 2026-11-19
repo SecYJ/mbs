@@ -10,11 +10,13 @@ import { NotificationNavigationMenu } from "@/features/notifications/components/
 import { requireAuthenticatedUser } from "@/lib/session";
 
 export const Route = createFileRoute("/_bookings")({
-    head: () => ({
-        meta: [{ title: "Meridian" }],
-    }),
     beforeLoad: async () => ({ session: await requireAuthenticatedUser() }),
     loader: ({ context }) => context.session,
+    head: () => {
+        return {
+            meta: [{ title: "Meridian" }],
+        };
+    },
     component: AppLayout,
     pendingComponent: AppPending,
     errorComponent: DefaultError,
@@ -66,7 +68,7 @@ function AppLayout() {
                                     className="group relative py-5 text-[0.68rem] font-semibold tracking-[0.24em] text-(--bone-dim) uppercase no-underline transition-colors hover:text-(--bone-muted) data-[status=active]:text-(--bone)"
                                 >
                                     {item.label}
-                                    <span className="absolute right-0 bottom-0 left-0 h-px bg-transparent transition-all duration-300 group-data-[status=active]:bg-(--gold)" />
+                                    <span className="absolute inset-x-0 bottom-0 h-px bg-transparent transition-all duration-300 group-data-[status=active]:bg-(--gold)" />
                                 </Link>
                             ))}
                         </div>
@@ -93,7 +95,7 @@ function AppLayout() {
             </nav>
 
             {/* Main content */}
-            <main className="px-6 py-6 lg:px-10 lg:py-7 2xl:px-14">
+            <main className="p-6 lg:px-10 lg:py-7 2xl:px-14">
                 <Outlet />
             </main>
         </div>

@@ -31,10 +31,10 @@ export const createBookingSchema = z
     });
 
 export const updateBookingSchema = createBookingSchema.extend({
-    bookingId: z.string().uuid("Select a valid booking"),
+    bookingId: z.uuid("Select a valid booking"),
 });
 
 export const cancelBookingSchema = z.object({
-    bookingId: z.string().uuid("Select a valid booking"),
+    bookingId: z.uuid("Select a valid booking"),
     cancelReason: z.string().trim().max(500, "Cancellation reason is too long").optional(),
 });

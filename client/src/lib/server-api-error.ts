@@ -11,12 +11,12 @@ export class ServerApiError extends Error {
     }
 }
 
-function isApiErrorBody(body: unknown) {
+const isApiErrorBody = (body: unknown) => {
     return typeof body === "object" && body !== null && "message" in body;
-}
+};
 
 /** Resolves to `null` when the API answers 404, so pages can render their "not found" state. */
-export async function nullIfNotFound<T>(request: Promise<T>): Promise<T | null> {
+export const nullIfNotFound = async <T>(request: Promise<T>) => {
     try {
         return await request;
     } catch (error) {
@@ -28,4 +28,4 @@ export async function nullIfNotFound<T>(request: Promise<T>): Promise<T | null> 
 
         throw error;
     }
-}
+};

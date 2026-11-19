@@ -31,39 +31,41 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
 
 // react-doctor-disable-next-line react-doctor/only-export-components -- TanStack file routes must export Route.
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-    head: () => ({
-        meta: [
-            {
-                charSet: "utf-8",
-            },
-            {
-                name: "viewport",
-                content: "width=device-width, initial-scale=1",
-            },
-            {
-                title: "Meridian",
-            },
-        ],
-        links: [
-            {
-                rel: "preconnect",
-                href: "https://fonts.googleapis.com",
-            },
-            {
-                rel: "preconnect",
-                href: "https://fonts.gstatic.com",
-                crossOrigin: "anonymous",
-            },
-            {
-                rel: "stylesheet",
-                href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap",
-            },
-            {
-                rel: "stylesheet",
-                href: appCss,
-            },
-        ],
-    }),
+    head: () => {
+        return {
+            meta: [
+                {
+                    charSet: "utf-8",
+                },
+                {
+                    name: "viewport",
+                    content: "width=device-width, initial-scale=1",
+                },
+                {
+                    title: "Meridian",
+                },
+            ],
+            links: [
+                {
+                    rel: "preconnect",
+                    href: "https://fonts.googleapis.com",
+                },
+                {
+                    rel: "preconnect",
+                    href: "https://fonts.gstatic.com",
+                    crossOrigin: "anonymous",
+                },
+                {
+                    rel: "stylesheet",
+                    href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap",
+                },
+                {
+                    rel: "stylesheet",
+                    href: appCss,
+                },
+            ],
+        };
+    },
     shellComponent: RootDocument,
     notFoundComponent: NotFound,
     errorComponent: DefaultError,

@@ -19,7 +19,7 @@ export const ResetPasswordShell = ({ children }: Props) => {
 
             <div
                 aria-hidden
-                className="hairline-draw-in animation pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-72 bg-(--hairline) [animation-delay:300ms] lg:block"
+                className="hairline-draw-in pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-72 bg-(--hairline) [animation-delay:300ms] lg:block"
             />
             <div
                 aria-hidden

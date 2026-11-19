@@ -4,7 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { signOutFn } from "@/features/auth/services/sign-out";
 import { broadcastSessionSignOut } from "@/lib/session-broadcast";
 
-export function useSignOut() {
+export const useSignOut = () => {
     const navigate = useNavigate();
 
     const {
@@ -28,4 +28,4 @@ export function useSignOut() {
         isPending,
         signOut,
     };
-}
+};

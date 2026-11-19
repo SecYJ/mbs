@@ -14,7 +14,7 @@ type MyBookingsEditState = {
 
 type MyBookingsEditStore = ReturnType<typeof createMyBookingsEditStore>;
 
-function createMyBookingsEditStore() {
+const createMyBookingsEditStore = () => {
     return createStore<MyBookingsEditState>()((set) => ({
         editingBooking: null,
         actions: {
@@ -22,20 +22,20 @@ function createMyBookingsEditStore() {
             closeEdit: () => set({ editingBooking: null }),
         },
     }));
-}
+};
 
 const MyBookingsEditContext = createContext<MyBookingsEditStore | null>(null);
 
-export function MyBookingsEditProvider({ children }: { children: ReactNode }) {
+export const MyBookingsEditProvider = ({ children }: { children: ReactNode }) => {
     const [store] = useState(createMyBookingsEditStore);
 
     return <MyBookingsEditContext value={store}>{children}</MyBookingsEditContext>;
-}
+};
 
-export function useMyBookingsEdit<T>(selector: (state: MyBookingsEditState) => T) {
+export const useMyBookingsEdit = <T,>(selector: (state: MyBookingsEditState) => T) => {
     const store = use(MyBookingsEditContext);
 
     invariant(store, "useMyBookingsEdit must be used within MyBookingsEditProvider");
 
     return useStore(store, selector);
-}
+};

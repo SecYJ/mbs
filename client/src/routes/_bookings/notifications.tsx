@@ -25,9 +25,6 @@ const STATUS_LABEL = {
 };
 
 export const Route = createFileRoute("/_bookings/notifications")({
-    head: () => ({
-        meta: [{ title: "Notifications | Meridian" }],
-    }),
     validateSearch: z.object({
         filter: notificationFilterSchema.catch("all").optional(),
     }),
@@ -37,6 +34,11 @@ export const Route = createFileRoute("/_bookings/notifications")({
     loaderDeps: (deps) => deps.search,
     loader: ({ context: { queryClient }, deps }) => {
         queryClient.ensureQueryData(notificationQueries.list(deps.filter));
+    },
+    head: () => {
+        return {
+            meta: [{ title: "Notifications | Meridian" }],
+        };
     },
     component: NotificationsPage,
 });
@@ -57,10 +59,8 @@ function NotificationsPage() {
             <header className="flex flex-col gap-5 border-b border-(--hairline) pb-7 md:flex-row md:items-end md:justify-between">
                 <div>
                     <p className="eyebrow text-(--gold)">NOTIFICATIONS</p>
-                    <h1 className="display-serif mt-3 text-4xl leading-none text-(--bone) md:text-5xl">
-                        Notification Center
-                    </h1>
-                    <p className="mt-3 max-w-2xl text-sm leading-6 text-(--bone-muted)">
+                    <h1 className="mt-3 text-4xl leading-none text-(--bone) md:text-5xl">Notification Center</h1>
+                    <p className="mt-3 max-w-2xl text-sm/6 text-(--bone-muted)">
                         Booking activity for meetings you organize or attend.
                     </p>
                 </div>
@@ -119,7 +119,7 @@ function NotificationsPage() {
                     <h2 className="mt-5 text-lg font-semibold text-(--bone)">
                         {totalCount === 0 ? "No notifications yet" : "No unread notifications"}
                     </h2>
-                    <p className="mt-2 max-w-md text-sm leading-6 text-(--bone-muted)">
+                    <p className="mt-2 max-w-md text-sm/6 text-(--bone-muted)">
                         {totalCount === 0
                             ? "Updates for bookings you participate in will appear here."
                             : "Everything in your notification center has been read."}

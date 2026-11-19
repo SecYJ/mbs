@@ -30,7 +30,7 @@ export const BookingCancellationForm = ({
         >
             <div>
                 <p className="text-sm font-semibold text-red-100">Cancel this booking?</p>
-                <p className="mt-1 text-xs leading-5 text-red-100/70">
+                <p className="mt-1 text-xs/5 text-red-100/70">
                     Attendees will be notified and the booking will stay visible in history.
                 </p>
             </div>

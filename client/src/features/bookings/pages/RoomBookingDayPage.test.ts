@@ -42,20 +42,18 @@ vi.mock("react", async (importOriginal) => ({
 }));
 
 vi.mock("@tanstack/react-router", () => ({
-    getRouteApi() {
+    getRouteApi: () => {
         return {
             useParams: () => ({ roomId: "room" }),
             useSearch: () => ({ date: snapshot.requestedDate }),
             useNavigate: () => vi.fn(),
         };
     },
-    Link({ children }: { children: ReactNode }) {
-        return createElement("a", null, children);
-    },
+    Link: ({ children }: { children: ReactNode }) => createElement("a", null, children),
 }));
 
 vi.mock("@tanstack/react-query", () => ({
-    useSuspenseQueries({ combine }: { combine: (results: { data: unknown }[]) => unknown }) {
+    useSuspenseQueries: ({ combine }: { combine: (results: { data: unknown }[]) => unknown }) => {
         return combine([{ data: snapshot.events }, { data: snapshot.room }]);
     },
 }));

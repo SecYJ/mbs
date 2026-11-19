@@ -18,7 +18,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 const serveClientFiles = serveStatic({ dir: fileURLToPath(new URL("../dist/client", import.meta.url)) });
 
 // Vite fingerprints everything under /assets/, so it can be cached forever.
-async function clientFiles(request, next) {
+const clientFiles = async (request, next) => {
     const response = await serveClientFiles(request, next);
 
     if (response.ok && new URL(request.url).pathname.startsWith("/assets/")) {
@@ -26,7 +26,7 @@ async function clientFiles(request, next) {
     }
 
     return response;
-}
+};
 
 const server = serve({
     fetch: app.fetch,

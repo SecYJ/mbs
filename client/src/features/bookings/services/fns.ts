@@ -20,12 +20,12 @@ import { nullIfNotFound } from "@/lib/server-api-error";
 import { authenticatedUserMiddleware } from "@/middleware/auth";
 
 const roomFiltersSchema = z.object({
-    capacity: z.number().int().min(0),
+    capacity: z.int().min(0),
     equipment: z.string().array(),
     location: z.string().array(),
 });
 
-function getRoomFilterSearchParams(filters: RoomFilters) {
+const getRoomFilterSearchParams = (filters: RoomFilters) => {
     const searchParams = new URLSearchParams({ capacity: String(filters.capacity) });
     for (const equipment of filters.equipment) {
         searchParams.append("equipment", equipment);
@@ -34,7 +34,7 @@ function getRoomFilterSearchParams(filters: RoomFilters) {
         searchParams.append("location", location);
     }
     return searchParams;
-}
+};
 
 export const getBookingCalendarDataFn = createServerFn({ method: "GET" })
     .middleware([authenticatedUserMiddleware])
@@ -49,7 +49,7 @@ export const getBookingCalendarEventsFn = createServerFn({ method: "GET" })
             rangeStart: z.iso.datetime(),
             rangeEnd: z.iso.datetime(),
             roomId: z.uuid().optional(),
-            capacity: z.number().int().min(0).default(0),
+            capacity: z.int().min(0).default(0),
             equipment: z.string().array().default([]),
             location: z.string().array().default([]),
         }),

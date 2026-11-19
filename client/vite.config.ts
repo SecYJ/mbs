@@ -112,7 +112,7 @@ const config = defineConfig({
         // otherwise-tree-shaken export, so without this the zod chunk bundles them all.
         {
             name: "stub-unused-zod-locales",
-            load(id: string) {
+            load: (id: string) => {
                 if (id.replace(/\\/g, "/").endsWith("/zod/v4/locales/index.js")) {
                     return "export {};";
                 }

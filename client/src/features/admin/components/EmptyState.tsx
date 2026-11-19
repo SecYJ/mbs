@@ -47,9 +47,7 @@ export const EmptyState = ({ icon: Icon, title, description }: EmptyStateProps) 
 
             <h3 className="text-base font-semibold text-(--a-text)">{title}</h3>
 
-            <p className="mt-1.5 max-w-xs text-center text-sm leading-relaxed text-(--a-text-secondary)">
-                {description}
-            </p>
+            <p className="mt-1.5 max-w-xs text-center text-sm/relaxed text-(--a-text-secondary)">{description}</p>
         </div>
     );
 };

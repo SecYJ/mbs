@@ -5,11 +5,11 @@ import { getRoomDayModel } from "@/features/bookings/utils/room-day";
 
 const date = "2040-06-12";
 
-function at(time: string, day = date) {
+const at = (time: string, day = date) => {
     return new Date(`${day}T${time}:00`);
-}
+};
 
-function event(id: string, start: Date, end: Date) {
+const event = (id: string, start: Date, end: Date) => {
     return {
         id,
         resourceId: "room",
@@ -25,7 +25,7 @@ function event(id: string, start: Date, end: Date) {
             canManage: true,
         },
     } satisfies BookingCalendarEvent;
-}
+};
 
 describe("room day model", () => {
     it("counts overlapping and adjoining bookings once when calculating free time", () => {

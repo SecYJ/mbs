@@ -22,9 +22,9 @@ vi.mock("#app/db/index", async () => {
     };
 });
 
-function uuid(value: number) {
+const uuid = (value: number) => {
     return `01990175-b8b8-7000-8000-${String(value).padStart(12, "0")}`;
-}
+};
 
 describe.skipIf(!process.env.TEST_DATABASE_URL)("admin room queries against PostgreSQL", () => {
     beforeAll(async () => {

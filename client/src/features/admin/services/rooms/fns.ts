@@ -22,14 +22,14 @@ type RoomDetailsResponse = RoomResponse & {
     equipment: { id: string; name: string; brand: string; model: string; quantity: number }[];
 };
 
-function restoreRoomDates<T extends RoomResponse>(room: T) {
+const restoreRoomDates = <T extends RoomResponse>(room: T) => {
     const { createdAt, updatedAt, ...fields } = room;
     return {
         ...fields,
         createdAt: createdAt === null ? null : new Date(createdAt),
         updatedAt: updatedAt === null ? null : new Date(updatedAt),
     };
-}
+};
 
 export const getRoomsFn = createServerFn({ method: "GET" })
     .middleware([adminUserMiddleware])

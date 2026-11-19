@@ -63,7 +63,7 @@ export const AppPending = () => {
                     <div className="pending-scan-line" />
 
                     <div className="grid grid-cols-[3.75rem_repeat(6,minmax(2.5rem,1fr))] border-b border-(--hairline) text-(--bone-dim) sm:grid-cols-[5.5rem_repeat(6,minmax(4rem,1fr))]">
-                        <div className="border-r border-(--hairline) px-3 py-3 sm:px-4">
+                        <div className="border-r border-(--hairline) p-3 sm:px-4">
                             <span className="eyebrow">Room</span>
                         </div>
                         {timelineSlots.map((slot) => (

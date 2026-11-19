@@ -5,7 +5,7 @@ import { UnauthorizedError } from "#app/errors/unauthorizedError";
 import { auth } from "#app/lib/auth";
 import type { AuthenticatedResponse } from "#app/types";
 
-export async function requireAuthenticated(req: Request, res: AuthenticatedResponse, next: NextFunction) {
+export const requireAuthenticated = async (req: Request, res: AuthenticatedResponse, next: NextFunction) => {
     const userSession = await auth.api.getSession({
         headers: fromNodeHeaders(req.headers),
     });
@@ -18,4 +18,4 @@ export async function requireAuthenticated(req: Request, res: AuthenticatedRespo
     res.locals.userRole = userSession.user.role ?? "user";
 
     next();
-}
+};

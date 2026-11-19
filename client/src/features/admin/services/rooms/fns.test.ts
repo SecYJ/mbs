@@ -11,7 +11,7 @@ const { get, post, patch, remove, json } = vi.hoisted(() => ({
 }));
 
 vi.mock("@tanstack/react-start", () => ({
-    createServerFn() {
+    createServerFn: () => {
         return {
             middleware() {
                 return this;
@@ -19,9 +19,7 @@ vi.mock("@tanstack/react-start", () => ({
             validator() {
                 return this;
             },
-            handler(handler: (options: { data: unknown }) => unknown) {
-                return handler;
-            },
+            handler: (handler: (options: { data: unknown }) => unknown) => handler,
         };
     },
 }));
@@ -29,9 +27,7 @@ vi.mock("@tanstack/react-start", () => ({
 vi.mock("@/middleware/auth", () => ({ adminUserMiddleware: {} }));
 
 vi.mock("@/lib/server-api-client", () => ({
-    getServerApiClient() {
-        return { get, post, patch, delete: remove };
-    },
+    getServerApiClient: () => ({ get, post, patch, delete: remove }),
 }));
 
 const roomId = "01990175-b8b8-7000-8000-000000000001";

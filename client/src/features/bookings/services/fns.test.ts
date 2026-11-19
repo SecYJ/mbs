@@ -25,10 +25,12 @@ import { ServerApiError } from "@/lib/server-api-error";
 
 const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), patch: vi.fn(), json: vi.fn() }));
 
-vi.mock("@/lib/server-api-client", () => ({ getServerApiClient: () => api }));
+vi.mock("@/lib/server-api-client", () => ({
+    getServerApiClient: () => api,
+}));
 vi.mock("@/middleware/auth", () => ({ authenticatedUserMiddleware: {} }));
 vi.mock("@tanstack/react-start", () => ({
-    createServerFn() {
+    createServerFn: () => {
         let validator: { parse(input: unknown): unknown } | undefined;
         return {
             middleware() {
@@ -38,7 +40,7 @@ vi.mock("@tanstack/react-start", () => ({
                 validator = schema;
                 return this;
             },
-            handler(callback: (input: { data: unknown }) => unknown) {
+            handler: (callback: (input: { data: unknown }) => unknown) => {
                 return async function invoke(input?: { data?: unknown }) {
                     return callback({ data: validator ? validator.parse(input?.data) : input?.data });
                 };
@@ -257,8 +259,14 @@ describe("booking BFF contracts", () => {
     );
 
     it.each([
-        { name: "read", call: () => getBookingDetailsFn({ data: { bookingId } }) },
-        { name: "write", call: () => cancelBookingFn({ data: { bookingId } }) },
+        {
+            name: "read",
+            call: () => getBookingDetailsFn({ data: { bookingId } }),
+        },
+        {
+            name: "write",
+            call: () => cancelBookingFn({ data: { bookingId } }),
+        },
     ])("preserves API errors from a $name operation", async ({ call }) => {
         const error = new ServerApiError("Booking no longer exists", 404, { message: "Booking no longer exists" });
         api.json.mockRejectedValue(error);

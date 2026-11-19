@@ -7,9 +7,6 @@ import { usersSearchDefaults, usersSearchSchema } from "@/features/admin/schema/
 import { userQueries } from "@/features/admin/services/users/queries";
 
 export const Route = createFileRoute("/admin/users")({
-    head: () => ({
-        meta: [{ title: "Admin Users | Meridian" }],
-    }),
     validateSearch: usersSearchSchema,
     search: {
         middlewares: [stripSearchParams(usersSearchDefaults)],
@@ -17,6 +14,11 @@ export const Route = createFileRoute("/admin/users")({
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
         queryClient.ensureQueryData(userQueries.list(deps));
+    },
+    head: () => {
+        return {
+            meta: [{ title: "Admin Users | Meridian" }],
+        };
     },
     component: UsersPage,
     pendingComponent: AdminPending,

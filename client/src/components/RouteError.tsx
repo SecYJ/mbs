@@ -19,7 +19,7 @@ export const RouteError = ({ error, reset }: ErrorComponentProps) => {
         >
             <TriangleAlert className="size-8 text-(--gold)" strokeWidth={1.4} />
             <h2 className="mt-5 text-lg font-semibold text-(--bone)">This page could not be loaded</h2>
-            <p className="mt-2 max-w-md text-sm leading-6 text-(--bone-muted)">{error.message}</p>
+            <p className="mt-2 max-w-md text-sm/6 text-(--bone-muted)">{error.message}</p>
             <button
                 type="button"
                 onClick={retry}

@@ -7,7 +7,7 @@ import { MyBookingsFilteredPage } from "@/features/my-bookings/components/MyBook
 
 const Route = getRouteApi("/_bookings/my-bookings");
 
-export function MyBookingsPageHost() {
+export const MyBookingsPageHost = () => {
     const { myBookingsStatsQueryOptions } = Route.useRouteContext();
 
     const { data: hasBookings } = useSuspenseQuery({
@@ -25,4 +25,4 @@ export function MyBookingsPageHost() {
     }
 
     return <EmptyBookings hasQuery={false} />;
-}
+};
