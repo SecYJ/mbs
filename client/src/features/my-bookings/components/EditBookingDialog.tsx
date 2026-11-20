@@ -2,15 +2,18 @@ import { Suspense } from "react";
 
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { EditBookingForm } from "@/features/my-bookings/components/EditBookingForm";
-import { useMyBookingsEdit } from "@/features/my-bookings/components/MyBookingsEditProvider";
+import { MyBookingsEditContext } from "@/features/my-bookings/machines/my-bookings-edit.context";
 
 export const EditBookingDialog = () => {
-    const booking = useMyBookingsEdit((state) => state.editingBooking);
-    const { closeEdit } = useMyBookingsEdit((state) => state.actions);
+    const editActor = MyBookingsEditContext.useActorRef();
+    const isEditing = MyBookingsEditContext.useSelector((snapshot) => snapshot.matches("editing"));
+    const booking = MyBookingsEditContext.useSelector((snapshot) => snapshot.context.booking);
+
+    const closeEdit = () => editActor.send({ type: "CLOSE" });
 
     return (
         <Dialog
-            open={booking !== null}
+            open={isEditing}
             onOpenChange={(open) => {
                 if (!open) closeEdit();
             }}
