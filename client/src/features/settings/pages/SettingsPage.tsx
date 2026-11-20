@@ -1,21 +1,16 @@
 import { Bell, SlidersHorizontal, Volume2, VolumeX } from "lucide-react";
-import { useShallow } from "zustand/shallow";
 
 import { PasswordResetSection } from "@/features/settings/components/PasswordResetSection";
 import { playNotificationSound } from "@/features/settings/notification-sound";
 import { cn } from "@/lib/utils";
-import { usePersistentClientStore } from "@/stores/persistent-client-store";
+import { PreferencesContext } from "@/stores/preferences.context";
 
 export const SettingsPage = () => {
-    const [soundEnabled, { updateUserPreferences }] = usePersistentClientStore(
-        useShallow((s) => [s.userPreferences.soundEnabled, s.actions]),
-    );
+    const preferencesActor = PreferencesContext.useActorRef();
+    const soundEnabled = PreferencesContext.useSelector((snapshot) => snapshot.context.soundEnabled);
 
     const handleSoundToggle = () => {
-        updateUserPreferences((current) => ({
-            ...current,
-            soundEnabled: !current.soundEnabled,
-        }));
+        preferencesActor.send({ type: "TOGGLE_SOUND" });
     };
 
     const handleTestSound = () => {

@@ -5,7 +5,7 @@ import { type ReactNode } from "react";
 
 import { DefaultError } from "@/components/DefaultError";
 import { NotFound } from "@/components/NotFound";
-import { PersistentClientStoreHydrator } from "@/stores/PersistentClientStoreHydrator";
+import { PreferencesProvider } from "@/stores/PreferencesProvider";
 
 import appCss from "@/styles.css?url";
 
@@ -20,8 +20,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
                 <HeadContent />
             </head>
             <body className="font-sans wrap-anywhere antialiased selection:bg-[rgba(79,184,178,0.24)]">
-                <PersistentClientStoreHydrator />
-                {children}
+                <PreferencesProvider>{children}</PreferencesProvider>
                 <ReactQueryDevtools buttonPosition="bottom-left" />
                 <Scripts />
             </body>

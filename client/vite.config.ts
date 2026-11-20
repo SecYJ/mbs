@@ -100,6 +100,7 @@ const config = defineConfig({
                                 { name: "calendar", test: /node_modules[\\/]@fullcalendar[\\/]/ },
                                 { name: "ui", test: /node_modules[\\/]@base-ui[\\/]/ },
                                 { name: "legend-list", test: /node_modules[\\/]@legendapp[\\/]list[\\/]/ },
+                                { name: "xstate", test: /node_modules[\\/](xstate|@xstate[\\/]react)[\\/]/ },
                             ],
                         },
                     },
