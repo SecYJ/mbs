@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_bookings/rooms/$roomId")({
     },
     loaderDeps: (deps) => deps.search,
     beforeLoad: async ({ context: { queryClient }, params: { roomId } }) => {
-        const room = await queryClient.ensureQueryData(bookingCalendarQueries.room(roomId));
+        const room = await queryClient.query({ ...bookingCalendarQueries.room(roomId), staleTime: "static" });
 
         if (!room) {
             throw notFound();
@@ -27,9 +27,9 @@ export const Route = createFileRoute("/_bookings/rooms/$roomId")({
     },
     loader: ({ context: { queryClient }, params: { roomId }, deps: { date } }) => {
         // Warms the reservation editor dialog (room switcher + attendee users).
-        queryClient.ensureQueryData(bookingCalendarQueries.data());
-        queryClient.ensureQueryData(bookingCalendarQueries.roomDayEvents({ roomId, date }));
-        return queryClient.ensureQueryData(bookingCalendarQueries.room(roomId));
+        queryClient.query({ ...bookingCalendarQueries.data(), staleTime: "static" });
+        queryClient.query({ ...bookingCalendarQueries.roomDayEvents({ roomId, date }), staleTime: "static" });
+        return queryClient.query({ ...bookingCalendarQueries.room(roomId), staleTime: "static" });
     },
     head: ({ loaderData }) => {
         return {

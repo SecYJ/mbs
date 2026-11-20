@@ -26,8 +26,8 @@ export const Route = createFileRoute("/_bookings/my-bookings")({
         };
     },
     loader: ({ context }) => {
-        context.queryClient.ensureQueryData(context.myBookingsListQueryOptions);
-        context.queryClient.ensureQueryData(context.myBookingsStatsQueryOptions);
+        context.queryClient.query({ ...context.myBookingsListQueryOptions, staleTime: "static" });
+        context.queryClient.query({ ...context.myBookingsStatsQueryOptions, staleTime: "static" });
     },
 
     head: () => {

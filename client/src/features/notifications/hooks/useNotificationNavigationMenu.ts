@@ -41,7 +41,7 @@ export const useNotificationNavigationMenu = () => {
     };
 
     const prefetchNotifications = (filter: NotificationFilter) => {
-        void queryClient.ensureQueryData(notificationQueries.list(filter));
+        void queryClient.query({ ...notificationQueries.list(filter), staleTime: "static" });
     };
 
     const closeMenu = () => setVisibleFilter(null);

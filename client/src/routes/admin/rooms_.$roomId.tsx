@@ -10,7 +10,8 @@ export const Route = createFileRoute("/admin/rooms_/$roomId")({
     params: z.object({
         roomId: z.uuid(),
     }),
-    loader: ({ context: { queryClient }, params }) => queryClient.ensureQueryData(roomQueries.detail(params.roomId)),
+    loader: ({ context: { queryClient }, params }) =>
+        queryClient.query({ ...roomQueries.detail(params.roomId), staleTime: "static" }),
     head: ({ loaderData }) => {
         return {
             meta: [{ title: `${loaderData?.name ?? "Room Details"} | Meridian` }],

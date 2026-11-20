@@ -13,7 +13,7 @@ export const Route = createFileRoute("/admin/users")({
     },
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(userQueries.list(deps));
+        queryClient.query({ ...userQueries.list(deps), staleTime: "static" });
     },
     head: () => {
         return {

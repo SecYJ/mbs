@@ -17,7 +17,7 @@ export const Route = createFileRoute("/admin/rooms")({
         return { status, sort, q };
     },
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(roomQueries.list(deps));
+        queryClient.query({ ...roomQueries.list(deps), staleTime: "static" });
     },
     head: () => {
         return {

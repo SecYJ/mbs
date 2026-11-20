@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_bookings/notifications")({
     },
     loaderDeps: (deps) => deps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(notificationQueries.list(deps.filter));
+        queryClient.query({ ...notificationQueries.list(deps.filter), staleTime: "static" });
     },
     head: () => {
         return {

@@ -5,7 +5,7 @@ import { bookingCalendarQueries } from "@/features/bookings/services/queries";
 
 export const Route = createFileRoute("/_bookings/bookings_/$bookingId")({
     loader: ({ context: { queryClient }, params }) => {
-        return queryClient.ensureQueryData(bookingCalendarQueries.detail(params.bookingId));
+        return queryClient.query({ ...bookingCalendarQueries.detail(params.bookingId), staleTime: "static" });
     },
     head: ({ loaderData }) => {
         return {

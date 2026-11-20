@@ -16,8 +16,8 @@ export const Route = createFileRoute("/admin/bookings")({
     },
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(adminBookingQueries.list(deps));
-        queryClient.ensureQueryData(adminBookingQueries.stats());
+        queryClient.query({ ...adminBookingQueries.list(deps), staleTime: "static" });
+        queryClient.query({ ...adminBookingQueries.stats(), staleTime: "static" });
     },
     head: () => {
         return {
