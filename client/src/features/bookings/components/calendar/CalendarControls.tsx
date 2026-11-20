@@ -2,15 +2,14 @@ import { useIsFetching, useSuspenseQuery } from "@tanstack/react-query";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { format, isWithinInterval, subMilliseconds } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useShallow } from "zustand/shallow";
 
 import { RoomFiltersControl } from "@/features/bookings/components/calendar/RoomFiltersControl";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 import {
     bookingCalendarViewMap,
     bookingCalendarViews,
 } from "@/features/bookings/schemas/booking-calendar-search.schema";
 import { bookingCalendarQueries } from "@/features/bookings/services/queries";
-import { useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
 import { cn } from "@/lib/utils";
 
 export const CalendarControlRenderer = () => {
@@ -33,26 +32,19 @@ const CalendarControls = () => {
             queryKey: bookingCalendarQueries.eventsKey(),
         }) > 0;
 
-    const { calendar, viewContainsToday, todayButtonLabel } = useBookingCalendarStore(
-        useShallow(({ calendar: calendarInstance, visibleRange }) => {
-            const isTodayVisible = visibleRange
-                ? isWithinInterval(now, {
-                      start: visibleRange.activeStart,
-                      end: subMilliseconds(visibleRange.activeEnd, 1),
-                  })
-                : true;
+    const calendar = BookingCalendarContext.useSelector((snapshot) => snapshot.context.calendar);
+    const visibleRange = BookingCalendarContext.useSelector((snapshot) => snapshot.context.visibleRange);
 
-            const buttonLabel = isTodayVisible
-                ? `Today · ${format(now, "EEEE, MMMM d, yyyy")}`
-                : (visibleRange?.title ?? format(now, "MMMM yyyy"));
+    const viewContainsToday = visibleRange
+        ? isWithinInterval(now, {
+              start: visibleRange.activeStart,
+              end: subMilliseconds(visibleRange.activeEnd, 1),
+          })
+        : true;
 
-            return {
-                calendar: calendarInstance,
-                viewContainsToday: isTodayVisible,
-                todayButtonLabel: buttonLabel,
-            };
-        }),
-    );
+    const todayButtonLabel = viewContainsToday
+        ? `Today · ${format(now, "EEEE, MMMM d, yyyy")}`
+        : (visibleRange?.title ?? format(now, "MMMM yyyy"));
 
     const goToCalendarDate = (direction: "next" | "prev") => {
         const api = calendar?.getApi();

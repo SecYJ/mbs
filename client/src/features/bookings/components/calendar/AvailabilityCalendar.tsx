@@ -11,9 +11,9 @@ import { addMinutes, isPast } from "date-fns";
 import { useDeferredValue } from "react";
 
 import { useBookingCalendarEventsContext } from "@/features/bookings/contexts/BookingCalendarEventsContext";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 import { bookingCalendarViewMap } from "@/features/bookings/schemas/booking-calendar-search.schema";
 import { bookingCalendarQueries, type BookingCalendarEvent } from "@/features/bookings/services/queries";
-import { useBookingCalendarActions } from "@/features/bookings/stores/BookingCalendarStore";
 import { isPastCalendarEvent } from "@/features/bookings/utils/calendar-event";
 
 export const AvailabilityCalendar = () => {
@@ -36,7 +36,7 @@ export const AvailabilityCalendar = () => {
         },
     });
 
-    const { openExistingReservation, openNewReservation, setCalendar, setVisibleRange } = useBookingCalendarActions();
+    const calendarActor = BookingCalendarContext.useActorRef();
 
     const handleDateClick = (info: DateClickArg) => {
         if (isPast(info.date)) {
@@ -44,14 +44,17 @@ export const AvailabilityCalendar = () => {
         }
 
         if (!info.resource?.id) {
-            openNewReservation();
+            calendarActor.send({ type: "OPEN_NEW" });
             return;
         }
 
-        openNewReservation({
-            roomId: info.resource.id,
-            start: info.date,
-            end: addMinutes(info.date, 30),
+        calendarActor.send({
+            type: "OPEN_NEW",
+            initialDetails: {
+                roomId: info.resource.id,
+                start: info.date,
+                end: addMinutes(info.date, 30),
+            },
         });
     };
 
@@ -61,14 +64,17 @@ export const AvailabilityCalendar = () => {
         }
 
         if (!info.resource?.id) {
-            openNewReservation();
+            calendarActor.send({ type: "OPEN_NEW" });
             return;
         }
 
-        openNewReservation({
-            roomId: info.resource.id,
-            start: info.start,
-            end: info.end,
+        calendarActor.send({
+            type: "OPEN_NEW",
+            initialDetails: {
+                roomId: info.resource.id,
+                start: info.start,
+                end: info.end,
+            },
         });
     };
 
@@ -79,13 +85,13 @@ export const AvailabilityCalendar = () => {
             return;
         }
 
-        openExistingReservation(info.event.toPlainObject() as BookingCalendarEvent);
+        calendarActor.send({ type: "OPEN_EXISTING", event: info.event.toPlainObject() as BookingCalendarEvent });
     };
 
     return (
         <div className="fc-dark-theme border-y border-(--hairline) py-2 animate-fade-up animation-duration-700 [animation-delay:400ms]">
             <FullCalendar
-                ref={setCalendar}
+                ref={(calendar) => calendarActor.send({ type: "CALENDAR_SET", calendar })}
                 plugins={[resourceTimeGridPlugin, timeGridPlugin, dayGridPlugin, multiMonthPlugin, interactionPlugin]}
                 initialView={bookingCalendarViewMap[search.view]}
                 resources={resources}
@@ -152,7 +158,7 @@ export const AvailabilityCalendar = () => {
                         info.el.setAttribute("title", "Past booking");
                     }
                 }}
-                datesSet={setVisibleRange}
+                datesSet={(arg) => calendarActor.send({ type: "DATES_SET", view: arg.view })}
                 dateClick={handleDateClick}
                 select={handleSelect}
                 eventClick={handleEventClick}

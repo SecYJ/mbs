@@ -10,20 +10,17 @@ import { NextOpening } from "@/features/bookings/components/room-day/NextOpening
 import { RoomDaySummary } from "@/features/bookings/components/room-day/RoomDaySummary";
 import { Schedule } from "@/features/bookings/components/room-day/Schedule";
 import { BookingCalendarEventsProvider } from "@/features/bookings/contexts/BookingCalendarEventsContext";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 import { bookingCalendarQueries, type BookingCalendarEvent } from "@/features/bookings/services/queries";
-import {
-    BookingCalendarStoreProvider,
-    useBookingCalendarActions,
-} from "@/features/bookings/stores/BookingCalendarStore";
 import { getRoomDayModel } from "@/features/bookings/utils/room-day";
 
 const Route = getRouteApi("/_bookings/rooms/$roomId");
 
 export const RoomBookingDayPage = () => {
     return (
-        <BookingCalendarStoreProvider>
+        <BookingCalendarContext.Provider>
             <RoomBookingDayPageContent />
-        </BookingCalendarStoreProvider>
+        </BookingCalendarContext.Provider>
     );
 };
 
@@ -31,7 +28,7 @@ const RoomBookingDayPageContent = () => {
     const { roomId } = Route.useParams();
     const { date } = Route.useSearch();
     const navigate = Route.useNavigate();
-    const { openNewReservation, openExistingReservation } = useBookingCalendarActions();
+    const calendarActor = BookingCalendarContext.useActorRef();
     const deferredDate = useDeferredValue(date);
     const { calendarEvents, room } = useSuspenseQueries({
         queries: [
@@ -73,11 +70,11 @@ const RoomBookingDayPageContent = () => {
     };
 
     const openReservationEditor = (slot: { start: Date; end: Date }) => {
-        openNewReservation({ roomId, start: slot.start, end: slot.end });
+        calendarActor.send({ type: "OPEN_NEW", initialDetails: { roomId, start: slot.start, end: slot.end } });
     };
 
     const openEventDialog = (event: BookingCalendarEvent) => {
-        openExistingReservation(event);
+        calendarActor.send({ type: "OPEN_EXISTING", event });
     };
 
     return (

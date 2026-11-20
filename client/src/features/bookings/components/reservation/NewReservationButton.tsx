@@ -1,12 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 import { bookingCalendarQueries } from "@/features/bookings/services/queries";
-import { useBookingCalendarActions } from "@/features/bookings/stores/BookingCalendarStore";
 import { cn } from "@/lib/utils";
 
 export const NewReservationButton = () => {
-    const { openNewReservation } = useBookingCalendarActions();
+    const calendarActor = BookingCalendarContext.useActorRef();
 
     const { data: hasBookableRooms } = useSuspenseQuery({
         ...bookingCalendarQueries.roomCatalog(),
@@ -16,7 +16,7 @@ export const NewReservationButton = () => {
     return (
         <button
             type="button"
-            onClick={() => openNewReservation()}
+            onClick={() => calendarActor.send({ type: "OPEN_NEW" })}
             disabled={!hasBookableRooms}
             className={cn(
                 "group relative flex h-11 items-center justify-center gap-3 self-start border border-(--bone) bg-(--bone) px-6 text-[0.68rem] font-semibold tracking-[0.3em] text-black uppercase transition-colors duration-300 xl:self-center",
