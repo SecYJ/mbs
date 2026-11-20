@@ -27,7 +27,7 @@ export const DefaultError = ({ reset }: ErrorComponentProps) => {
 
             <main className="relative mx-auto w-full max-w-2xl px-8 py-20 sm:px-12">
                 {/* Monogram — matched with the app's sign-in and 404 voice */}
-                <div className="animate-fade-up animation-duration-700 mb-16 flex items-center gap-4 [animation-delay:100ms]">
+                <div className="mb-16 flex items-center gap-4 animate-fade-up animation-duration-700 [animation-delay:100ms]">
                     <div className="inline-flex size-11 items-center justify-center border border-(--gold)">
                         <span className="display-italic text-[1.35rem] leading-none text-(--gold)">M</span>
                     </div>
@@ -54,7 +54,7 @@ export const DefaultError = ({ reset }: ErrorComponentProps) => {
                 </div>
 
                 {/* Actions */}
-                <div className="animate-fade-up animation-duration-800 mt-10 flex flex-col gap-3 [animation-delay:400ms] sm:flex-row">
+                <div className="mt-10 flex flex-col gap-3 animate-fade-up animation-duration-800 [animation-delay:400ms] sm:flex-row">
                     <button
                         type="button"
                         onClick={retry}
@@ -79,7 +79,7 @@ export const DefaultError = ({ reset }: ErrorComponentProps) => {
                 </div>
 
                 {/* Footer — tabular colophon matches login / 404 */}
-                <div className="animate-fade-up animation-duration-700 mt-16 flex items-center justify-between border-t border-(--hairline) pt-5 [animation-delay:600ms]">
+                <div className="mt-16 flex items-center justify-between border-t border-(--hairline) pt-5 animate-fade-up animation-duration-700 [animation-delay:600ms]">
                     <span className="tabular-num text-[0.62rem] tracking-[0.2em] text-(--bone-faint)">
                         &copy; {year}
                     </span>

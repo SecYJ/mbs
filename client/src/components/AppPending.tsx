@@ -78,7 +78,7 @@ export const AppPending = () => {
                             <div
                                 key={room.id}
                                 className={cn(
-                                    "animate-fade-up animation-duration-620 grid min-h-16 grid-cols-[3.75rem_1fr] sm:grid-cols-[5.5rem_1fr]",
+                                    "grid min-h-16 grid-cols-[3.75rem_1fr] animate-fade-up animation-duration-620 sm:grid-cols-[5.5rem_1fr]",
                                     room.delayClassName,
                                 )}
                             >

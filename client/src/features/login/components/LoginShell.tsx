@@ -19,27 +19,27 @@ export const LoginShell = ({ children }: { children: ReactNode }) => {
                     className="hairline-draw-in pointer-events-none absolute inset-y-0 right-24 w-px bg-(--hairline) [animation-delay:300ms]"
                 />
 
-                <div className="animate-fade-up animation-duration-700 absolute top-14 left-14 flex items-start gap-3 [animation-delay:100ms]">
+                <div className="absolute top-14 left-14 flex items-start gap-3 animate-fade-up animation-duration-700 [animation-delay:100ms]">
                     <span className="font-['Fraunces'] text-[22px] leading-none text-(--gold)">&#9484;</span>
                     <span className="eyebrow mt-1 text-(--gold)">Suite · Meridian</span>
                 </div>
 
-                <div className="animate-fade-up animation-duration-700 absolute top-14 right-32 flex items-center gap-3 [animation-delay:200ms]">
+                <div className="absolute top-14 right-32 flex items-center gap-3 animate-fade-up animation-duration-700 [animation-delay:200ms]">
                     <span className="eyebrow">Chapter</span>
                     <span className="tabular-num text-[0.7rem] tracking-[0.2em] text-(--bone-muted)">I / III</span>
                 </div>
 
                 <div className="relative z-10 mt-auto flex w-full flex-col px-20 pb-20">
-                    <p className="eyebrow animate-fade-up animation-duration-800 mb-14 text-(--gold) [animation-delay:300ms]">
+                    <p className="eyebrow mb-14 text-(--gold) animate-fade-up animation-duration-800 [animation-delay:300ms]">
                         Meridian &middot; Meeting Concierge
                     </p>
 
-                    <h2 className="display-italic animate-fade-up animation-duration-900 text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone) [animation-delay:450ms]">
+                    <h2 className="display-italic text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone) animate-fade-up animation-duration-900 [animation-delay:450ms]">
                         Reserve
                         <br />
                         the room.
                     </h2>
-                    <h2 className="display-italic animate-fade-up animation-duration-900 mt-4 pl-[18%] text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone-dim) [animation-delay:650ms]">
+                    <h2 className="display-italic mt-4 pl-[18%] text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone-dim) animate-fade-up animation-duration-900 [animation-delay:650ms]">
                         Reclaim
                         <br />
                         the hour.
@@ -50,13 +50,13 @@ export const LoginShell = ({ children }: { children: ReactNode }) => {
                         className="hairline-draw-in mt-14 h-px w-48 bg-(--hairline-strong) [animation-delay:900ms]"
                     />
 
-                    <p className="animate-fade-up animation-duration-800 mt-6 max-w-[44ch] text-[0.88rem] leading-relaxed text-(--bone-muted) [animation-delay:1000ms]">
+                    <p className="mt-6 max-w-[44ch] text-[0.88rem] leading-relaxed text-(--bone-muted) animate-fade-up animation-duration-800 [animation-delay:1000ms]">
                         A quiet ledger for shared rooms &mdash; where every reservation is intentional and every hour
                         accounted for.
                     </p>
                 </div>
 
-                <div className="animate-fade-up animation-duration-700 absolute right-32 bottom-14 flex items-center gap-3 [animation-delay:900ms]">
+                <div className="absolute right-32 bottom-14 flex items-center gap-3 animate-fade-up animation-duration-700 [animation-delay:900ms]">
                     <span className="eyebrow">Folio</span>
                     <span className="tabular-num text-[0.7rem] tracking-[0.2em] text-(--bone-muted)">
                         001 &middot; {year}
@@ -65,13 +65,13 @@ export const LoginShell = ({ children }: { children: ReactNode }) => {
             </aside>
 
             <main className="relative flex w-full flex-col justify-center bg-[#050505] px-8 sm:px-14 lg:w-[42%] lg:px-16 xl:px-20">
-                <div className="animate-fade-up animation-duration-700 absolute top-8 left-8 flex items-center gap-3 [animation-delay:100ms] lg:hidden">
+                <div className="absolute top-8 left-8 flex items-center gap-3 animate-fade-up animation-duration-700 [animation-delay:100ms] lg:hidden">
                     <span className="font-['Fraunces'] text-[18px] leading-none text-(--gold)">&#9484;</span>
                     <span className="eyebrow text-(--gold)">Suite · Meridian</span>
                 </div>
 
                 <div className="relative mx-auto w-full max-w-100 py-20">
-                    <div className="animate-fade-up animation-duration-700 mb-16 flex items-center gap-4 [animation-delay:150ms]">
+                    <div className="mb-16 flex items-center gap-4 animate-fade-up animation-duration-700 [animation-delay:150ms]">
                         <div className="inline-flex size-11 items-center justify-center border border-(--gold)">
                             <span className="display-italic text-[1.35rem] leading-none text-(--gold)">M</span>
                         </div>
@@ -95,7 +95,7 @@ export const LoginShell = ({ children }: { children: ReactNode }) => {
 
                     {children}
 
-                    <div className="animate-fade-up animation-duration-800 mt-12 [animation-delay:600ms]">
+                    <div className="mt-12 animate-fade-up animation-duration-800 [animation-delay:600ms]">
                         <div className="flex items-center gap-4">
                             <div aria-hidden className="h-px flex-1 bg-(--hairline)" />
                             <span className="eyebrow">Or</span>
@@ -113,7 +113,7 @@ export const LoginShell = ({ children }: { children: ReactNode }) => {
                     </div>
                 </div>
 
-                <div className="animate-fade-up animation-duration-700 absolute inset-x-0 bottom-6 flex items-center justify-between px-8 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
+                <div className="absolute inset-x-0 bottom-6 flex items-center justify-between px-8 animate-fade-up animation-duration-700 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
                     <span className="tabular-num text-[0.62rem] tracking-[0.2em] text-(--bone-faint)">
                         &copy; {year}
                     </span>

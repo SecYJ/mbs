@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
+    vi.restoreAllMocks();
 });
 
 describe("client env", () => {
@@ -19,6 +20,7 @@ describe("client env", () => {
     });
 
     it("fails when the module loads without SERVER_ORIGIN, so a bad deploy stops at startup", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => {});
         vi.stubEnv("SERVER_ORIGIN", undefined);
         vi.stubEnv("SERVER_API_VERSION", "v1");
 
@@ -26,6 +28,7 @@ describe("client env", () => {
     });
 
     it("treats an empty value as missing", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => {});
         vi.stubEnv("SERVER_ORIGIN", "http://localhost:3000");
         vi.stubEnv("SERVER_API_VERSION", "");
 
@@ -33,6 +36,7 @@ describe("client env", () => {
     });
 
     it("rejects a SERVER_ORIGIN that is not a URL", async () => {
+        vi.spyOn(console, "error").mockImplementation(() => {});
         vi.stubEnv("SERVER_ORIGIN", "not a url");
         vi.stubEnv("SERVER_API_VERSION", "v1");
 

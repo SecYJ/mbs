@@ -12,7 +12,7 @@ export const ForgotPasswordForm = () => {
         return (
             <section
                 aria-live="polite"
-                className="animate-fade-up animation-duration-800 mt-12 space-y-8 [animation-delay:0ms]"
+                className="mt-12 space-y-8 animate-fade-up animation-duration-800 [animation-delay:0ms]"
             >
                 <div className="flex items-start gap-4 border-l border-(--gold) pl-5">
                     <div className="inline-flex size-9 shrink-0 items-center justify-center border border-(--hairline-strong) text-(--gold)">
@@ -51,7 +51,7 @@ export const ForgotPasswordForm = () => {
     return (
         <form
             onSubmit={onSubmit}
-            className="animate-fade-up animation-duration-800 mt-12 space-y-8 [animation-delay:400ms]"
+            className="mt-12 space-y-8 animate-fade-up animation-duration-800 [animation-delay:400ms]"
         >
             <Controller
                 control={form.control}

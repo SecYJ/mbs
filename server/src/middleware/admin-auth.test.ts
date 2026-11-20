@@ -25,7 +25,10 @@ type Actor = { id: string; headers: Headers };
 const createAccount = async (name: string, role: string) => {
     const context = await auth.$context;
     const email = `${name}@example.test`;
-    const user = await context.internalAdapter.createUser({ email, name, role, emailVerified: true });
+    const user = await context.internalAdapter.createUser(
+        { email, name, role, emailVerified: true },
+        { method: "email-password" },
+    );
 
     await context.internalAdapter.linkAccount({
         accountId: user.id,

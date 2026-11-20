@@ -6,6 +6,7 @@ export default defineConfig({
     tabWidth: 4,
     sortImports: true,
     sortTailwindcss: {
+        stylesheet: "./client/src/styles.css",
         functions: ["cn"],
     },
 });

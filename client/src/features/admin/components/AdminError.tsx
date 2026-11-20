@@ -15,7 +15,9 @@ export const AdminError = ({ error, reset }: ErrorComponentProps) => {
         <div role="alert" className="flex flex-col items-center justify-center px-6 py-24 text-center">
             <TriangleAlert className="size-8 text-(--a-text-muted)" strokeWidth={1.2} />
             <h2 className="mt-5 text-base font-semibold text-(--a-text)">This page could not be loaded</h2>
-            <p className="mt-1.5 max-w-sm text-sm/relaxed text-(--a-text-secondary)">{error.message}</p>
+            <p className="mt-1.5 max-w-sm text-sm/relaxed text-(--a-text-secondary)">
+                {error instanceof Error ? error.message : "Something went wrong."}
+            </p>
             <button
                 type="button"
                 onClick={retry}

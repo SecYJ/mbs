@@ -1,5 +1,5 @@
 import { createServerOnlyFn } from "@tanstack/react-start";
-import { getRequestHeader, getResponseHeaders } from "@tanstack/react-start/server";
+import { appendResponseHeader, getRequestHeader } from "@tanstack/react-start/server";
 import ky, { isHTTPError } from "ky";
 import { z } from "zod";
 
@@ -40,10 +40,8 @@ export const getServerApiClient = createServerOnlyFn(() =>
             afterResponse: [
                 ({ response }) => {
                     // One page request can make several API calls; append so an earlier call's cookies survive.
-                    const responseHeaders = getResponseHeaders();
-
                     for (const setCookie of response.headers.getSetCookie()) {
-                        responseHeaders.append("set-cookie", setCookie);
+                        appendResponseHeader("set-cookie", setCookie);
                     }
                 },
             ],

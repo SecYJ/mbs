@@ -474,3 +474,10 @@ export const markBookingNotificationsRead = async (bookingId: string, userId: st
             ),
         );
 };
+
+const hello = (fn: () => void) => {
+    fn();
+    return "world";
+};
+
+hello(() => null);

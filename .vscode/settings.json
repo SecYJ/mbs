@@ -13,6 +13,5 @@
     "js/ts.experimental.useTsgo": true,
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "oxc.oxc-vscode",
-    "oxc.fmt.configPath": "oxfmt.config.ts",
-    "oxc.configPath": "oxlint.config.ts"
+    "oxc.fmt.configPath": "oxfmt.config.ts"
 }

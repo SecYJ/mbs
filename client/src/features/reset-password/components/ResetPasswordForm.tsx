@@ -22,7 +22,7 @@ const ValidResetForm = ({ token }: { token: string }) => {
 
     return (
         <>
-            <div className="animate-fade-up animation-duration-800 mt-14 text-center [animation-delay:320ms]">
+            <div className="mt-14 text-center animate-fade-up animation-duration-800 [animation-delay:320ms]">
                 <p className="eyebrow text-(--gold)">Issue a new passphrase</p>
                 <h1 className="display-italic mt-3 text-[2.6rem] leading-none tracking-[-0.02em] text-(--bone)">
                     Set the cipher.
@@ -35,7 +35,7 @@ const ValidResetForm = ({ token }: { token: string }) => {
 
             <form
                 onSubmit={onSubmit}
-                className="animate-fade-up animation-duration-800 mt-12 space-y-7 [animation-delay:400ms]"
+                className="mt-12 space-y-7 animate-fade-up animation-duration-800 [animation-delay:400ms]"
             >
                 <PasswordInput
                     label="New Passphrase"
@@ -101,7 +101,7 @@ const ValidResetForm = ({ token }: { token: string }) => {
 
 const InvalidLinkState = () => {
     return (
-        <section className="animate-fade-up animation-duration-800 mt-14 [animation-delay:320ms]" aria-live="polite">
+        <section className="mt-14 animate-fade-up animation-duration-800 [animation-delay:320ms]" aria-live="polite">
             <div className="text-center">
                 <p className="eyebrow text-(--gold)">Recovery link</p>
                 <h1 className="display-italic mt-3 text-[2.6rem] leading-none tracking-[-0.02em] text-(--bone)">

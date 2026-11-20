@@ -13,7 +13,7 @@ export const EmptyState = ({
     description: string;
     action?: ReactNode;
 }) => (
-    <section className="animate-fade-up animation-duration-700 border-y border-(--hairline) py-16 [animation-delay:400ms]">
+    <section className="border-y border-(--hairline) py-16 animate-fade-up animation-duration-700 [animation-delay:400ms]">
         <div className="mx-auto flex max-w-xl flex-col items-center px-6 text-center">
             <div className="relative mb-6 flex size-20 items-center justify-center border border-(--hairline) bg-(--surface-01)">
                 <span aria-hidden className="absolute inset-3 border border-dashed border-(--hairline)" />

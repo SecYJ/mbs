@@ -33,6 +33,7 @@ const config = defineConfig({
         projects: [
             {
                 // Unit tests exercise handlers directly, without Start's RPC compiler.
+                extends: false,
                 resolve: {
                     alias: {
                         "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -55,6 +56,7 @@ const config = defineConfig({
                     include: ["src/**/*.browser.test.tsx"],
                     browser: {
                         enabled: true,
+                        headless: true,
                         provider: playwright({
                             contextOptions: {
                                 colorScheme: "dark",

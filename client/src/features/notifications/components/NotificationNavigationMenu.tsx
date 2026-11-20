@@ -151,7 +151,7 @@ const NotificationMenuTrigger = ({ unreadBadgeLabel, unreadCount }: Notification
     >
         <Bell className="size-4" strokeWidth={1.4} />
         {unreadCount > 0 ? (
-            <span className="animate-signal-pulse absolute -top-1 -right-1 min-w-4 rounded-full border border-black bg-(--signal) px-1 text-center text-[0.55rem]/4 font-bold text-black">
+            <span className="absolute -top-1 -right-1 min-w-4 animate-signal-pulse rounded-full border border-black bg-(--signal) px-1 text-center text-[0.55rem]/4 font-bold text-black">
                 {unreadBadgeLabel}
             </span>
         ) : null}

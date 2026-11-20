@@ -1,15 +1,14 @@
 {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
     "hooks": {
-        "PostToolUse": [
+        "Stop": [
             {
-                "matcher": "Write|Edit",
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "bash .claude/scripts/post-edit-check.sh",
-                        "timeout": 60,
-                        "statusMessage": "Linting & typechecking edits..."
+                        "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/scripts/stop-check.sh\"",
+                        "timeout": 600,
+                        "statusMessage": "Formatting, then running knip, typecheck, lint & tests..."
                     }
                 ]
             }

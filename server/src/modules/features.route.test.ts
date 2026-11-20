@@ -203,11 +203,13 @@ describe("feature error responses", () => {
         [new ValidationError(), 400, "Validation Failed"],
         [new Error("private database details"), 500, "Internal Server Error"],
     ])("handles a rejected service with %s", async (error, statusCode, message) => {
+        const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
         vi.mocked(getMyBookingsDataService).mockRejectedValue(error);
 
         const response = await fetch(`${origin}/mybooking`);
 
         expect(response.status).toBe(statusCode);
         expect(await response.json()).toEqual({ message });
+        consoleError.mockRestore();
     });
 });

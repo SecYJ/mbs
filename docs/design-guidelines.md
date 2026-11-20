@@ -252,11 +252,7 @@ Inputs are the only form element style in the system. Built on the shadcn
 
 ```html
 <button
-    class="group relative flex h-12 w-full items-center justify-center gap-3
-  border border-[var(--bone)] bg-[var(--bone)]
-  text-[0.72rem] font-semibold tracking-[0.3em] uppercase text-black
-  transition-all duration-300
-  hover:bg-white hover:border-white hover:tracking-[0.34em]"
+    class="group relative flex h-12 w-full items-center justify-center gap-3 border border-[var(--bone)] bg-[var(--bone)] text-[0.72rem] font-semibold tracking-[0.3em] text-black uppercase transition-all duration-300 hover:border-white hover:bg-white hover:tracking-[0.34em]"
 >
     <span>Label</span>
     <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />

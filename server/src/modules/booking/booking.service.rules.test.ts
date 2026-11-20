@@ -60,6 +60,8 @@ const exclusionViolation = () => {
     });
 };
 
+const running = () => existingBooking({ startTime: new Date(Date.now() - hour), endTime: new Date(Date.now() + hour) });
+
 beforeEach(() => {
     vi.mocked(repo.lockBookingRoom).mockResolvedValue({ available: true, maxBookingDurationHours: 8 });
     vi.mocked(repo.getExistingAttendeeCount).mockImplementation(async (ids) => ids.length);
@@ -166,9 +168,6 @@ describe("editing a booking", () => {
     });
 
     describe("while the meeting is running", () => {
-        const running = () =>
-            existingBooking({ startTime: new Date(Date.now() - hour), endTime: new Date(Date.now() + hour) });
-
         it("allows changes that keep the start time", async () => {
             const existing = running();
             vi.mocked(repo.getBookingForChange).mockResolvedValue(existing);

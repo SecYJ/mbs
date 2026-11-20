@@ -13,7 +13,7 @@ vi.mock("@tanstack/react-start", () => ({
 }));
 vi.mock("@tanstack/react-start/server", () => ({
     getRequestHeader: (name: string) => requestHeaders.get(name),
-    getResponseHeaders: () => responseHeaders.current,
+    appendResponseHeader: (name: string, value: string) => responseHeaders.current.append(name, value),
 }));
 vi.mock("@/env", () => ({ env: { SERVER_ORIGIN: "http://127.0.0.1:3000", SERVER_API_VERSION: "v1" } }));
 
