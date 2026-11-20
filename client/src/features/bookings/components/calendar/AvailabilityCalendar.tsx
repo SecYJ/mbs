@@ -91,7 +91,9 @@ export const AvailabilityCalendar = () => {
     return (
         <div className="fc-dark-theme border-y border-(--hairline) py-2 animate-fade-up animation-duration-700 [animation-delay:400ms]">
             <FullCalendar
-                ref={(calendar) => calendarActor.send({ type: "CALENDAR_SET", calendar })}
+                ref={(calendar) => {
+                    calendarActor.send({ type: "CALENDAR_SET", calendar });
+                }}
                 plugins={[resourceTimeGridPlugin, timeGridPlugin, dayGridPlugin, multiMonthPlugin, interactionPlugin]}
                 initialView={bookingCalendarViewMap[search.view]}
                 resources={resources}

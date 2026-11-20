@@ -8,6 +8,7 @@ import { PreferencesContext } from "@/stores/preferences.context";
 export const SettingsPage = () => {
     const preferencesActor = PreferencesContext.useActorRef();
     const soundEnabled = PreferencesContext.useSelector((snapshot) => snapshot.context.soundEnabled);
+    const isPreferencesReady = PreferencesContext.useSelector((snapshot) => snapshot.matches("ready"));
 
     const handleSoundToggle = () => {
         preferencesActor.send({ type: "TOGGLE_SOUND" });
@@ -67,6 +68,7 @@ export const SettingsPage = () => {
                             role="switch"
                             aria-checked={soundEnabled}
                             onClick={handleSoundToggle}
+                            disabled={!isPreferencesReady}
                             className={cn(
                                 "relative h-7 w-12 cursor-pointer border transition-colors",
                                 soundEnabled

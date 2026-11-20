@@ -8,7 +8,23 @@ import {
 } from "@/features/bookings/machines/booking-calendar.machine";
 import type { BookingCalendarEvent } from "@/features/bookings/services/queries";
 
-const createCalendarEvent = (id: string) => ({ id, title: `Booking ${id}` }) as BookingCalendarEvent;
+const createCalendarEvent = (id: string) => {
+    return {
+        id,
+        resourceId: "room-a",
+        title: `Booking ${id}`,
+        start: "2040-06-12T09:00:00.000Z",
+        end: "2040-06-12T10:00:00.000Z",
+        extendedProps: {
+            resourceId: "room-a",
+            organizer: "Owner",
+            attendees: [],
+            attendeeIds: [],
+            description: "",
+            canManage: true,
+        },
+    } satisfies BookingCalendarEvent;
+};
 
 const createCalendar = () => ({}) as FullCalendar;
 

@@ -4,7 +4,26 @@ import { createActor } from "xstate";
 import { myBookingsEditMachine } from "@/features/my-bookings/machines/my-bookings-edit.machine";
 import type { BookingHistoryItem } from "@/features/my-bookings/my-bookings.constants";
 
-const createBooking = (id: string) => ({ id, title: `Booking ${id}` }) as BookingHistoryItem;
+const organizer = { id: "user-a", name: "Owner", email: "owner@example.com" };
+
+const createBooking = (id: string) => {
+    return {
+        id,
+        roomId: "room-a",
+        title: `Booking ${id}`,
+        description: "",
+        start: "2040-06-12T09:00:00.000Z",
+        end: "2040-06-12T10:00:00.000Z",
+        status: "upcoming",
+        cancelledAt: null,
+        cancelReason: "",
+        room: { name: "Meeting Room", location: "East Wing" },
+        organizer,
+        cancelledBy: null,
+        attendees: [],
+        currentUserAttendance: null,
+    } satisfies BookingHistoryItem;
+};
 
 const startEditActor = () => createActor(myBookingsEditMachine).start();
 
