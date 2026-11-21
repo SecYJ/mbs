@@ -33,8 +33,8 @@ const bookingDetailsSchema = z.object({
     canRespond: z.boolean(),
 });
 
-export async function getBookingDetails(bookingId: string, signal?: AbortSignal) {
+export const getBookingDetails = async (bookingId: string, signal?: AbortSignal) => {
     const payload = await apiClient.get(`booking/${bookingId}`, { signal }).json();
 
     return bookingDetailsSchema.parse(payload);
-}
+};

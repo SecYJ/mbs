@@ -9,7 +9,7 @@ type QueryClientOptions = {
     onUnauthorized: () => void;
 };
 
-export function createQueryClient({ onUnauthorized }: QueryClientOptions) {
+export const createQueryClient = ({ onUnauthorized }: QueryClientOptions) => {
     return new QueryClient({
         queryCache: new QueryCache({
             onError: (error) => {
@@ -25,4 +25,4 @@ export function createQueryClient({ onUnauthorized }: QueryClientOptions) {
             },
         },
     });
-}
+};

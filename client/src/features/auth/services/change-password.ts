@@ -5,8 +5,8 @@ type ChangePasswordInput = {
     newPassword: string;
 };
 
-export async function changePassword({ currentPassword, newPassword }: ChangePasswordInput) {
+export const changePassword = async ({ currentPassword, newPassword }: ChangePasswordInput) => {
     await apiClient.post("auth/change-password", {
         json: { currentPassword, newPassword, revokeOtherSessions: true },
     });
-}
+};

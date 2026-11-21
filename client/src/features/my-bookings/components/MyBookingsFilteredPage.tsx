@@ -8,21 +8,25 @@ import { MY_BOOKING_SECTION_META } from "@/features/my-bookings/my-bookings.cons
 const Route = getRouteApi("/_bookings/my-bookings");
 
 export const MyBookingsFilteredPage = () => {
-    const group = Route.useSearch({ select: (search) => search.group ?? "upcoming" });
+    const group = Route.useSearch({
+        select: (search) => search.group ?? "upcoming",
+    });
     const { session, myBookingsListQueryOptions } = Route.useRouteContext();
 
     const {
         data: { currentUserId, history: bookings },
     } = useSuspenseQuery({
         ...myBookingsListQueryOptions,
-        select: (data) => ({
-            ...data,
-            history: data.history.map((booking) => ({
-                ...booking,
-                displayDate: format(new Date(booking.start), "EEE, MMM d, yyyy"),
-                displayTime: `${format(new Date(booking.start), "HH:mm")} - ${format(new Date(booking.end), "HH:mm")}`,
-            })),
-        }),
+        select: (data) => {
+            return {
+                ...data,
+                history: data.history.map((booking) => ({
+                    ...booking,
+                    displayDate: format(new Date(booking.start), "EEE, MMM d, yyyy"),
+                    displayTime: `${format(new Date(booking.start), "HH:mm")} - ${format(new Date(booking.end), "HH:mm")}`,
+                })),
+            };
+        },
     });
 
     const sectionMeta = MY_BOOKING_SECTION_META[group];

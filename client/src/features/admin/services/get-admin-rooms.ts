@@ -8,7 +8,7 @@ const adminRoomsSchema = adminRoomDetailsSchema.array();
 
 export type AdminRooms = z.infer<typeof adminRoomsSchema>;
 
-export async function getAdminRooms({ q, status, sort }: RoomsSearch, signal?: AbortSignal) {
+export const getAdminRooms = async ({ q, status, sort }: RoomsSearch, signal?: AbortSignal) => {
     const searchParams = {
         ...(q ? { q } : {}),
         ...(status ? { status } : {}),
@@ -18,4 +18,4 @@ export async function getAdminRooms({ q, status, sort }: RoomsSearch, signal?: A
     const payload = await apiClient.get("admin/rooms", { searchParams, signal }).json();
 
     return adminRoomsSchema.parse(payload);
-}
+};

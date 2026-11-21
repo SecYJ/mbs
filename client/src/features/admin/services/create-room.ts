@@ -9,8 +9,8 @@ export type RoomWriteInput = {
     available: boolean;
 };
 
-export async function createRoom(input: RoomWriteInput) {
+export const createRoom = async (input: RoomWriteInput) => {
     const payload = await apiClient.post("admin/rooms", { json: input }).json();
 
     return adminRoomMutationResponseSchema.parse(payload);
-}
+};

@@ -30,12 +30,14 @@ export const CalendarPanel = () => {
                 select: (data: BookingCalendarRoomCatalog) => data.totalRoomCount > 0,
             },
         ],
-        combine: ([{ data: userRole }, { data: hasFilteredRooms }, { data: hasRooms }]) => ({
-            currentUserRole: userRole,
-            showCalendar: hasRooms && hasFilteredRooms,
-            showFilterZeroState: hasRooms && !hasFilteredRooms,
-            showNoRoomsState: !hasRooms,
-        }),
+        combine: ([{ data: userRole }, { data: hasFilteredRooms }, { data: hasRooms }]) => {
+            return {
+                currentUserRole: userRole,
+                showCalendar: hasRooms && hasFilteredRooms,
+                showFilterZeroState: hasRooms && !hasFilteredRooms,
+                showNoRoomsState: !hasRooms,
+            };
+        },
     });
 
     if (showNoRoomsState) {

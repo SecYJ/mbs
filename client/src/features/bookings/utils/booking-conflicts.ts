@@ -39,7 +39,7 @@ export const getOverlappingBookingConflict = ({
     roomId,
     roomName,
     startTime,
-}: GetOverlappingBookingConflictOptions): BookingConflictDetails | null => {
+}: GetOverlappingBookingConflictOptions) => {
     const start = toDate(startTime);
     const end = toDate(endTime);
 

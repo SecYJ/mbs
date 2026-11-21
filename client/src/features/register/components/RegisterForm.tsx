@@ -13,7 +13,7 @@ export const RegisterForm = () => {
     return (
         <form
             onSubmit={onSubmit}
-            className="animate-fade-up animation-duration-800 mt-10 space-y-7 [animation-delay:400ms]"
+            className="mt-10 space-y-7 animate-fade-up animation-duration-800 [animation-delay:400ms]"
         >
             <div className="space-y-3">
                 <Label htmlFor="name" className="eyebrow block">

@@ -16,14 +16,16 @@ export const useMyBookingsPage = () => {
 
     const cancelMutation = useMutation({
         mutationFn: cancelBooking,
-        onSuccess: (_data, variables, _onMutateResult, context) =>
-            invalidateBookingQueries(context.client, variables.bookingId),
+        onSuccess: (_data, variables, _onMutateResult, context) => {
+            return invalidateBookingQueries(context.client, variables.bookingId);
+        },
     });
 
     const rsvpMutation = useMutation({
         mutationFn: rsvpBookingInvite,
-        onSuccess: (_data, variables, _onMutateResult, context) =>
-            invalidateBookingAttendanceQueries(context.client, variables.bookingId),
+        onSuccess: (_data, variables, _onMutateResult, context) => {
+            return invalidateBookingAttendanceQueries(context.client, variables.bookingId);
+        },
     });
 
     const clearCancellation = (bookingId: string) => {

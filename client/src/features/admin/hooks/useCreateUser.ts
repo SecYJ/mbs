@@ -21,7 +21,7 @@ export const useCreateUser = ({ onSuccess }: { onSuccess: () => void }) => {
 
     const { mutate: submitCreateUser, isPending } = useMutation({
         mutationFn: createUser,
-        async onSuccess(_1, _2, _3, context) {
+        onSuccess: async (_1, _2, _3, context) => {
             await Promise.all([
                 context.client.invalidateQueries({ queryKey: adminQueries.users.lists() }),
                 context.client.invalidateQueries({ ...bookingCalendarQueries.data(), exact: true }),

@@ -21,7 +21,7 @@ type BookingEquipment = {
 const attendeeUser = alias(user, "booking_attendee_user");
 const cancelledByUser = alias(user, "booking_cancelled_by_user");
 
-function getBookableRoomConditions(filters: BookingRoomFilters) {
+const getBookableRoomConditions = (filters: BookingRoomFilters) => {
     const conditions = [eq(rooms.available, true)];
 
     if (filters.capacity > 0) {
@@ -46,9 +46,9 @@ function getBookableRoomConditions(filters: BookingRoomFilters) {
     }
 
     return conditions;
-}
+};
 
-function getBookingRoomSelection() {
+const getBookingRoomSelection = () => {
     const equipmentNames = db
         .select({
             value: sql<
@@ -68,31 +68,31 @@ function getBookingRoomSelection() {
         available: rooms.available,
         equipment: sql<string[]>`(${equipmentNames})`,
     };
-}
+};
 
-export async function getBookingRooms(filters: BookingRoomFilters) {
+export const getBookingRooms = async (filters: BookingRoomFilters) => {
     return db
         .select(getBookingRoomSelection())
         .from(rooms)
         .where(and(...getBookableRoomConditions(filters)))
         .orderBy(asc(rooms.name));
-}
+};
 
-export async function getBookingRoom(roomId: string) {
+export const getBookingRoom = async (roomId: string) => {
     const result = await db.select(getBookingRoomSelection()).from(rooms).where(eq(rooms.roomId, roomId)).limit(1);
 
     return result.at(0) ?? null;
-}
+};
 
-export async function getBookingUsers(excludedUserId: string) {
+export const getBookingUsers = async (excludedUserId: string) => {
     return db
         .select({ id: user.id, name: user.name, email: user.email })
         .from(user)
         .where(ne(user.id, excludedUserId))
         .orderBy(asc(user.name));
-}
+};
 
-export async function getBookingEvents(userId: string, input: BookingEventsInput) {
+export const getBookingEvents = async (userId: string, input: BookingEventsInput) => {
     const roomScope = input.roomId
         ? eq(bookings.roomId, input.roomId)
         : inArray(
@@ -151,9 +151,9 @@ export async function getBookingEvents(userId: string, input: BookingEventsInput
             ),
         )
         .orderBy(asc(bookings.startTime));
-}
+};
 
-export async function getBookingRoomCatalog() {
+export const getBookingRoomCatalog = async () => {
     const equipmentNames = db
         .select({
             value: sql<
@@ -184,9 +184,9 @@ export async function getBookingRoomCatalog() {
         .where(eq(rooms.available, true));
 
     return catalog;
-}
+};
 
-export async function getBookingSummary() {
+export const getBookingSummary = async () => {
     const [summary] = await db
         .select({
             bookingCount: count(),
@@ -200,9 +200,9 @@ export async function getBookingSummary() {
         .where(and(eq(bookings.status, "active"), eq(rooms.available, true)));
 
     return summary;
-}
+};
 
-export async function getBookingDetails(userId: string, bookingId: string) {
+export const getBookingDetails = async (userId: string, bookingId: string) => {
     const visibleAttendees = db
         .select({
             value: sql<BookingAttendee[]>`coalesce(
@@ -278,9 +278,9 @@ export async function getBookingDetails(userId: string, bookingId: string) {
         .limit(1);
 
     return result.at(0) ?? null;
-}
+};
 
-export async function getBookingForChange(bookingId: string, database: Database) {
+export const getBookingForChange = async (bookingId: string, database: Database) => {
     const result = await database
         .select({
             id: bookings.bookingId,
@@ -300,9 +300,9 @@ export async function getBookingForChange(bookingId: string, database: Database)
         .for("update", { of: bookings });
 
     return result.at(0);
-}
+};
 
-export async function lockBookingRoom(roomId: string, database: Database) {
+export const lockBookingRoom = async (roomId: string, database: Database) => {
     const result = await database
         .select({ available: rooms.available, maxBookingDurationHours: rooms.maxBookingDurationHours })
         .from(rooms)
@@ -311,20 +311,20 @@ export async function lockBookingRoom(roomId: string, database: Database) {
         .for("update");
 
     return result.at(0);
-}
+};
 
-export async function getExistingAttendeeCount(attendeeIds: string[], database: Database) {
+export const getExistingAttendeeCount = async (attendeeIds: string[], database: Database) => {
     const [result] = await database.select({ value: count() }).from(user).where(inArray(user.id, attendeeIds));
     return result.value;
-}
+};
 
-export async function getOverlappingBooking(
+export const getOverlappingBooking = async (
     roomId: string,
     startTime: Date,
     endTime: Date,
     excludedBookingId: string | undefined,
     database: Database,
-) {
+) => {
     const result = await database
         .select({
             title: bookings.title,
@@ -346,30 +346,30 @@ export async function getOverlappingBooking(
         .orderBy(asc(bookings.startTime))
         .limit(1);
     return result.at(0);
-}
+};
 
 type BookingWrite = Pick<typeof bookings.$inferInsert, "roomId" | "title" | "description" | "startTime" | "endTime">;
 
-export async function insertBooking(userId: string, input: BookingWrite, database: Database) {
+export const insertBooking = async (userId: string, input: BookingWrite, database: Database) => {
     const [booking] = await database
         .insert(bookings)
         .values({ ...input, userId })
         .returning({ id: bookings.bookingId });
     return booking;
-}
+};
 
-export async function updateBooking(bookingId: string, userId: string, input: BookingWrite, database: Database) {
+export const updateBooking = async (bookingId: string, userId: string, input: BookingWrite, database: Database) => {
     const result = await database
         .update(bookings)
         .set({ ...input, updatedAt: new Date() })
         .where(and(eq(bookings.bookingId, bookingId), eq(bookings.userId, userId), eq(bookings.status, "active")))
         .returning({ id: bookings.bookingId });
     return result.at(0);
-}
+};
 
 // Inserts only attendees that are not already on the booking (they start as pending) and returns the new IDs.
 // Existing rows are left alone, so an attendee who already accepted or declined keeps that answer.
-export async function addBookingAttendees(bookingId: string, attendeeIds: string[], database: Database) {
+export const addBookingAttendees = async (bookingId: string, attendeeIds: string[], database: Database) => {
     if (attendeeIds.length === 0) return [];
 
     const added = await database
@@ -378,10 +378,10 @@ export async function addBookingAttendees(bookingId: string, attendeeIds: string
         .onConflictDoNothing()
         .returning({ userId: attendees.userId });
     return added.map((row) => row.userId);
-}
+};
 
 // Deletes every attendee that is not in keptIds and returns the deleted IDs.
-export async function removeBookingAttendeesExcept(bookingId: string, keptIds: string[], database: Database) {
+export const removeBookingAttendeesExcept = async (bookingId: string, keptIds: string[], database: Database) => {
     const removed = await database
         .delete(attendees)
         .where(
@@ -392,21 +392,21 @@ export async function removeBookingAttendeesExcept(bookingId: string, keptIds: s
         )
         .returning({ userId: attendees.userId });
     return removed.map((row) => row.userId);
-}
+};
 
-export async function insertBookingNotifications(
+export const insertBookingNotifications = async (
     bookingId: string,
     recipientIds: string[],
     message: string,
     database: Database,
-) {
+) => {
     if (recipientIds.length > 0) {
         await database.insert(notifications).values(recipientIds.map((userId) => ({ bookingId, userId, message })));
     }
-}
+};
 
 // Attendees of the booking, plus its organizer when requested. UNION removes duplicates, so nobody is notified twice.
-export async function getBookingRecipientIds(bookingId: string, includeOrganizer: boolean, database: Database) {
+export const getBookingRecipientIds = async (bookingId: string, includeOrganizer: boolean, database: Database) => {
     const attendeeRecipients = database
         .select({ userId: attendees.userId })
         .from(attendees)
@@ -417,16 +417,16 @@ export async function getBookingRecipientIds(bookingId: string, includeOrganizer
           )
         : await attendeeRecipients;
     return recipients.map((row) => row.userId);
-}
+};
 
 // Only the organizer or an admin may cancel; canCancelAny is true for admins.
-export async function cancelBooking(
+export const cancelBooking = async (
     bookingId: string,
     userId: string,
     canCancelAny: boolean,
     cancelReason: string | undefined,
     database: Database,
-) {
+) => {
     const cancelledAt = new Date();
     const result = await database
         .update(bookings)
@@ -446,23 +446,23 @@ export async function cancelBooking(
         )
         .returning({ id: bookings.bookingId });
     return result.at(0);
-}
+};
 
-export async function updateBookingAttendance(
+export const updateBookingAttendance = async (
     bookingId: string,
     userId: string,
     status: "accepted" | "declined",
     database: Database,
-) {
+) => {
     const result = await database
         .update(attendees)
         .set({ status })
         .where(and(eq(attendees.bookingId, bookingId), eq(attendees.userId, userId)))
         .returning({ id: attendees.bookingId });
     return result.at(0);
-}
+};
 
-export async function markBookingNotificationsRead(bookingId: string, userId: string, database: Database) {
+export const markBookingNotificationsRead = async (bookingId: string, userId: string, database: Database) => {
     await database
         .update(notifications)
         .set({ status: "read" })
@@ -473,4 +473,11 @@ export async function markBookingNotificationsRead(bookingId: string, userId: st
                 eq(notifications.status, "unread"),
             ),
         );
-}
+};
+
+const hello = (fn: () => void) => {
+    fn();
+    return "world";
+};
+
+hello(() => null);

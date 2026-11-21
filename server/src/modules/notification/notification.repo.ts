@@ -6,7 +6,7 @@ import { db } from "#app/db/index";
 // The bell menu only shows recent items; the counts below still cover every notification.
 const NOTIFICATION_LIST_LIMIT = 100;
 
-export async function getNotifications(userId: string, filter?: "unread") {
+export const getNotifications = async (userId: string, filter?: "unread") => {
     return db
         .select({
             id: notifications.notificationId,
@@ -31,9 +31,9 @@ export async function getNotifications(userId: string, filter?: "unread") {
         .where(and(eq(notifications.userId, userId), filter ? eq(notifications.status, filter) : undefined))
         .orderBy(desc(notifications.createdAt))
         .limit(NOTIFICATION_LIST_LIMIT);
-}
+};
 
-export async function getNotificationCounts(userId: string) {
+export const getNotificationCounts = async (userId: string) => {
     const [counts] = await db
         .select({
             totalCount: count(),
@@ -43,16 +43,16 @@ export async function getNotificationCounts(userId: string) {
         .where(eq(notifications.userId, userId));
 
     return counts;
-}
+};
 
-export async function markAllNotificationsAsRead(userId: string) {
+export const markAllNotificationsAsRead = async (userId: string) => {
     await db
         .update(notifications)
         .set({ status: "read" })
         .where(and(eq(notifications.userId, userId), eq(notifications.status, "unread")));
-}
+};
 
-export async function markNotificationAsRead(userId: string, notificationId: string) {
+export const markNotificationAsRead = async (userId: string, notificationId: string) => {
     await db
         .update(notifications)
         .set({ status: "read" })
@@ -63,4 +63,4 @@ export async function markNotificationAsRead(userId: string, notificationId: str
                 eq(notifications.status, "unread"),
             ),
         );
-}
+};

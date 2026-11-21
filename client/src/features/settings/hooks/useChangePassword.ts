@@ -9,7 +9,7 @@ import { changePasswordSchema } from "@/features/settings/schema/change-password
 import { endSession } from "@/lib/session";
 import { broadcastSessionSignOut } from "@/lib/session-broadcast";
 
-export function useChangePassword() {
+export const useChangePassword = () => {
     const navigate = useNavigate({ from: "/settings" });
 
     const form = useForm({
@@ -54,4 +54,4 @@ export function useChangePassword() {
     });
 
     return { form, onSubmit, isPending };
-}
+};

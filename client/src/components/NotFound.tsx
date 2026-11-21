@@ -13,7 +13,7 @@ export const NotFound = () => {
     return (
         <div className="relative flex min-h-dvh bg-[#050505] text-(--bone)">
             {/* Film grain overlay — unique filter id per route per §6 */}
-            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.016]">
+            <svg aria-hidden className="pointer-events-none fixed inset-0 z-50 size-full opacity-[0.016]">
                 <filter id="grain-not-found">
                     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
                 </filter>
@@ -30,17 +30,17 @@ export const NotFound = () => {
                 {/* Margin rule — centered at 50%, standing in for the ledger's spine */}
                 <div
                     aria-hidden
-                    className="hairline-draw-in pointer-events-none absolute top-0 bottom-0 left-1/2 w-px bg-(--hairline) [animation-delay:300ms]"
+                    className="hairline-draw-in pointer-events-none absolute inset-y-0 left-1/2 w-px bg-(--hairline) [animation-delay:300ms]"
                 />
 
                 {/* Top-left: closing bracket + errata mark */}
-                <div className="animate-fade-up animation-duration-700 absolute top-14 left-14 flex items-start gap-3 [animation-delay:100ms]">
+                <div className="absolute top-14 left-14 flex items-start gap-3 animate-fade-up animation-duration-700 [animation-delay:100ms]">
                     <span className="font-['Fraunces'] text-[22px] leading-none text-(--gold)">&#9492;</span>
                     <span className="eyebrow mt-1 text-(--gold)">Errata &middot; Unbound Folio</span>
                 </div>
 
                 {/* Top-right: oversized appendix call-number */}
-                <div className="animate-fade-up animation-duration-700 absolute top-12 right-14 flex flex-col items-end gap-2 [animation-delay:200ms]">
+                <div className="absolute top-12 right-14 flex flex-col items-end gap-2 animate-fade-up animation-duration-700 [animation-delay:200ms]">
                     <span className="eyebrow">Appendix</span>
                     <span className="tabular-num text-[1.75rem] leading-none tracking-[0.12em] text-(--bone)">
                         404<span className="text-(--bone-dim)"> / &infin;</span>
@@ -49,16 +49,16 @@ export const NotFound = () => {
 
                 {/* Editorial statement — anchored bottom */}
                 <div className="relative z-10 mt-auto flex w-full flex-col px-20 pb-20">
-                    <p className="eyebrow animate-fade-up animation-duration-800 mb-14 text-(--gold) [animation-delay:300ms]">
+                    <p className="eyebrow mb-14 text-(--gold) animate-fade-up animation-duration-800 [animation-delay:300ms]">
                         Meridian &middot; Folio Not Found
                     </p>
 
-                    <h2 className="display-italic animate-fade-up animation-duration-900 text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone) [animation-delay:450ms]">
+                    <h2 className="display-italic text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone) animate-fade-up animation-duration-900 [animation-delay:450ms]">
                         Not in
                         <br />
                         the ledger.
                     </h2>
-                    <h2 className="display-italic animate-fade-up animation-duration-900 mt-4 pl-[18%] text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone-dim) [animation-delay:650ms]">
+                    <h2 className="display-italic mt-4 pl-[18%] text-[clamp(3.5rem,7vw,6rem)] leading-[0.9] tracking-[-0.02em] text-(--bone-dim) animate-fade-up animation-duration-900 [animation-delay:650ms]">
                         Nothing
                         <br />
                         reserved here.
@@ -70,14 +70,14 @@ export const NotFound = () => {
                         className="hairline-draw-in mt-14 h-px w-48 bg-(--hairline-strong) [animation-delay:900ms]"
                     />
 
-                    <p className="animate-fade-up animation-duration-800 mt-6 max-w-[44ch] text-[0.88rem] leading-relaxed text-(--bone-muted) [animation-delay:1000ms]">
+                    <p className="mt-6 max-w-[44ch] text-[0.88rem] leading-relaxed text-(--bone-muted) animate-fade-up animation-duration-800 [animation-delay:1000ms]">
                         The page you sought was never bound into this edition &mdash; perhaps a mistyped address,
                         perhaps a folio since withdrawn. The ledger continues just beyond.
                     </p>
                 </div>
 
                 {/* Bottom-left: missing-folio stamp */}
-                <div className="animate-fade-up animation-duration-700 absolute bottom-14 left-14 flex items-center gap-3 [animation-delay:900ms]">
+                <div className="absolute bottom-14 left-14 flex items-center gap-3 animate-fade-up animation-duration-700 [animation-delay:900ms]">
                     <span className="eyebrow">Folio</span>
                     <span className="tabular-num text-[0.7rem] tracking-[0.2em] text-(--bone-muted)">
                         Missing &middot; {year}
@@ -86,7 +86,7 @@ export const NotFound = () => {
 
                 {/* Bottom-right: the void frame — a hollow hairline square where
 				    the folio mark would have been. Unique ornament to 404. */}
-                <div className="animate-fade-up animation-duration-700 absolute right-14 bottom-14 flex items-center gap-4 [animation-delay:900ms]">
+                <div className="absolute right-14 bottom-14 flex items-center gap-4 animate-fade-up animation-duration-700 [animation-delay:900ms]">
                     <span className="eyebrow">Mark</span>
                     <div
                         aria-hidden
@@ -103,13 +103,13 @@ export const NotFound = () => {
 			════════════════════════════════════════════ */}
             <main className="relative flex w-full flex-col justify-center bg-[#050505] px-8 sm:px-14 lg:w-[42%] lg:px-16 xl:px-20">
                 {/* Mobile: compact top ornament mirroring the canvas mark */}
-                <div className="animate-fade-up animation-duration-700 absolute top-8 left-8 flex items-center gap-3 [animation-delay:100ms] lg:hidden">
+                <div className="absolute top-8 left-8 flex items-center gap-3 animate-fade-up animation-duration-700 [animation-delay:100ms] lg:hidden">
                     <span className="font-['Fraunces'] text-[18px] leading-none text-(--gold)">&#9492;</span>
                     <span className="eyebrow text-(--gold)">Errata &middot; 404</span>
                 </div>
 
                 {/* Mobile: show the tabular 404 when the canvas is hidden */}
-                <div className="animate-fade-up animation-duration-700 absolute top-8 right-8 flex flex-col items-end gap-1 [animation-delay:200ms] lg:hidden">
+                <div className="absolute top-8 right-8 flex flex-col items-end gap-1 animate-fade-up animation-duration-700 [animation-delay:200ms] lg:hidden">
                     <span className="eyebrow">Appendix</span>
                     <span className="tabular-num text-[1.1rem] leading-none tracking-[0.12em] text-(--bone)">
                         404<span className="text-(--bone-dim)"> / &infin;</span>
@@ -118,7 +118,7 @@ export const NotFound = () => {
 
                 <div className="relative mx-auto w-full max-w-100 py-20">
                     {/* Monogram — matched with the app's sign-in and register voice */}
-                    <div className="animate-fade-up animation-duration-700 mb-16 flex items-center gap-4 [animation-delay:150ms]">
+                    <div className="mb-16 flex items-center gap-4 animate-fade-up animation-duration-700 [animation-delay:150ms]">
                         <div className="inline-flex size-11 items-center justify-center border border-(--gold)">
                             <span className="display-italic text-[1.35rem] leading-none text-(--gold)">M</span>
                         </div>
@@ -145,7 +145,7 @@ export const NotFound = () => {
                     {/* Directory — editorial list of ways back */}
                     <nav
                         aria-label="Return navigation"
-                        className="animate-fade-up animation-duration-800 mt-12 [animation-delay:400ms]"
+                        className="mt-12 animate-fade-up animation-duration-800 [animation-delay:400ms]"
                     >
                         <p className="eyebrow mb-5">Step back to</p>
                         <ul className="divide-y divide-(--hairline) border-y border-(--hairline)">
@@ -172,7 +172,7 @@ export const NotFound = () => {
                     </nav>
 
                     {/* Primary CTA — inverted bone, per §5 */}
-                    <div className="animate-fade-up animation-duration-800 mt-10 [animation-delay:600ms]">
+                    <div className="mt-10 animate-fade-up animation-duration-800 [animation-delay:600ms]">
                         <Link
                             to="/bookings"
                             className="group relative flex h-12 w-full items-center justify-center gap-3 border border-(--bone) bg-(--bone) text-[0.72rem] font-semibold tracking-[0.3em] text-black uppercase no-underline transition-all duration-300 hover:border-white hover:bg-white hover:tracking-[0.34em]"
@@ -187,7 +187,7 @@ export const NotFound = () => {
                 </div>
 
                 {/* Footer — tabular colophon matches login/register */}
-                <div className="animate-fade-up animation-duration-700 absolute right-0 bottom-6 left-0 flex items-center justify-between px-8 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
+                <div className="absolute inset-x-0 bottom-6 flex items-center justify-between px-8 animate-fade-up animation-duration-700 [animation-delay:900ms] sm:px-14 lg:px-16 xl:px-20">
                     <span className="tabular-num text-[0.62rem] tracking-[0.2em] text-(--bone-faint)">
                         &copy; {year}
                     </span>

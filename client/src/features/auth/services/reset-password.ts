@@ -5,6 +5,6 @@ type ResetPasswordInput = {
     token: string;
 };
 
-export async function resetPassword({ newPassword, token }: ResetPasswordInput) {
+export const resetPassword = async ({ newPassword, token }: ResetPasswordInput) => {
     await apiClient.post("auth/reset-password", { json: { newPassword, token } });
-}
+};

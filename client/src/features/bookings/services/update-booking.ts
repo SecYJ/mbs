@@ -6,8 +6,8 @@ type UpdateBookingInput = BookingWriteInput & {
     bookingId: string;
 };
 
-export async function updateBooking({ bookingId, ...input }: UpdateBookingInput) {
+export const updateBooking = async ({ bookingId, ...input }: UpdateBookingInput) => {
     const payload = await apiClient.patch(`booking/${bookingId}`, { json: input }).json();
 
     return bookingIdResponseSchema.parse(payload);
-}
+};

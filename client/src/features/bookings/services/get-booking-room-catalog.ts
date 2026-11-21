@@ -10,8 +10,8 @@ const bookingRoomCatalogSchema = z.object({
 
 export type BookingCalendarRoomCatalog = z.infer<typeof bookingRoomCatalogSchema>;
 
-export async function getBookingRoomCatalog(signal?: AbortSignal) {
+export const getBookingRoomCatalog = async (signal?: AbortSignal) => {
     const payload = await apiClient.get("booking/room-catalog", { signal }).json();
 
     return bookingRoomCatalogSchema.parse(payload);
-}
+};

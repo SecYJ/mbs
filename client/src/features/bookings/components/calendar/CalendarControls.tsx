@@ -80,7 +80,7 @@ const CalendarControls = () => {
     };
 
     return (
-        <div className="animate-fade-up animation-duration-700 gap-y-5 [animation-delay:200ms] lg:flex lg:items-center lg:justify-between lg:space-y-0">
+        <div className="gap-y-5 animate-fade-up animation-duration-700 [animation-delay:200ms] lg:flex lg:items-center lg:justify-between lg:space-y-0">
             <div className="flex items-center gap-6">
                 <div className="flex items-center gap-1">
                     <button
@@ -135,7 +135,7 @@ const CalendarControls = () => {
                             {viewKey}
                             <span
                                 className={cn(
-                                    "pointer-events-none absolute right-2 bottom-0 left-2 h-px transition-all duration-300",
+                                    "pointer-events-none absolute inset-x-2 bottom-0 h-px transition-all duration-300",
                                     view === viewKey ? "bg-(--gold)" : "bg-transparent",
                                 )}
                             />

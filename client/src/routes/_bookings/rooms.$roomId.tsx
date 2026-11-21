@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, redirect, stripSearchParams } from "@tanstack/react-router";
-import z from "zod";
+import { z } from "zod";
 
 import { RoomNotFound } from "@/features/bookings/components/room-day/RoomNotFound";
 import { RoomBookingDayPage } from "@/features/bookings/pages/RoomBookingDayPage";
@@ -13,8 +13,9 @@ export const Route = createFileRoute("/_bookings/rooms/$roomId")({
     search: {
         middlewares: [stripSearchParams({ bookingId: undefined, date: undefined })],
     },
+    loaderDeps: (deps) => deps.search,
     beforeLoad: async ({ context: { queryClient }, params: { roomId } }) => {
-        const room = await queryClient.ensureQueryData(bookingCalendarQueries.room(roomId));
+        const room = await queryClient.query({ ...bookingCalendarQueries.room(roomId), staleTime: "static" });
 
         if (!room) {
             throw notFound();
@@ -24,16 +25,17 @@ export const Route = createFileRoute("/_bookings/rooms/$roomId")({
             throw redirect({ to: "/bookings" });
         }
     },
-    loaderDeps: (deps) => deps.search,
     loader: ({ context: { queryClient }, params: { roomId }, deps: { date } }) => {
         // Warms the reservation editor dialog (room switcher + attendee users).
-        queryClient.ensureQueryData(bookingCalendarQueries.data());
-        queryClient.ensureQueryData(bookingCalendarQueries.roomDayEvents({ roomId, date }));
-        return queryClient.ensureQueryData(bookingCalendarQueries.room(roomId));
+        queryClient.query({ ...bookingCalendarQueries.data(), staleTime: "static" });
+        queryClient.query({ ...bookingCalendarQueries.roomDayEvents({ roomId, date }), staleTime: "static" });
+        return queryClient.query({ ...bookingCalendarQueries.room(roomId), staleTime: "static" });
     },
-    head: ({ loaderData }) => ({
-        meta: [{ title: `${loaderData?.title ?? "Room Schedule"} | Meridian` }],
-    }),
+    head: ({ loaderData }) => {
+        return {
+            meta: [{ title: `${loaderData?.title ?? "Room Schedule"} | Meridian` }],
+        };
+    },
     component: RoomBookingDayPage,
     notFoundComponent: RoomNotFound,
 });

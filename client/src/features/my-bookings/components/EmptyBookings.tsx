@@ -6,7 +6,7 @@ export const EmptyBookings = ({ hasQuery }: { hasQuery: boolean }) => (
         <h2 className="mt-5 text-lg font-semibold text-(--bone)">
             {hasQuery ? "No matching bookings" : "No bookings yet"}
         </h2>
-        <p className="mt-2 max-w-md text-sm leading-6 text-(--bone-muted)">
+        <p className="mt-2 max-w-md text-sm/6 text-(--bone-muted)">
             {hasQuery
                 ? "Adjust the search or group filter to widen the ledger."
                 : "Bookings you organize or attend will collect here once the calendar starts moving."}

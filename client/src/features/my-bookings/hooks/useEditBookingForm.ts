@@ -50,7 +50,7 @@ export const useEditBookingForm = ({ booking, onSuccess }: UseEditBookingFormPro
 
     const updateBookingMutation = useMutation({
         mutationFn: updateBooking,
-        async onSuccess(_data, variables, _onMutateResult, context) {
+        onSuccess: async (_data, variables, _onMutateResult, context) => {
             await invalidateBookingQueries(context.client, variables.bookingId);
 
             onSuccess();

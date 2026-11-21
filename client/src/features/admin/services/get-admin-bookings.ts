@@ -30,8 +30,8 @@ export type AdminBookingFilters = {
     status: "upcoming" | "in-progress" | "completed" | "cancelled" | "all";
 };
 
-export async function getAdminBookings(filters: AdminBookingFilters, signal?: AbortSignal) {
+export const getAdminBookings = async (filters: AdminBookingFilters, signal?: AbortSignal) => {
     const payload = await apiClient.get("admin/bookings", { searchParams: filters, signal }).json();
 
     return adminBookingsSchema.parse(payload);
-}
+};

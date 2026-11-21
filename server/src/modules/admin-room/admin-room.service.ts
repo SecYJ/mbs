@@ -16,38 +16,38 @@ import {
 import type { AdminRoomInput, AdminRoomQuery } from "#app/modules/admin-room/admin-room.schema";
 import { formatBookingSlot } from "#app/modules/booking/booking.format";
 
-function serializeRoom<T extends { createdAt: Date | null; updatedAt: Date | null }>(room: T) {
+const serializeRoom = <T extends { createdAt: Date | null; updatedAt: Date | null }>(room: T) => {
     const { createdAt, updatedAt, ...fields } = room;
     return {
         ...fields,
         createdAt: createdAt?.toISOString() ?? null,
         updatedAt: updatedAt?.toISOString() ?? null,
     };
-}
+};
 
-export async function getAdminRoomsService(query: AdminRoomQuery) {
+export const getAdminRoomsService = async (query: AdminRoomQuery) => {
     const rooms = await listAdminRooms(query);
     return rooms.map(serializeRoom);
-}
+};
 
-export async function getAdminRoomService(roomId: string) {
+export const getAdminRoomService = async (roomId: string) => {
     const room = await findAdminRoom(roomId);
     if (!room) throw new NotFoundError("Room no longer exists");
     return serializeRoom(room);
-}
+};
 
-export async function createAdminRoomService(input: AdminRoomInput) {
+export const createAdminRoomService = async (input: AdminRoomInput) => {
     const room = await insertAdminRoom(input);
     return { room: serializeRoom(room) };
-}
+};
 
-export async function updateAdminRoomService(roomId: string, input: AdminRoomInput) {
+export const updateAdminRoomService = async (roomId: string, input: AdminRoomInput) => {
     const room = await updateAdminRoom(roomId, input);
     if (!room) throw new NotFoundError("Room no longer exists");
     return { room: serializeRoom(room) };
-}
+};
 
-export async function deleteAdminRoomService(roomId: string, userRole: string) {
+export const deleteAdminRoomService = async (roomId: string, userRole: string) => {
     if (!isSuperAdminRole(userRole)) {
         throw new ForbiddenError("Only super admins can delete rooms.");
     }
@@ -72,4 +72,4 @@ export async function deleteAdminRoomService(roomId: string, userRole: string) {
     });
 
     return { room: serializeRoom(room) };
-}
+};

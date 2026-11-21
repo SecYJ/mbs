@@ -6,7 +6,7 @@ import { db } from "#app/db/index";
 import { getContainsPattern } from "#app/lib/like-pattern";
 import type { AdminBookingsFilter } from "#app/modules/admin-booking/admin-booking.schema";
 
-function getStatusCondition(status: AdminBookingsFilter["status"], now: Date) {
+const getStatusCondition = (status: AdminBookingsFilter["status"], now: Date) => {
     if (status === "cancelled") return eq(bookings.status, "cancelled");
     if (status === "completed") return and(eq(bookings.status, "active"), lte(bookings.endTime, now));
     if (status === "in-progress") {
@@ -15,9 +15,9 @@ function getStatusCondition(status: AdminBookingsFilter["status"], now: Date) {
     if (status === "upcoming") return and(eq(bookings.status, "active"), gt(bookings.startTime, now));
 
     return undefined;
-}
+};
 
-export async function findAdminBookings(input: AdminBookingsFilter, now: Date) {
+export const findAdminBookings = async (input: AdminBookingsFilter, now: Date) => {
     const searchPattern = input.q ? getContainsPattern(input.q) : undefined;
 
     const attendeeCount = db
@@ -54,31 +54,31 @@ export async function findAdminBookings(input: AdminBookingsFilter, now: Date) {
             ),
         )
         .orderBy(desc(bookings.startTime));
-}
+};
 
-export async function findAdminBookingRoomNames() {
+export const findAdminBookingRoomNames = async () => {
     const [result] = await db
         .select({ names: sql<string[]>`coalesce(jsonb_agg(${rooms.name} order by ${rooms.name}), '[]'::jsonb)` })
         .from(rooms);
 
     return result.names;
-}
+};
 
 const periodLengths = { day: sql`interval '1 day'`, week: sql`interval '1 week'` };
 
 // The start and end of the current day or week on the office wall clock, as exact moments in time.
 // date_trunc('week') starts on Monday. The length is added on the wall clock before converting back,
 // so a daylight-saving change inside the period cannot shift the end.
-function getLocalPeriodBounds(period: keyof typeof periodLengths, now: Date) {
+const getLocalPeriodBounds = (period: keyof typeof periodLengths, now: Date) => {
     const localStart = sql`date_trunc(${period}::text, ${now}::timestamptz at time zone ${APP_TIME_ZONE}::text)`;
 
     return {
         start: sql`${localStart} at time zone ${APP_TIME_ZONE}::text`,
         end: sql`(${localStart} + ${periodLengths[period]}) at time zone ${APP_TIME_ZONE}::text`,
     };
-}
+};
 
-export async function getAdminBookingCounts(now: Date) {
+export const getAdminBookingCounts = async (now: Date) => {
     const popularRoomQuery = db
         .select({ name: rooms.name })
         .from(bookings)
@@ -107,4 +107,4 @@ export async function getAdminBookingCounts(now: Date) {
         .where(eq(bookings.status, "active"));
 
     return stats;
-}
+};

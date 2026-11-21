@@ -10,17 +10,19 @@ import {
 import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const Route = createFileRoute("/admin/bookings")({
-    head: () => ({
-        meta: [{ title: "Admin Bookings | Meridian" }],
-    }),
     validateSearch: adminBookingsSearchSchema,
     search: {
         middlewares: [stripSearchParams(ADMIN_BOOKING_SEARCH_DEFAULTS)],
     },
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(adminQueries.bookings.list(deps));
-        queryClient.ensureQueryData(adminQueries.bookings.stats());
+        queryClient.query({ ...adminQueries.bookings.list(deps), staleTime: "static" });
+        queryClient.query({ ...adminQueries.bookings.stats(), staleTime: "static" });
+    },
+    head: () => {
+        return {
+            meta: [{ title: "Admin Bookings | Meridian" }],
+        };
     },
     component: BookingsPage,
     pendingComponent: AdminPending,

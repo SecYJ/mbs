@@ -34,10 +34,10 @@ const notificationsSchema = z.object({
 export type NotificationsData = z.infer<typeof notificationsSchema>;
 export type NotificationItem = NotificationsData["items"][number];
 
-export async function getNotifications(filter: NotificationFilter | undefined, signal?: AbortSignal) {
+export const getNotifications = async (filter: NotificationFilter | undefined, signal?: AbortSignal) => {
     const searchParams = filter === "unread" ? { filter } : undefined;
 
     const payload = await apiClient.get("notifications", { searchParams, signal }).json();
 
     return notificationsSchema.parse(payload);
-}
+};

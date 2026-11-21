@@ -13,7 +13,7 @@ export const useDeleteRoom = ({ roomId }: { roomId: string }) => {
 
     const { mutate: deleteSelectedRoom, isPending } = useMutation({
         mutationFn: requestDeleteRoom,
-        async onSuccess(_1, _2, _3, context) {
+        onSuccess: async (_1, _2, _3, context) => {
             context.client.removeQueries(adminQueries.rooms.detail(roomId));
             await Promise.all([
                 context.client.invalidateQueries({ queryKey: adminQueries.rooms.lists() }),

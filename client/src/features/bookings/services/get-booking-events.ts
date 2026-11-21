@@ -30,10 +30,10 @@ type GetBookingEventsInput = Partial<RoomFilters> & {
     roomId?: string;
 };
 
-export async function getBookingEvents(
+export const getBookingEvents = async (
     { rangeStart, rangeEnd, roomId, capacity = 0, equipment = [], location = [] }: GetBookingEventsInput,
     signal?: AbortSignal,
-) {
+) => {
     const searchParams = toRoomFilterSearchParams({ capacity, equipment, location });
     searchParams.set("rangeStart", rangeStart);
     searchParams.set("rangeEnd", rangeEnd);
@@ -44,4 +44,4 @@ export async function getBookingEvents(
     const payload = await apiClient.get("booking/events", { searchParams, signal }).json();
 
     return bookingEventsSchema.parse(payload);
-}
+};

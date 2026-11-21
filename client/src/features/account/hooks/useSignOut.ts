@@ -5,7 +5,7 @@ import { signOut as requestSignOut } from "@/features/auth/services/sign-out";
 import { endSession } from "@/lib/session";
 import { broadcastSessionSignOut } from "@/lib/session-broadcast";
 
-export function useSignOut() {
+export const useSignOut = () => {
     const navigate = useNavigate();
 
     const {
@@ -25,4 +25,4 @@ export function useSignOut() {
         isPending,
         signOut,
     };
-}
+};

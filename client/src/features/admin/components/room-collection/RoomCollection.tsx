@@ -10,7 +10,7 @@ import { RoomCollectionToolbar } from "@/features/admin/components/room-collecti
 import { adminQueries } from "@/features/admin/services/admin.queries";
 import type { AdminRooms } from "@/features/admin/services/get-admin-rooms";
 
-function selectRoomCollection(rows: AdminRooms) {
+const selectRoomCollection = (rows: AdminRooms) => {
     return rows.map((row) => ({
         id: row.roomId,
         name: row.name,
@@ -20,9 +20,9 @@ function selectRoomCollection(rows: AdminRooms) {
         active: row.available,
         equipment: row.equipment,
     }));
-}
+};
 
-export function RoomCollection() {
+export const RoomCollection = () => {
     const search = useSearch({
         from: "/admin/rooms",
         select: (s) => ({ ...s, view: s.view ?? "grid" }),
@@ -53,4 +53,4 @@ export function RoomCollection() {
             )}
         </div>
     );
-}
+};

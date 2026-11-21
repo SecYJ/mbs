@@ -30,31 +30,31 @@ type BookingCalendarState = {
     };
 };
 
-function createScopedStore() {
+const createScopedStore = () => {
     return createStore<BookingCalendarState>((set, get) => ({
         activeReservationDialog: null,
         calendar: null,
         visibleRange: null,
         actions: {
-            closeReservation() {
+            closeReservation: () => {
                 set({ activeReservationDialog: null });
             },
-            openExistingReservation(event) {
+            openExistingReservation: (event) => {
                 set({ activeReservationDialog: { mode: "view", event, isEditing: false } });
             },
-            openNewReservation(initialDetails) {
+            openNewReservation: (initialDetails) => {
                 set({ activeReservationDialog: { mode: "create", initialDetails } });
             },
-            onReservationEditing(isEditing) {
+            onReservationEditing: (isEditing) => {
                 const dialog = get().activeReservationDialog;
                 if (dialog?.mode !== "view") return;
                 set({ activeReservationDialog: { ...dialog, isEditing } });
             },
-            setCalendar(calendar) {
+            setCalendar: (calendar) => {
                 if (get().calendar === calendar) return;
                 set({ calendar });
             },
-            setVisibleRange(arg) {
+            setVisibleRange: (arg) => {
                 set({
                     visibleRange: {
                         activeEnd: arg.view.activeEnd,
@@ -65,26 +65,26 @@ function createScopedStore() {
             },
         },
     }));
-}
+};
 
 type Store = ReturnType<typeof createScopedStore>;
 
 const Ctx = createContext<Store | null>(null);
 
-export function BookingCalendarStoreProvider({ children }: { children: ReactNode }) {
+export const BookingCalendarStoreProvider = ({ children }: { children: ReactNode }) => {
     const [store] = useState(createScopedStore);
 
     return <Ctx value={store}>{children}</Ctx>;
-}
+};
 
-export function useBookingCalendarStore<T>(selector: (state: BookingCalendarState) => T) {
+export const useBookingCalendarStore = <T,>(selector: (state: BookingCalendarState) => T) => {
     const store = use(Ctx);
 
     invariant(store, "useBookingCalendarStore must be used within BookingCalendarStoreProvider");
 
     return useStore(store, selector);
-}
+};
 
-export function useBookingCalendarActions() {
+export const useBookingCalendarActions = () => {
     return useBookingCalendarStore((state) => state.actions);
-}
+};

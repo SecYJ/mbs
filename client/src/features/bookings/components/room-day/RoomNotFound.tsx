@@ -20,7 +20,7 @@ export const RoomNotFound = () => {
                 <span>Calendar</span>
             </Link>
 
-            <section className="animate-fade-up animation-duration-700 border-y border-(--hairline) py-14">
+            <section className="border-y border-(--hairline) py-14 animate-fade-up animation-duration-700">
                 <div className="flex flex-wrap items-center gap-3">
                     <p className="eyebrow text-(--gold)">Errata &middot; Room</p>
                     <span className="inline-flex border border-(--hairline-strong) px-2.5 py-1 text-[0.62rem] font-semibold tracking-[0.18em] text-(--bone-dim) uppercase">
@@ -31,7 +31,7 @@ export const RoomNotFound = () => {
                 <h1 className="display-italic mt-4 text-[clamp(2.4rem,5vw,3.5rem)] leading-none font-normal text-(--bone)">
                     This room isn&rsquo;t in the ledger.
                 </h1>
-                <p className="mt-4 max-w-2xl text-sm leading-6 text-(--bone-muted)">
+                <p className="mt-4 max-w-2xl text-sm/6 text-(--bone-muted)">
                     The room you followed doesn&rsquo;t correspond to any space on record &mdash; it may have been
                     withdrawn, or the address mistyped. Any reservations you hold remain available from your bookings.
                 </p>

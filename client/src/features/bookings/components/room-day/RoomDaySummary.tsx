@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import type { BookingRoom } from "@/features/bookings/schemas/booking-api.schema";
 import { cn } from "@/lib/utils";
 
-export function RoomDaySummary({
+export const RoomDaySummary = ({
     bookingCount,
     freeMinutes,
     hasLiveBooking,
@@ -15,7 +15,7 @@ export function RoomDaySummary({
     freeMinutes: number;
     hasLiveBooking: boolean;
     room: Pick<BookingRoom, "location" | "capacity">;
-}) {
+}) => {
     return (
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <RoomBookingStat
@@ -41,7 +41,7 @@ export function RoomDaySummary({
             />
         </section>
     );
-}
+};
 
 const formatFreeDuration = (minutes: number) =>
     formatDuration(intervalToDuration({ start: 0, end: minutes * 60_000 }), {

@@ -16,7 +16,7 @@ export const PasswordResetSection = () => {
                     </div>
                     <div>
                         <h2 className="text-sm font-semibold text-(--bone)">Reset passphrase</h2>
-                        <p className="mt-1 max-w-xl text-sm leading-6 text-(--bone-muted)">
+                        <p className="mt-1 max-w-xl text-sm/6 text-(--bone-muted)">
                             Update the passphrase tied to this account. You will need your current passphrase to make
                             the change. Changing your passphrase signs you out of other sessions and redirects you to
                             login.

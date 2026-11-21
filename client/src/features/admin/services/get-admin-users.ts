@@ -16,7 +16,7 @@ const adminUsersSchema = z
     })
     .array();
 
-export async function getAdminUsers({ q, sort, dir }: UsersSearch, signal?: AbortSignal) {
+export const getAdminUsers = async ({ q, sort, dir }: UsersSearch, signal?: AbortSignal) => {
     const searchParams = {
         ...(q ? { q } : {}),
         sort,
@@ -26,4 +26,4 @@ export async function getAdminUsers({ q, sort, dir }: UsersSearch, signal?: Abor
     const payload = await apiClient.get("admin/users", { searchParams, signal }).json();
 
     return adminUsersSchema.parse(payload);
-}
+};

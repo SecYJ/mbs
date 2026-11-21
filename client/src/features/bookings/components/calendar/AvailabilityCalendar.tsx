@@ -84,7 +84,7 @@ export const AvailabilityCalendar = () => {
     };
 
     return (
-        <div className="fc-dark-theme animate-fade-up animation-duration-700 border-y border-(--hairline) py-2 [animation-delay:400ms]">
+        <div className="fc-dark-theme border-y border-(--hairline) py-2 animate-fade-up animation-duration-700 [animation-delay:400ms]">
             <FullCalendar
                 ref={setCalendar}
                 plugins={[resourceTimeGridPlugin, timeGridPlugin, dayGridPlugin, multiMonthPlugin, interactionPlugin]}

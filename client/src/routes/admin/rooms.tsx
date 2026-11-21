@@ -7,9 +7,6 @@ import { roomsSearchDefaults, roomsSearchSchema } from "@/features/admin/schema/
 import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const Route = createFileRoute("/admin/rooms")({
-    head: () => ({
-        meta: [{ title: "Admin Rooms | Meridian" }],
-    }),
     validateSearch: roomsSearchSchema,
     search: {
         middlewares: [stripSearchParams(roomsSearchDefaults)],
@@ -20,7 +17,12 @@ export const Route = createFileRoute("/admin/rooms")({
         return { status, sort, q };
     },
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(adminQueries.rooms.list(deps));
+        queryClient.query({ ...adminQueries.rooms.list(deps), staleTime: "static" });
+    },
+    head: () => {
+        return {
+            meta: [{ title: "Admin Rooms | Meridian" }],
+        };
     },
     component: RoomsPage,
     pendingComponent: AdminPending,

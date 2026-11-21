@@ -9,9 +9,6 @@ import { bookingCalendarQueries } from "@/features/bookings/services/bookings.qu
 import { getBookingCalendarSearchRange } from "@/features/bookings/utils/date-formatter";
 
 export const Route = createFileRoute("/_bookings/bookings")({
-    head: () => ({
-        meta: [{ title: "Bookings | Meridian" }],
-    }),
     validateSearch: bookingCalendarSearchSchema,
     search: {
         middlewares: [
@@ -27,13 +24,19 @@ export const Route = createFileRoute("/_bookings/bookings")({
     loader: ({ context: { queryClient }, deps: { view, capacity, equipment, location } }) => {
         const filters = { capacity, equipment, location };
 
-        queryClient.ensureQueryData(bookingCalendarQueries.data());
-        queryClient.ensureQueryData(bookingCalendarQueries.roomCatalog());
-        queryClient.ensureQueryData(bookingCalendarQueries.rooms(filters));
-        queryClient.ensureQueryData(
-            bookingCalendarQueries.events({ ...getBookingCalendarSearchRange({ view }), filters }),
-        );
-        queryClient.ensureQueryData(bookingCalendarQueries.summary());
+        queryClient.query({ ...bookingCalendarQueries.data(), staleTime: "static" });
+        queryClient.query({ ...bookingCalendarQueries.roomCatalog(), staleTime: "static" });
+        queryClient.query({ ...bookingCalendarQueries.rooms(filters), staleTime: "static" });
+        queryClient.query({
+            ...bookingCalendarQueries.events({ ...getBookingCalendarSearchRange({ view }), filters }),
+            staleTime: "static",
+        });
+        queryClient.query({ ...bookingCalendarQueries.summary(), staleTime: "static" });
+    },
+    head: () => {
+        return {
+            meta: [{ title: "Bookings | Meridian" }],
+        };
     },
     component: BookingCalendarPage,
 });

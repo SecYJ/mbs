@@ -15,38 +15,38 @@ import type {
     UpdateBookingInput,
 } from "#app/modules/booking/booking.schema";
 
-export async function getBookingCalendarDataService(userId: string, userRole: string) {
+export const getBookingCalendarDataService = async (userId: string, userRole: string) => {
     const [rooms, users] = await Promise.all([
         repo.getBookingRooms({ capacity: 0, equipment: [], location: [] }),
         repo.getBookingUsers(userId),
     ]);
     return { currentUserId: userId, currentUserRole: userRole, rooms, users };
-}
+};
 
-export async function getBookingEventsService(userId: string, input: BookingEventsInput) {
+export const getBookingEventsService = async (userId: string, input: BookingEventsInput) => {
     const events = await repo.getBookingEvents(userId, input);
     return events.map((event) => ({ ...event, start: event.start.toISOString(), end: event.end.toISOString() }));
-}
+};
 
-export async function getBookingRoomsService(filters: BookingRoomFilters) {
+export const getBookingRoomsService = async (filters: BookingRoomFilters) => {
     return { rooms: await repo.getBookingRooms(filters) };
-}
+};
 
-export async function getBookingRoomService(roomId: string) {
+export const getBookingRoomService = async (roomId: string) => {
     const room = await repo.getBookingRoom(roomId);
     if (!room) throw new NotFoundError("Room no longer exists");
     return room;
-}
+};
 
-export async function getBookingRoomCatalogService() {
+export const getBookingRoomCatalogService = async () => {
     return repo.getBookingRoomCatalog();
-}
+};
 
-export async function getBookingSummaryService() {
+export const getBookingSummaryService = async () => {
     return repo.getBookingSummary();
-}
+};
 
-export async function getBookingDetailsService(userId: string, bookingId: string) {
+export const getBookingDetailsService = async (userId: string, bookingId: string) => {
     const details = await repo.getBookingDetails(userId, bookingId);
     if (!details) throw new NotFoundError("Booking no longer exists");
 
@@ -61,39 +61,39 @@ export async function getBookingDetailsService(userId: string, bookingId: string
             updatedAt: details.booking.updatedAt?.toISOString() ?? null,
         },
     };
-}
+};
 
-function getAttendeeIds(attendeeIds: string[], organizerId: string) {
+const getAttendeeIds = (attendeeIds: string[], organizerId: string) => {
     return [...new Set(attendeeIds.filter((id) => id && id !== organizerId))];
-}
+};
 
-async function validateAttendees(attendeeIds: string[], database: Database) {
+const validateAttendees = async (attendeeIds: string[], database: Database) => {
     if (attendeeIds.length > 0 && (await repo.getExistingAttendeeCount(attendeeIds, database)) !== attendeeIds.length) {
         throw new ValidationError("One or more selected attendees no longer exist");
     }
-}
+};
 
 type Overlap = NonNullable<Awaited<ReturnType<typeof repo.getOverlappingBooking>>>;
 
-function getOverlapMessage(overlap: Overlap) {
+const getOverlapMessage = (overlap: Overlap) => {
     const title = overlap.title.trim();
     return `${overlap.roomName} is occupied on ${formatBookingSlot(overlap.startTime, overlap.endTime)}${title ? ` for "${title}"` : ""}. Choose a different time or room.`;
-}
+};
 
 // PostgreSQL reports "exclusion_violation" (23P01) when the bookings_no_room_overlap constraint rejects a row.
 // Drizzle wraps the driver error, so look through the cause chain.
-function isExclusionViolation(error: unknown) {
+const isExclusionViolation = (error: unknown) => {
     for (let current = error; current instanceof Error; current = current.cause) {
         if ("code" in current && current.code === "23P01") return true;
     }
     return false;
-}
+};
 
 type ScheduleSlot = { roomId: string; startTime: Date; endTime: Date; excludedBookingId?: string };
 
 // The overlap check below normally catches conflicts first. If two requests still race past it, the database
 // constraint rejects the second one; turn that into the same friendly message.
-async function withOverlapErrorMapping<T>(slot: ScheduleSlot, write: () => Promise<T>) {
+const withOverlapErrorMapping = async <T>(slot: ScheduleSlot, write: () => Promise<T>) => {
     try {
         return await write();
     } catch (error) {
@@ -112,13 +112,13 @@ async function withOverlapErrorMapping<T>(slot: ScheduleSlot, write: () => Promi
                 : "This room is already booked for that time. Choose a different time or room.",
         );
     }
-}
+};
 
-async function validateSchedule(
+const validateSchedule = async (
     { roomId, startTime, endTime, excludedBookingId }: ScheduleSlot,
     requireFutureStart: boolean,
     database: Database,
-) {
+) => {
     if (requireFutureStart && startTime.getTime() <= Date.now()) {
         throw new ValidationError("Start time must be in the future");
     }
@@ -135,9 +135,9 @@ async function validateSchedule(
 
     const overlap = await repo.getOverlappingBooking(roomId, startTime, endTime, excludedBookingId, database);
     if (overlap) throw new ValidationError(getOverlapMessage(overlap));
-}
+};
 
-export async function createBookingService(userId: string, input: CreateBookingInput) {
+export const createBookingService = async (userId: string, input: CreateBookingInput) => {
     const startTime = new Date(input.startTime);
     const endTime = new Date(input.endTime);
     const attendeeIds = getAttendeeIds(input.attendeeIds, userId);
@@ -163,9 +163,9 @@ export async function createBookingService(userId: string, input: CreateBookingI
             return booking;
         }),
     );
-}
+};
 
-export async function updateBookingService(userId: string, input: UpdateBookingInput) {
+export const updateBookingService = async (userId: string, input: UpdateBookingInput) => {
     const startTime = new Date(input.startTime);
     const endTime = new Date(input.endTime);
     const attendeeIds = getAttendeeIds(input.attendeeIds, userId);
@@ -222,14 +222,14 @@ export async function updateBookingService(userId: string, input: UpdateBookingI
             return updated;
         }),
     );
-}
+};
 
-export async function cancelBookingService(
+export const cancelBookingService = async (
     userId: string,
     userRole: string,
     input: CancelBookingInput,
     notifyOrganizer = false,
-) {
+) => {
     return db.transaction(async (tx) => {
         const booking = await repo.getBookingForChange(input.bookingId, tx);
         if (!booking) throw new NotFoundError("Booking no longer exists");
@@ -250,9 +250,9 @@ export async function cancelBookingService(
         await repo.insertBookingNotifications(input.bookingId, recipientIds, message, tx);
         return updated;
     });
-}
+};
 
-export async function rsvpBookingService(userId: string, input: BookingRsvpInput) {
+export const rsvpBookingService = async (userId: string, input: BookingRsvpInput) => {
     return db.transaction(async (tx) => {
         const booking = await repo.getBookingForChange(input.bookingId, tx);
         if (!booking) throw new NotFoundError("Booking no longer exists");
@@ -264,4 +264,4 @@ export async function rsvpBookingService(userId: string, input: BookingRsvpInput
         await repo.markBookingNotificationsRead(input.bookingId, userId, tx);
         return updated;
     });
-}
+};

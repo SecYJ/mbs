@@ -48,7 +48,7 @@ const equipmentByRoom = db
     .groupBy(roomEquipment.roomId)
     .as("equipment_by_room");
 
-function selectRoomsWithEquipment() {
+const selectRoomsWithEquipment = () => {
     return db
         .select({
             ...roomFields,
@@ -56,9 +56,9 @@ function selectRoomsWithEquipment() {
         })
         .from(rooms)
         .leftJoin(equipmentByRoom, eq(equipmentByRoom.roomId, rooms.roomId));
-}
+};
 
-function getRoomsOrderBy(sort: AdminRoomQuery["sort"]) {
+const getRoomsOrderBy = (sort: AdminRoomQuery["sort"]) => {
     if (sort === "name-asc") return [asc(rooms.name)];
     if (sort === "name-desc") return [desc(rooms.name)];
     if (sort === "capacity-desc") return [desc(rooms.capacity), asc(rooms.name)];
@@ -67,9 +67,9 @@ function getRoomsOrderBy(sort: AdminRoomQuery["sort"]) {
     if (sort === "duration-asc") return [asc(rooms.maxBookingDurationHours), asc(rooms.name)];
 
     return [desc(rooms.createdAt)];
-}
+};
 
-export function listAdminRooms(query: AdminRoomQuery) {
+export const listAdminRooms = (query: AdminRoomQuery) => {
     const searchPattern = query.q ? getContainsPattern(query.q) : undefined;
 
     return selectRoomsWithEquipment()
@@ -81,34 +81,34 @@ export function listAdminRooms(query: AdminRoomQuery) {
             ),
         )
         .orderBy(...getRoomsOrderBy(query.sort));
-}
+};
 
-export async function findAdminRoom(roomId: string) {
+export const findAdminRoom = async (roomId: string) => {
     const result = await selectRoomsWithEquipment().where(eq(rooms.roomId, roomId));
 
     return result.at(0) ?? null;
-}
+};
 
-export async function insertAdminRoom(input: AdminRoomInput) {
+export const insertAdminRoom = async (input: AdminRoomInput) => {
     const [room] = await db.insert(rooms).values(input).returning(roomFields);
     return room;
-}
+};
 
-export async function updateAdminRoom(roomId: string, input: AdminRoomInput) {
+export const updateAdminRoom = async (roomId: string, input: AdminRoomInput) => {
     const [room] = await db
         .update(rooms)
         .set({ ...input, updatedAt: new Date() })
         .where(eq(rooms.roomId, roomId))
         .returning(roomFields);
     return room;
-}
+};
 
-export async function findAdminRoomForDeletion(roomId: string, database: Database) {
+export const findAdminRoomForDeletion = async (roomId: string, database: Database) => {
     const [room] = await database.select(roomFields).from(rooms).where(eq(rooms.roomId, roomId)).for("update");
     return room;
-}
+};
 
-export function listRoomBookingsForDeletion(roomId: string, database: Database) {
+export const listRoomBookingsForDeletion = (roomId: string, database: Database) => {
     return database
         .select({
             endTime: bookings.endTime,
@@ -119,13 +119,13 @@ export function listRoomBookingsForDeletion(roomId: string, database: Database) 
         .from(bookings)
         .where(eq(bookings.roomId, roomId))
         .for("update");
-}
+};
 
-export function insertDeletedRoomNotifications(messages: { userId: string; message: string }[], database: Database) {
+export const insertDeletedRoomNotifications = (messages: { userId: string; message: string }[], database: Database) => {
     return database.insert(notifications).values(messages);
-}
+};
 
-export async function deleteAdminRoom(roomId: string, database: Database) {
+export const deleteAdminRoom = async (roomId: string, database: Database) => {
     const roomBookings = database
         .select({ bookingId: bookings.bookingId })
         .from(bookings)
@@ -137,4 +137,4 @@ export async function deleteAdminRoom(roomId: string, database: Database) {
     await database.delete(roomFacilities).where(eq(roomFacilities.roomId, roomId));
     await database.delete(roomEquipment).where(eq(roomEquipment.roomId, roomId));
     await database.delete(rooms).where(eq(rooms.roomId, roomId));
-}
+};

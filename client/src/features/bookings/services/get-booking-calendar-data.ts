@@ -13,8 +13,8 @@ const bookingCalendarDataSchema = z.object({
 
 export type BookingCalendarData = z.infer<typeof bookingCalendarDataSchema>;
 
-export async function getBookingCalendarData(signal?: AbortSignal) {
+export const getBookingCalendarData = async (signal?: AbortSignal) => {
     const payload = await apiClient.get("booking/calendar-data", { signal }).json();
 
     return bookingCalendarDataSchema.parse(payload);
-}
+};

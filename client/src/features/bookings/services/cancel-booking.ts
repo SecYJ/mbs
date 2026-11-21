@@ -5,6 +5,6 @@ type CancelBookingInput = {
     cancelReason?: string;
 };
 
-export async function cancelBooking({ bookingId, ...input }: CancelBookingInput) {
+export const cancelBooking = async ({ bookingId, ...input }: CancelBookingInput) => {
     await apiClient.post(`booking/${bookingId}/cancel`, { json: input });
-}
+};

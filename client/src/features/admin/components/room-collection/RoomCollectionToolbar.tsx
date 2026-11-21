@@ -26,10 +26,12 @@ const Route = getRouteApi("/admin/rooms");
 export const RoomCollectionToolbar = ({ resultCount }: { resultCount: number }) => {
     const navigate = Route.useNavigate();
     const search = Route.useSearch({
-        select: (s) => ({
-            status: s.status ?? "all",
-            sort: s.sort ?? "recent",
-        }),
+        select: (s) => {
+            return {
+                status: s.status ?? "all",
+                sort: s.sort ?? "recent",
+            };
+        },
     });
 
     const updateSearch = (next: Partial<RoomsSearch>) => {

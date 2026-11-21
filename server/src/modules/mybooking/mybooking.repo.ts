@@ -21,14 +21,14 @@ const attendeeUserTable = alias(user, "attendee_user");
 const cancelledByUserTable = alias(user, "cancelled_by_user");
 const searchAttendeeUserTable = alias(user, "search_attendee_user");
 
-function getUserBookingCondition(userId: string) {
+const getUserBookingCondition = (userId: string) => {
     const currentUserAttendeeQuery = db
         .select({ value: sql`1` })
         .from(attendees)
         .where(and(eq(attendees.bookingId, bookings.bookingId), eq(attendees.userId, userId)));
 
     return or(eq(bookings.userId, userId), exists(currentUserAttendeeQuery));
-}
+};
 
 export type MyBookingsInput = {
     userId: string;
@@ -36,7 +36,7 @@ export type MyBookingsInput = {
     query?: string;
 };
 
-export async function findMyBookings({ userId, group, query }: MyBookingsInput) {
+export const findMyBookings = async ({ userId, group, query }: MyBookingsInput) => {
     const visibleAttendeesQuery = db
         .select({
             value: sql<BookingHistoryUser[]>`
@@ -143,9 +143,9 @@ export async function findMyBookings({ userId, group, query }: MyBookingsInput) 
         .leftJoin(cancelledByUserTable, eq(cancelledByUserTable.id, bookings.cancelledBy))
         .where(and(getUserBookingCondition(userId), group ? groupConditions[group] : undefined, searchCondition))
         .orderBy(group === "past" ? desc(bookings.startTime) : asc(bookings.startTime));
-}
+};
 
-export async function getMyBookingCounts(userId: string) {
+export const getMyBookingCounts = async (userId: string) => {
     const [counts] = await db
         .select({
             activeBookingCount: sql<number>`count(*) filter (
@@ -163,4 +163,4 @@ export async function getMyBookingCounts(userId: string) {
         .where(getUserBookingCondition(userId));
 
     return counts;
-}
+};

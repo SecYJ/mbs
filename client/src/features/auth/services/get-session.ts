@@ -22,7 +22,7 @@ const sessionSchema = z
     })
     .nullable();
 
-export async function getSession(signal?: AbortSignal) {
+export const getSession = async (signal?: AbortSignal) => {
     try {
         const payload = await apiClient.get("auth/get-session", { signal }).json();
 
@@ -36,4 +36,4 @@ export async function getSession(signal?: AbortSignal) {
 
         throw error;
     }
-}
+};

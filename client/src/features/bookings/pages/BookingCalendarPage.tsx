@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import { CalendarControlRenderer } from "@/features/bookings/components/calendar/CalendarControls";
 import { CalendarPanel } from "@/features/bookings/components/calendar/CalendarPanel";
 import { CalendarSummary } from "@/features/bookings/components/calendar/CalendarSummary";
@@ -6,6 +8,8 @@ import { ReservationEditorDialog } from "@/features/bookings/components/reservat
 import { BookingCalendarEventsProvider } from "@/features/bookings/contexts/BookingCalendarEventsContext";
 import { useBookingCalendarEvents } from "@/features/bookings/hooks/useCalendarEvents";
 import { BookingCalendarStoreProvider } from "@/features/bookings/stores/BookingCalendarStore";
+
+z.string().parse("1");
 
 export const BookingCalendarPage = () => (
     <BookingCalendarStoreProvider>
@@ -19,7 +23,7 @@ const BookingCalendarPageContent = () => {
     return (
         <BookingCalendarEventsProvider events={events}>
             <div className="space-y-6">
-                <header className="animate-fade-up animation-duration-700 relative border-b border-(--hairline) pb-5 [animation-delay:100ms]">
+                <header className="relative border-b border-(--hairline) pb-5 animate-fade-up animation-duration-700 [animation-delay:100ms]">
                     <div className="grid gap-5 xl:grid-cols-[minmax(240px,0.9fr)_minmax(460px,1.35fr)_auto] xl:items-center">
                         <div>
                             <p className="eyebrow text-(--gold)">Concierge &middot; Today</p>

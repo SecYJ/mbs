@@ -6,8 +6,8 @@ type UpdateRoomInput = RoomWriteInput & {
     roomId: string;
 };
 
-export async function updateRoom({ roomId, ...input }: UpdateRoomInput) {
+export const updateRoom = async ({ roomId, ...input }: UpdateRoomInput) => {
     const payload = await apiClient.patch(`admin/rooms/${roomId}`, { json: input }).json();
 
     return adminRoomMutationResponseSchema.parse(payload);
-}
+};

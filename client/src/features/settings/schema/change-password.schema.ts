@@ -8,9 +8,9 @@ export const changePasswordSchema = z
     })
     .refine((data) => data.newPassword !== data.currentPassword, {
         path: ["newPassword"],
-        message: "Choose a passphrase that differs from the current one",
+        error: "Choose a passphrase that differs from the current one",
     })
     .refine((data) => data.newPassword === data.confirmNewPassword, {
         path: ["confirmNewPassword"],
-        message: "Passphrases do not match",
+        error: "Passphrases do not match",
     });

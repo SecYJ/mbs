@@ -4,7 +4,7 @@ export type RoomFilters = {
     location: string[];
 };
 
-export function toRoomFilterSearchParams({ capacity, equipment, location }: RoomFilters) {
+export const toRoomFilterSearchParams = ({ capacity, equipment, location }: RoomFilters) => {
     const searchParams = new URLSearchParams({ capacity: String(capacity) });
     for (const value of equipment) {
         searchParams.append("equipment", value);
@@ -13,4 +13,4 @@ export function toRoomFilterSearchParams({ capacity, equipment, location }: Room
         searchParams.append("location", value);
     }
     return searchParams;
-}
+};

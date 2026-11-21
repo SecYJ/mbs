@@ -7,7 +7,7 @@ import type { AdminBookingsFilter } from "#app/modules/admin-booking/admin-booki
 import type { CancelBookingInput } from "#app/modules/booking/booking.schema";
 import { cancelBookingService } from "#app/modules/booking/booking.service";
 
-export async function getAdminBookingsService(userId: string, userRole: string, input: AdminBookingsFilter) {
+export const getAdminBookingsService = async (userId: string, userRole: string, input: AdminBookingsFilter) => {
     const rows = await findAdminBookings(input, new Date());
     const rooms = await findAdminBookingRoomNames();
 
@@ -21,12 +21,12 @@ export async function getAdminBookingsService(userId: string, userRole: string, 
         })),
         rooms,
     };
-}
+};
 
-export async function getAdminBookingStatsService() {
+export const getAdminBookingStatsService = async () => {
     return getAdminBookingCounts(new Date());
-}
+};
 
-export async function cancelAdminBookingService(userId: string, userRole: string, input: CancelBookingInput) {
+export const cancelAdminBookingService = async (userId: string, userRole: string, input: CancelBookingInput) => {
     return cancelBookingService(userId, userRole, input, true);
-}
+};

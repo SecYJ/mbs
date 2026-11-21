@@ -8,8 +8,8 @@ const adminBookingStatsSchema = z.object({
     weekCount: z.number(),
 });
 
-export async function getAdminBookingStats(signal?: AbortSignal) {
+export const getAdminBookingStats = async (signal?: AbortSignal) => {
     const payload = await apiClient.get("admin/bookings/stats", { signal }).json();
 
     return adminBookingStatsSchema.parse(payload);
-}
+};

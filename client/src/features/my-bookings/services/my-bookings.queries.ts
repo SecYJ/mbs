@@ -12,9 +12,10 @@ export const myBookingsQueries = {
             queryFn: ({ signal }) => getMyBookings(filters, signal),
         });
     },
-    stats: () =>
-        queryOptions({
+    stats: () => {
+        return queryOptions({
             queryKey: [...myBookingsQueries.all(), "stats"],
             queryFn: ({ signal }) => getMyBookingsStats(signal),
-        }),
+        });
+    },
 };

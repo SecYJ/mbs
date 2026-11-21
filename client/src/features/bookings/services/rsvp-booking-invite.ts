@@ -5,6 +5,6 @@ type RsvpBookingInviteInput = {
     status: "accepted" | "declined";
 };
 
-export async function rsvpBookingInvite({ bookingId, status }: RsvpBookingInviteInput) {
+export const rsvpBookingInvite = async ({ bookingId, status }: RsvpBookingInviteInput) => {
     await apiClient.patch(`booking/${bookingId}/rsvp`, { json: { status } });
-}
+};

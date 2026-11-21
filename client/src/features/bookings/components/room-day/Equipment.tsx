@@ -7,7 +7,7 @@ export const Equipment = ({ room }: { room: BookingCalendarData["rooms"][number]
         <section className="border-y border-(--hairline) py-5">
             <p className="eyebrow text-(--gold)">Equipment</p>
             {room.equipment.length === 0 ? (
-                <p className="mt-4 text-sm leading-6 text-(--bone-muted)">No equipment is assigned to this room yet.</p>
+                <p className="mt-4 text-sm/6 text-(--bone-muted)">No equipment is assigned to this room yet.</p>
             ) : (
                 <div className="mt-4 flex flex-wrap gap-2">
                     {room.equipment.map((item) => (

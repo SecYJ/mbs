@@ -8,19 +8,19 @@ type GuardOptions = {
     context: { queryClient: QueryClient };
 };
 
-function getSession(queryClient: QueryClient) {
-    return queryClient.ensureQueryData(authQueries.session());
-}
+const getSession = (queryClient: QueryClient) => {
+    return queryClient.query({ ...authQueries.session(), staleTime: "static" });
+};
 
-export async function redirectAuthenticatedUser({ context }: GuardOptions) {
+export const redirectAuthenticatedUser = async ({ context }: GuardOptions) => {
     const session = await getSession(context.queryClient);
 
     if (session) {
         throw redirect({ to: "/bookings" });
     }
-}
+};
 
-export async function requireAuthenticatedUser({ context }: GuardOptions) {
+export const requireAuthenticatedUser = async ({ context }: GuardOptions) => {
     const session = await getSession(context.queryClient);
 
     if (!session) {
@@ -28,9 +28,9 @@ export async function requireAuthenticatedUser({ context }: GuardOptions) {
     }
 
     return session;
-}
+};
 
-export async function requireAdminUser({ context }: GuardOptions) {
+export const requireAdminUser = async ({ context }: GuardOptions) => {
     const session = await requireAuthenticatedUser({ context });
 
     if (!isAdminRole(session.user.role)) {
@@ -38,11 +38,11 @@ export async function requireAdminUser({ context }: GuardOptions) {
     }
 
     return session;
-}
+};
 
 let pendingSessionEnd: Promise<void> | null = null;
 
-export function endSession(queryClient: QueryClient, goToLogin: () => Promise<unknown>) {
+export const endSession = (queryClient: QueryClient, goToLogin: () => Promise<unknown>) => {
     pendingSessionEnd ??= (async () => {
         const sessionKey = authQueries.session().queryKey;
         const sessionHash = hashKey(sessionKey);
@@ -56,4 +56,4 @@ export function endSession(queryClient: QueryClient, goToLogin: () => Promise<un
     });
 
     return pendingSessionEnd;
-}
+};

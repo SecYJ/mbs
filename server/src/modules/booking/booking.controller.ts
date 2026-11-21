@@ -13,51 +13,51 @@ import {
 import * as service from "#app/modules/booking/booking.service";
 import type { AuthenticatedResponse } from "#app/types";
 
-export async function getBookingCalendarDataController(_req: Request, res: AuthenticatedResponse) {
+export const getBookingCalendarDataController = async (_req: Request, res: AuthenticatedResponse) => {
     res.json(await service.getBookingCalendarDataService(res.locals.userId, res.locals.userRole));
-}
+};
 
-export async function getBookingEventsController(req: Request, res: AuthenticatedResponse) {
+export const getBookingEventsController = async (req: Request, res: AuthenticatedResponse) => {
     res.json(await service.getBookingEventsService(res.locals.userId, bookingEventsSchema.parse(req.query)));
-}
+};
 
-export async function getBookingRoomsController(req: Request, res: AuthenticatedResponse) {
+export const getBookingRoomsController = async (req: Request, res: AuthenticatedResponse) => {
     res.json(await service.getBookingRoomsService(bookingRoomFiltersSchema.parse(req.query)));
-}
+};
 
-export async function getBookingRoomController(req: Request, res: AuthenticatedResponse) {
+export const getBookingRoomController = async (req: Request, res: AuthenticatedResponse) => {
     const { roomId } = bookingRoomIdSchema.parse(req.params);
     res.json(await service.getBookingRoomService(roomId));
-}
+};
 
-export async function getBookingRoomCatalogController(_req: Request, res: AuthenticatedResponse) {
+export const getBookingRoomCatalogController = async (_req: Request, res: AuthenticatedResponse) => {
     res.json(await service.getBookingRoomCatalogService());
-}
+};
 
-export async function getBookingSummaryController(_req: Request, res: AuthenticatedResponse) {
+export const getBookingSummaryController = async (_req: Request, res: AuthenticatedResponse) => {
     res.json(await service.getBookingSummaryService());
-}
+};
 
-export async function getBookingDetailsController(req: Request, res: AuthenticatedResponse) {
+export const getBookingDetailsController = async (req: Request, res: AuthenticatedResponse) => {
     const { bookingId } = bookingIdSchema.parse(req.params);
     res.json(await service.getBookingDetailsService(res.locals.userId, bookingId));
-}
+};
 
-export async function createBookingController(req: Request, res: AuthenticatedResponse) {
+export const createBookingController = async (req: Request, res: AuthenticatedResponse) => {
     res.status(201).json(await service.createBookingService(res.locals.userId, createBookingSchema.parse(req.body)));
-}
+};
 
-export async function updateBookingController(req: Request, res: AuthenticatedResponse) {
+export const updateBookingController = async (req: Request, res: AuthenticatedResponse) => {
     const input = updateBookingSchema.parse({ ...req.body, ...bookingIdSchema.parse(req.params) });
     res.json(await service.updateBookingService(res.locals.userId, input));
-}
+};
 
-export async function cancelBookingController(req: Request, res: AuthenticatedResponse) {
+export const cancelBookingController = async (req: Request, res: AuthenticatedResponse) => {
     const input = cancelBookingSchema.parse({ ...req.body, ...bookingIdSchema.parse(req.params) });
     res.json(await service.cancelBookingService(res.locals.userId, res.locals.userRole, input));
-}
+};
 
-export async function rsvpBookingController(req: Request, res: AuthenticatedResponse) {
+export const rsvpBookingController = async (req: Request, res: AuthenticatedResponse) => {
     const input = bookingRsvpSchema.parse({ ...req.body, ...bookingIdSchema.parse(req.params) });
     res.json(await service.rsvpBookingService(res.locals.userId, input));
-}
+};

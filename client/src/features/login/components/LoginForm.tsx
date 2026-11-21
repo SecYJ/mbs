@@ -13,7 +13,7 @@ export const LoginForm = () => {
     return (
         <form
             onSubmit={onSubmit}
-            className="animate-fade-up animation-duration-800 mt-12 space-y-8 [animation-delay:400ms]"
+            className="mt-12 space-y-8 animate-fade-up animation-duration-800 [animation-delay:400ms]"
         >
             <Controller
                 control={form.control}

@@ -32,7 +32,7 @@ const dateTimeLocalSchema = (requiredMessage: string, invalidMessage: string) =>
         .min(1, requiredMessage)
         .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, invalidMessage)
         .refine((value) => !Number.isNaN(new Date(value).getTime()), {
-            message: invalidMessage,
+            error: invalidMessage,
         });
 };
 
@@ -200,7 +200,7 @@ export const useReservationForm = () => {
 
             return eventId ? updateBooking({ bookingId: eventId, ...payload }) : createBooking(payload);
         },
-        async onSuccess(data, _2, _3, context) {
+        onSuccess: async (data, _2, _3, context) => {
             await invalidateBookingQueries(context.client, data.id);
 
             closeReservation();

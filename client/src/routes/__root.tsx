@@ -23,9 +23,11 @@ function RootLayout() {
 
 // react-doctor-disable-next-line react-doctor/only-export-components -- TanStack file routes must export Route.
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-    head: () => ({
-        meta: [{ title: "Meridian" }],
-    }),
+    head: () => {
+        return {
+            meta: [{ title: "Meridian" }],
+        };
+    },
     component: RootLayout,
     notFoundComponent: NotFound,
     errorComponent: DefaultError,

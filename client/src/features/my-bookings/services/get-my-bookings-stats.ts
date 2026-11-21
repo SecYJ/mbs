@@ -8,8 +8,8 @@ const myBookingsStatsSchema = z.object({
     ownedCount: z.number(),
 });
 
-export async function getMyBookingsStats(signal?: AbortSignal) {
+export const getMyBookingsStats = async (signal?: AbortSignal) => {
     const payload = await apiClient.get("mybooking/stats", { signal }).json();
 
     return myBookingsStatsSchema.parse(payload);
-}
+};

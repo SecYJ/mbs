@@ -10,8 +10,8 @@ export type BookingWriteInput = {
     attendeeIds: string[];
 };
 
-export async function createBooking(input: BookingWriteInput) {
+export const createBooking = async (input: BookingWriteInput) => {
     const payload = await apiClient.post("booking", { json: input }).json();
 
     return bookingIdResponseSchema.parse(payload);
-}
+};

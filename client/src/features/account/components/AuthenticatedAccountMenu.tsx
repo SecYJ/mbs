@@ -59,7 +59,7 @@ export const AuthenticatedAccountMenu = ({ user }: Props) => {
                     <LogOut className="size-4" strokeWidth={1.4} />
                     <span>Sign Out</span>
                 </button>
-                {signOutError ? <p className="px-3 py-2 text-xs leading-5 text-red-200">{signOutError}</p> : null}
+                {signOutError ? <p className="px-3 py-2 text-xs/5 text-red-200">{signOutError}</p> : null}
             </PopoverContent>
         </Popover>
     );

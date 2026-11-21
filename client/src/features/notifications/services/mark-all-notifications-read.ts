@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/api-client";
 
-export async function markAllNotificationsRead() {
+export const markAllNotificationsRead = async () => {
     await apiClient.patch("notifications");
-}
+};

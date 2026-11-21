@@ -1,6 +1,6 @@
 import { findMyBookings, getMyBookingCounts, type MyBookingsInput } from "#app/modules/mybooking/mybooking.repo";
 
-export async function getMyBookingsDataService(input: MyBookingsInput) {
+export const getMyBookingsDataService = async (input: MyBookingsInput) => {
     const history = await findMyBookings(input);
 
     return {
@@ -12,10 +12,10 @@ export async function getMyBookingsDataService(input: MyBookingsInput) {
             cancelledAt: booking.cancelledAt?.toISOString() ?? null,
         })),
     };
-}
+};
 
-export async function getMyBookingStatsService(userId: string) {
+export const getMyBookingStatsService = async (userId: string) => {
     const { activeBookingCount, attendingCount, ownedCount } = await getMyBookingCounts(userId);
 
     return { activeCount: activeBookingCount, attendingCount, ownedCount };
-}
+};

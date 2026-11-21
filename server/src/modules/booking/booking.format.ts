@@ -15,6 +15,6 @@ const timeFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 // For example "Sep 20, 2026 from 9:00 AM to 10:30 AM".
-export function formatBookingSlot(startTime: Date, endTime: Date) {
+export const formatBookingSlot = (startTime: Date, endTime: Date) => {
     return `${dateFormatter.format(startTime)} from ${timeFormatter.format(startTime)} to ${timeFormatter.format(endTime)}`;
-}
+};

@@ -4,9 +4,10 @@ import { getSession } from "@/features/auth/services/get-session";
 
 export const authQueries = {
     all: () => ["auth"],
-    session: () =>
-        queryOptions({
+    session: () => {
+        return queryOptions({
             queryKey: [...authQueries.all(), "session"],
             queryFn: ({ signal }) => getSession(signal),
-        }),
+        });
+    },
 };

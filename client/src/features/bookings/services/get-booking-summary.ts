@@ -9,8 +9,8 @@ const bookingSummarySchema = z.object({
 
 export type BookingSummary = z.infer<typeof bookingSummarySchema>;
 
-export async function getBookingSummary(signal?: AbortSignal) {
+export const getBookingSummary = async (signal?: AbortSignal) => {
     const payload = await apiClient.get("booking/summary", { signal }).json();
 
     return bookingSummarySchema.parse(payload);
-}
+};

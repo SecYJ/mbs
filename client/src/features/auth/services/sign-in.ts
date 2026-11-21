@@ -5,6 +5,6 @@ type SignInInput = {
     password: string;
 };
 
-export async function signIn(input: SignInInput) {
+export const signIn = async (input: SignInInput) => {
     await apiClient.post("auth/sign-in/email", { json: input });
-}
+};

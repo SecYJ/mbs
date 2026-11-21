@@ -13,10 +13,12 @@ export const CalendarSummary = () => {
         queries: [
             {
                 ...bookingCalendarQueries.summary(),
-                select: (data: BookingSummary) => ({
-                    bookingCount: data.bookingCount,
-                    liveBookingCount: data.liveBookingCount,
-                }),
+                select: (data: BookingSummary) => {
+                    return {
+                        bookingCount: data.bookingCount,
+                        liveBookingCount: data.liveBookingCount,
+                    };
+                },
             },
             {
                 ...bookingCalendarQueries.rooms({ capacity, equipment, location }),
@@ -27,11 +29,13 @@ export const CalendarSummary = () => {
                 select: (data: BookingCalendarRoomCatalog) => data.totalRoomCount,
             },
         ],
-        combine: ([{ data: summary }, { data: roomsShownCount }, { data: totalRoomCount }]) => ({
-            bookingCount: summary.bookingCount,
-            liveBookingCount: summary.liveBookingCount,
-            roomsShown: `${roomsShownCount}/${totalRoomCount}`,
-        }),
+        combine: ([{ data: summary }, { data: roomsShownCount }, { data: totalRoomCount }]) => {
+            return {
+                bookingCount: summary.bookingCount,
+                liveBookingCount: summary.liveBookingCount,
+                roomsShown: `${roomsShownCount}/${totalRoomCount}`,
+            };
+        },
     });
 
     return (

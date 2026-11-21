@@ -9,13 +9,13 @@ import type { AdminUsersQuery } from "#app/modules/admin-user/admin-user.schema"
 const lastLoginAtQuery = max(session.createdAt);
 const lastLoginSortQuery = sql`coalesce(${lastLoginAtQuery}, '1970-01-01T00:00:00Z'::timestamptz)`;
 
-function getUsersOrderBy({ sort, dir }: AdminUsersQuery) {
+const getUsersOrderBy = ({ sort, dir }: AdminUsersQuery) => {
     const direction = dir === "asc" ? asc : desc;
 
     return direction(sort === "lastLogin" ? lastLoginSortQuery : user[sort]);
-}
+};
 
-export async function findAdminUsers(input: AdminUsersQuery) {
+export const findAdminUsers = async (input: AdminUsersQuery) => {
     const searchPattern = input.q ? getContainsPattern(input.q) : undefined;
 
     return db
@@ -40,4 +40,4 @@ export async function findAdminUsers(input: AdminUsersQuery) {
         )
         .groupBy(user.id)
         .orderBy(getUsersOrderBy(input));
-}
+};

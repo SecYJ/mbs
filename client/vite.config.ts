@@ -53,6 +53,7 @@ const config = defineConfig(({ mode }) => ({
                     include: ["src/**/*.browser.test.tsx"],
                     browser: {
                         enabled: true,
+                        headless: true,
                         provider: playwright({
                             contextOptions: {
                                 colorScheme: "dark",
@@ -110,7 +111,7 @@ const config = defineConfig(({ mode }) => ({
         // otherwise-tree-shaken export, so without this the zod chunk bundles them all.
         {
             name: "stub-unused-zod-locales",
-            load(id: string) {
+            load: (id: string) => {
                 if (id.replace(/\\/g, "/").endsWith("/zod/v4/locales/index.js")) {
                     return "export {};";
                 }

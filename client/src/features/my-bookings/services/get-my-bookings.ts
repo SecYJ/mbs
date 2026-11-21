@@ -43,7 +43,7 @@ export type MyBookingsFilters = {
     q?: string;
 };
 
-export async function getMyBookings({ group, q }: MyBookingsFilters, signal?: AbortSignal) {
+export const getMyBookings = async ({ group, q }: MyBookingsFilters, signal?: AbortSignal) => {
     const searchParams = {
         ...(group ? { group } : {}),
         ...(q ? { q } : {}),
@@ -52,4 +52,4 @@ export async function getMyBookings({ group, q }: MyBookingsFilters, signal?: Ab
     const payload = await apiClient.get("mybooking", { searchParams, signal }).json();
 
     return myBookingsSchema.parse(payload);
-}
+};

@@ -201,11 +201,7 @@ const UsersSortHeader = ({
         className={className}
         aria-sort={sort === field && dir ? (dir === "asc" ? "ascending" : "descending") : "none"}
     >
-        <button
-            type="button"
-            onClick={() => onSort(field)}
-            className="font-inherit flex w-full items-center gap-1 text-left"
-        >
+        <button type="button" onClick={() => onSort(field)} className="flex w-full items-center gap-1 text-left">
             {label}
             {sort === field && dir ? (
                 <span className="ml-1 text-[0.5rem] text-(--a-accent)">{dir === "asc" ? "▲" : "▼"}</span>

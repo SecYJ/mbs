@@ -9,6 +9,6 @@ type CreateUserInput = {
     role: Exclude<UserRole, "super_admin">;
 };
 
-export async function createUser(input: CreateUserInput) {
+export const createUser = async (input: CreateUserInput) => {
     await apiClient.post("auth/admin/create-user", { json: input });
-}
+};

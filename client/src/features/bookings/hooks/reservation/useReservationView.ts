@@ -22,7 +22,7 @@ export const useReservationView = ({ dialogState, closeReservation }: Props) => 
 
     const cancelBookingMutation = useMutation({
         mutationFn: cancelBooking,
-        async onSuccess(_data, variables, _onMutateResult, context) {
+        onSuccess: async (_data, variables, _onMutateResult, context) => {
             await invalidateBookingQueries(context.client, variables.bookingId);
 
             closeReservation();

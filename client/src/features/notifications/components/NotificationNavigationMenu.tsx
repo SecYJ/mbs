@@ -151,7 +151,7 @@ const NotificationMenuTrigger = ({ unreadBadgeLabel, unreadCount }: Notification
     >
         <Bell className="size-4" strokeWidth={1.4} />
         {unreadCount > 0 ? (
-            <span className="animate-signal-pulse absolute -top-1 -right-1 min-w-4 rounded-full border border-black bg-(--signal) px-1 text-center text-[0.55rem] leading-4 font-bold text-black">
+            <span className="absolute -top-1 -right-1 min-w-4 animate-signal-pulse rounded-full border border-black bg-(--signal) px-1 text-center text-[0.55rem]/4 font-bold text-black">
                 {unreadBadgeLabel}
             </span>
         ) : null}
@@ -244,7 +244,7 @@ const NotificationPreviewList = ({
                 <p className="mt-3 text-sm font-semibold text-(--bone)">
                     {totalCount === 0 ? "No notifications yet" : "No unread notifications"}
                 </p>
-                <p className="mt-1 text-xs leading-5 text-(--bone-muted)">
+                <p className="mt-1 text-xs/5 text-(--bone-muted)">
                     {totalCount === 0 ? "Booking updates will collect here." : "Everything has been read."}
                 </p>
             </div>
@@ -263,7 +263,7 @@ const NotificationPreviewList = ({
                             )}
                         />
                         <div className="min-w-0">
-                            <p className="line-clamp-2 text-sm leading-5 text-(--bone)">{notification.message}</p>
+                            <p className="line-clamp-2 text-sm/5 text-(--bone)">{notification.message}</p>
                             <p className="mt-1 truncate text-xs text-(--bone-muted)">
                                 {notification.booking?.title ?? "System notification"}
                             </p>

@@ -20,15 +20,15 @@ import { getRoomDayModel } from "@/features/bookings/utils/room-day";
 
 const Route = getRouteApi("/_bookings/rooms/$roomId");
 
-export function RoomBookingDayPage() {
+export const RoomBookingDayPage = () => {
     return (
         <BookingCalendarStoreProvider>
             <RoomBookingDayPageContent />
         </BookingCalendarStoreProvider>
     );
-}
+};
 
-function RoomBookingDayPageContent() {
+const RoomBookingDayPageContent = () => {
     const { roomId } = Route.useParams();
     const { date } = Route.useSearch();
     const navigate = Route.useNavigate();
@@ -58,7 +58,7 @@ function RoomBookingDayPageContent() {
                     <h1 className="display-italic mt-3 text-4xl leading-none font-normal text-(--bone)">
                         Room not found
                     </h1>
-                    <p className="mt-3 max-w-2xl text-sm leading-6 text-(--bone-muted)">
+                    <p className="mt-3 max-w-2xl text-sm/6 text-(--bone-muted)">
                         This room may have been removed or is no longer available in the booking system.
                     </p>
                 </section>
@@ -66,17 +66,20 @@ function RoomBookingDayPageContent() {
         );
     }
 
-    function goToDate(nextDate: Date) {
-        navigate({ search: (prev) => ({ ...prev, date: format(nextDate, "yyyy-MM-dd") }), replace: true });
-    }
+    const goToDate = (nextDate: Date) => {
+        navigate({
+            search: (prev) => ({ ...prev, date: format(nextDate, "yyyy-MM-dd") }),
+            replace: true,
+        });
+    };
 
-    function openReservationEditor(slot: { start: Date; end: Date }) {
+    const openReservationEditor = (slot: { start: Date; end: Date }) => {
         openNewReservation({ roomId, start: slot.start, end: slot.end });
-    }
+    };
 
-    function openEventDialog(event: BookingCalendarEvent) {
+    const openEventDialog = (event: BookingCalendarEvent) => {
         openExistingReservation(event);
-    }
+    };
 
     return (
         <BookingCalendarEventsProvider events={calendarEvents}>
@@ -108,7 +111,7 @@ function RoomBookingDayPageContent() {
                         <h1 className="display-italic mt-3 text-4xl leading-none font-normal text-(--bone) md:text-5xl">
                             {room.title}
                         </h1>
-                        <p className="mt-3 max-w-2xl text-sm leading-6 text-(--bone-muted)">
+                        <p className="mt-3 max-w-2xl text-sm/6 text-(--bone-muted)">
                             {room.location} with capacity for {room.capacity} people. Today's ledger is scoped to this
                             room's reservations and open time.
                         </p>
@@ -145,4 +148,4 @@ function RoomBookingDayPageContent() {
             <ReservationEditorDialog />
         </BookingCalendarEventsProvider>
     );
-}
+};
