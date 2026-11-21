@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { BookingCalendarEvent } from "@/features/bookings/services/queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import { getRoomDayModel } from "@/features/bookings/utils/room-day";
 
 const date = "2040-06-12";

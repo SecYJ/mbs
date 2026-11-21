@@ -210,7 +210,7 @@ Separate admin interface accessible only to Admin and Super Admin users.
 
 ## 10. Open Questions
 
-- [ ] SSE integration approach with TanStack Start
+- [ ] SSE integration approach with TanStack Router
 - [ ] FullCalendar + shadcn theme styling integration
 - [ ] Deployment target (Vercel / Railway / self-hosted)
 - [ ] Password hashing algorithm (bcrypt / argon2)

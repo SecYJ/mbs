@@ -1,14 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { createRoomSchema } from "@/features/admin/schema/room.schema";
-import { adminBookingQueries } from "@/features/admin/services/bookings/queries";
-import { createRoomFn } from "@/features/admin/services/rooms/fns";
-import { roomQueries } from "@/features/admin/services/rooms/queries";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import { createRoom } from "@/features/admin/services/create-room";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 type UseCreateRoomOptions = {
     onOpenChange: (open: boolean) => void;
@@ -26,15 +24,13 @@ export const useCreateRoom = ({ onOpenChange }: UseCreateRoomOptions) => {
         },
     });
 
-    const createRoom = useServerFn(createRoomFn);
-
     const { mutate: submitCreateRoom, isPending } = useMutation({
         mutationFn: createRoom,
         async onSuccess(_1, _2, _3, context) {
             await Promise.all([
-                context.client.invalidateQueries({ queryKey: roomQueries.lists() }),
+                context.client.invalidateQueries({ queryKey: adminQueries.rooms.lists() }),
                 context.client.invalidateQueries({ queryKey: bookingCalendarQueries.all() }),
-                context.client.invalidateQueries({ queryKey: adminBookingQueries.lists() }),
+                context.client.invalidateQueries({ queryKey: adminQueries.bookings.lists() }),
             ]);
 
             toast.success("Room created");
@@ -47,7 +43,7 @@ export const useCreateRoom = ({ onOpenChange }: UseCreateRoomOptions) => {
     });
 
     const onSubmit = form.handleSubmit((values) => {
-        submitCreateRoom({ data: values });
+        submitCreateRoom(values);
     });
 
     const handleOpenChange = (nextOpen: boolean) => {

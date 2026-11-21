@@ -1,9 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
 
-import { requestPasswordResetFn } from "@/features/forgot-password/functions/forgot-password";
+import { requestPasswordReset } from "@/features/auth/services/request-password-reset";
 import { forgotPasswordSchema } from "@/features/forgot-password/schema/forgot-password.schema";
 
 export const useForgotPassword = () => {
@@ -14,8 +13,6 @@ export const useForgotPassword = () => {
         },
     });
 
-    const requestReset = useServerFn(requestPasswordResetFn);
-
     const {
         mutate: submitForgotPassword,
         isPending,
@@ -23,7 +20,7 @@ export const useForgotPassword = () => {
         data,
         reset,
     } = useMutation({
-        mutationFn: requestReset,
+        mutationFn: requestPasswordReset,
         onError: (error) => {
             form.setError("root", {
                 message:
@@ -34,7 +31,7 @@ export const useForgotPassword = () => {
 
     const onSubmit = form.handleSubmit((values) => {
         form.clearErrors("root");
-        submitForgotPassword({ data: values });
+        submitForgotPassword(values);
     });
 
     const sentToEmail = isSuccess && data ? form.getValues("email") : null;

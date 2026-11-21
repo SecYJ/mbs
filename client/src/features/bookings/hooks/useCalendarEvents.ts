@@ -2,7 +2,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useShallow } from "zustand/shallow";
 
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
 import { getBookingCalendarSearchRange } from "@/features/bookings/utils/date-formatter";
 

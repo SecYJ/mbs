@@ -6,7 +6,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 
 import { Input } from "@/components/ui/input";
 import type { ReservationFormValues } from "@/features/bookings/hooks/reservation/useReservationForm";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 type AttendeePickerContentProps = {
     onOpenChange: (open: boolean) => void;

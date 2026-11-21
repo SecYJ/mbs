@@ -3,11 +3,13 @@
 Everything runs on one machine:
 
 ```text
-browser ──HTTPS──▶ nginx :443 ──▶ client SSR 127.0.0.1:3001 ──▶ Express 127.0.0.1:3000 ──▶ Postgres localhost:5432
+browser ──HTTPS──▶ nginx :443 ─┬─ /api/*  ──▶ Express 127.0.0.1:3000 ──▶ Postgres localhost:5432
+                               └─ other  ──▶ static files in /srv/mbs/client/dist
 ```
 
-- nginx is the only public entry point. It terminates TLS and forwards every request to the client SSR server.
-- The client's server functions (the BFF) call Express on localhost. Express is never exposed to the internet.
+- nginx is the only public entry point. It terminates TLS, serves the built client (a single-page app) from `client/dist`, and proxies `/api/` to Express.
+- The browser and the API share one origin, so Better Auth session cookies work without CORS. Express itself listens on localhost only.
+- Any path that is not a file (for example `/bookings`) returns `index.html`, and the client router takes over.
 - Postgres listens on localhost only. Do not open port 5432 in the security group.
 - Both Node processes run with `TZ=Asia/Kuala_Lumpur` (the app's single time zone, `APP_TIME_ZONE` in `@mbs/shared/time`).
 
@@ -58,7 +60,6 @@ SQL
 ```bash
 sudo mkdir -p /etc/mbs
 sudo cp /srv/mbs/server/.env.example /etc/mbs/server.env
-sudo cp /srv/mbs/client/.env.example /etc/mbs/client.env
 sudo chown root:mbs /etc/mbs/*.env && sudo chmod 640 /etc/mbs/*.env
 ```
 
@@ -71,9 +72,10 @@ Fill in the values. Wrap every value in double quotes (`KEY="value"`): both syst
 | `server.env` | `CLIENT_ORIGIN`      | `https://mbs.example.com`                                   |
 | `server.env` | `BETTER_AUTH_SECRET` | output of `openssl rand -base64 32`                         |
 | `server.env` | `RESEND_API_KEY`     | required: Express refuses to start without it in production |
-| `client.env` | `SERVER_ORIGIN`      | `http://127.0.0.1:3000`                                     |
 
-`NODE_ENV`, `PORT`, `HOST` and `TZ` are set in the systemd units.
+`NODE_ENV`, `PORT`, `HOST` and `TZ` are set in the systemd unit.
+
+The client has no runtime environment: Vite builds `VITE_*` values into the files in `client/dist` at build time. Its only setting, `VITE_API_VERSION`, defaults to `v1` and must match the server's `API_VERSION`. To change it, create `/etc/mbs/client.env` with `VITE_API_VERSION="v2"`; the deploy script loads that file before building.
 
 ## 5. First build and migrations
 
@@ -88,11 +90,11 @@ The script installs dependencies from the lockfile, builds the client, and runs 
 ```bash
 sudo cp /srv/mbs/deploy/systemd/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now mbs-server mbs-client
+sudo systemctl enable --now mbs-server
 curl -s http://127.0.0.1:3000/health   # {"status":"ok"}
 ```
 
-Logs: `journalctl -u mbs-server -f` and `journalctl -u mbs-client -f`.
+Logs: `journalctl -u mbs-server -f`. There is no client service: nginx serves the built files directly, so it needs read access to `/srv/mbs/client/dist` (the default permissions from step 2 allow this).
 
 ## 7. nginx and HTTPS
 
@@ -123,12 +125,12 @@ Copying to S3 needs the AWS CLI v2 (its official installer puts `aws` in `/usr/l
 sudo -u mbs bash /srv/mbs/deploy/scripts/deploy.sh
 ```
 
-The script pulls `master`, installs, builds, migrates, restarts both services, and checks `/health`. Take a backup before deploys that include migrations.
+The script pulls `master`, installs, builds, migrates, restarts Express, and checks `/health`. nginx picks up the new client files immediately. Take a backup before deploys that include migrations.
 
-To let the `mbs` user restart only these two services, add a sudoers rule with `sudo visudo -f /etc/sudoers.d/mbs`:
+To let the `mbs` user restart only this service, add a sudoers rule with `sudo visudo -f /etc/sudoers.d/mbs`:
 
 ```text
-mbs ALL=(root) NOPASSWD: /usr/bin/systemctl restart mbs-server mbs-client
+mbs ALL=(root) NOPASSWD: /usr/bin/systemctl restart mbs-server
 ```
 
 ## Creating the first super admin

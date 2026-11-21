@@ -12,7 +12,8 @@ import { useDeferredValue } from "react";
 
 import { useBookingCalendarEventsContext } from "@/features/bookings/contexts/BookingCalendarEventsContext";
 import { bookingCalendarViewMap } from "@/features/bookings/schemas/booking-calendar-search.schema";
-import { bookingCalendarQueries, type BookingCalendarEvent } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import { useBookingCalendarActions } from "@/features/bookings/stores/BookingCalendarStore";
 import { isPastCalendarEvent } from "@/features/bookings/utils/calendar-event";
 

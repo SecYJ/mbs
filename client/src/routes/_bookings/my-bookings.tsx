@@ -3,7 +3,7 @@ import z from "zod";
 
 import { MY_BOOKING_GROUPS, myBookingsSearchDefaults } from "@/features/my-bookings/my-bookings.constants";
 import { MyBookingsPage } from "@/features/my-bookings/pages/MyBookingsPage";
-import { myBookingsQueries } from "@/features/my-bookings/services/queries";
+import { myBookingsQueries } from "@/features/my-bookings/services/my-bookings.queries";
 
 export const Route = createFileRoute("/_bookings/my-bookings")({
     validateSearch: z.object({

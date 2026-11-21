@@ -97,7 +97,7 @@ export function createAuth(database: BetterAuthOptions["database"]) {
             // The browser reaches the app over https through nginx.
             useSecureCookies: env.NODE_ENV === "production",
             ipAddress: {
-                // The BFF forwards the client address nginx put in X-Forwarded-For. Only loopback proxies
+                // nginx puts the client address in X-Forwarded-For. Only loopback proxies
                 // are trusted; Better Auth skips them and uses the first other address as the client IP.
                 ipAddressHeaders: ["x-forwarded-for"],
                 trustedProxies: ["127.0.0.1", "::1"],
@@ -157,7 +157,7 @@ export function createAuth(database: BetterAuthOptions["database"]) {
         rateLimit: {
             enabled: true,
             storage: "database",
-            // Every page load and server function checks the session; an office behind one IP
+            // Every route guard checks the session; an office behind one IP
             // would exhaust the default 100 per 10s. The lookup needs a valid session cookie anyway.
             customRules: { "/get-session": false },
         },

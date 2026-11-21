@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { NOTIFICATION_FILTER_OPTIONS } from "@/features/notifications/constants/notificationConstants";
 import { useNotificationNavigationMenu } from "@/features/notifications/hooks/useNotificationNavigationMenu";
 import { type NotificationFilter } from "@/features/notifications/schemas/notificationSchema";
-import type { NotificationItem } from "@/features/notifications/services/queries";
+import type { NotificationItem } from "@/features/notifications/services/get-notifications";
 import { formatNotificationDateTime } from "@/features/notifications/utils/notificationFormat";
 import { cn } from "@/lib/utils";
 

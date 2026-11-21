@@ -7,9 +7,10 @@ import { EmptyState } from "@/features/admin/components/EmptyState";
 import { RoomCollectionGrid } from "@/features/admin/components/room-collection/RoomCollectionGrid";
 import { RoomCollectionList } from "@/features/admin/components/room-collection/RoomCollectionList";
 import { RoomCollectionToolbar } from "@/features/admin/components/room-collection/RoomCollectionToolbar";
-import { roomQueries, type RoomsQueryData } from "@/features/admin/services/rooms/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import type { AdminRooms } from "@/features/admin/services/get-admin-rooms";
 
-function selectRoomCollection(rows: RoomsQueryData) {
+function selectRoomCollection(rows: AdminRooms) {
     return rows.map((row) => ({
         id: row.roomId,
         name: row.name,
@@ -32,7 +33,7 @@ export function RoomCollection() {
     const sort = useDeferredValue(search.sort);
 
     const { data: rooms } = useSuspenseQuery({
-        ...roomQueries.list({ status, q, sort }),
+        ...adminQueries.rooms.list({ status, q, sort }),
         select: selectRoomCollection,
     });
 

@@ -1,15 +1,15 @@
 import { isAdminRole } from "@mbs/shared/roles";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { format } from "date-fns";
 import { useDeferredValue } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { cancelAdminBookingFn } from "@/features/admin/services/bookings/fns";
-import { adminBookingQueries, type AdminBookingsQueryData } from "@/features/admin/services/bookings/queries";
-import { invalidateBookingQueries } from "@/features/bookings/services/invalidation";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import { cancelAdminBooking } from "@/features/admin/services/cancel-admin-booking";
+import type { AdminBookings } from "@/features/admin/services/get-admin-bookings";
+import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
 type AdminBookingCancellationFormValues = {
     cancellations: {
@@ -37,7 +37,7 @@ const formatBookingTime = (startTime: string, endTime: string) => {
     return `${format(start, "HH:mm")} – ${format(end, "HH:mm")}`;
 };
 
-const selectAdminBookings = (data: AdminBookingsQueryData) =>
+const selectAdminBookings = (data: AdminBookings) =>
     data.bookings.map((row) => ({
         id: row.id,
         title: row.title,
@@ -63,9 +63,7 @@ export const useAdminBookingsPage = () => {
     const status = useDeferredValue(filters.status);
     const deferredFilters = { q, room, status };
 
-    const cancelAdminBooking = useServerFn(cancelAdminBookingFn);
-
-    const bookingsQueryOptions = adminBookingQueries.list(deferredFilters);
+    const bookingsQueryOptions = adminQueries.bookings.list(deferredFilters);
 
     const { data: bookings } = useSuspenseQuery({
         ...bookingsQueryOptions,
@@ -104,7 +102,7 @@ export const useAdminBookingsPage = () => {
     } = useMutation({
         mutationFn: cancelAdminBooking,
         onSuccess: (_data, variables, _onMutateResult, context) =>
-            invalidateBookingQueries(context.client, variables.data.bookingId),
+            invalidateBookingQueries(context.client, variables.bookingId),
         onError: (error) => {
             toast.error(error instanceof Error ? error.message : "Failed to cancel booking");
         },
@@ -123,10 +121,8 @@ export const useAdminBookingsPage = () => {
 
         cancelBooking(
             {
-                data: {
-                    bookingId: booking.id,
-                    cancelReason: form.getValues(`cancellations.${cancellationIndex}.reason`),
-                },
+                bookingId: booking.id,
+                cancelReason: form.getValues(`cancellations.${cancellationIndex}.reason`),
             },
             {
                 onSuccess() {
@@ -141,7 +137,7 @@ export const useAdminBookingsPage = () => {
         beginCancellation,
         cancellationFields,
         form,
-        cancellingBookingId: isCancelling ? cancellingVariables?.data.bookingId : null,
+        cancellingBookingId: isCancelling ? cancellingVariables?.bookingId : null,
         dismissCancellation: removeCancellation,
         bookings,
         submitCancellation,

@@ -7,7 +7,7 @@ import {
     ADMIN_BOOKING_SEARCH_DEFAULTS,
     adminBookingsSearchSchema,
 } from "@/features/admin/schema/bookings-search.schema";
-import { adminBookingQueries } from "@/features/admin/services/bookings/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const Route = createFileRoute("/admin/bookings")({
     head: () => ({
@@ -19,8 +19,8 @@ export const Route = createFileRoute("/admin/bookings")({
     },
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(adminBookingQueries.list(deps));
-        queryClient.ensureQueryData(adminBookingQueries.stats());
+        queryClient.ensureQueryData(adminQueries.bookings.list(deps));
+        queryClient.ensureQueryData(adminQueries.bookings.stats());
     },
     component: BookingsPage,
     pendingComponent: AdminPending,

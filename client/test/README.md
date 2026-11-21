@@ -190,8 +190,7 @@ Questions to ask before writing each test:
 Mock these in component tests:
 
 - navigation
-- server functions
-- API calls
+- API calls (the service functions in `features/*/services/`)
 - timers
 - browser APIs provided by Playwright
 
@@ -206,7 +205,7 @@ Avoid mocking these when learning the basics:
 
 Use MSW later when the behavior depends on HTTP requests.
 
-For this app, start by mocking TanStack server-function boundaries or feature hooks. Add MSW only when you want tests that behave more like real network integration tests.
+For this app, start by mocking service functions or feature hooks. Add MSW only when you want tests that behave more like real network integration tests.
 
 ## Definition Of A Good First Test
 

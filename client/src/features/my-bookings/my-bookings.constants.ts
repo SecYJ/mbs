@@ -1,6 +1,6 @@
-import type { MyBookingsQueryData } from "@/features/my-bookings/services/queries";
+import type { MyBookings } from "@/features/my-bookings/services/get-my-bookings";
 
-export type BookingHistoryItem = MyBookingsQueryData["history"][number];
+export type BookingHistoryItem = MyBookings["history"][number];
 
 export const myBookingsSearchDefaults = {
     group: "upcoming" as MyBookingGroupType,

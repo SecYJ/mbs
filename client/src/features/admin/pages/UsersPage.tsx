@@ -11,7 +11,7 @@ import { AdminSearchInput } from "@/features/admin/components/AdminSearchInput";
 import { CreateUserDialog } from "@/features/admin/components/CreateUserDialog";
 import { EmptyState } from "@/features/admin/components/EmptyState";
 import { usersSearchDefaults } from "@/features/admin/schema/users-search.schema";
-import { userQueries } from "@/features/admin/services/users/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
 import type { AdminUser } from "@/features/admin/types";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +36,7 @@ export const UsersPage = () => {
     const sort = useDeferredValue(filters.sort);
     const dir = useDeferredValue(filters.dir);
     const { data: users } = useSuspenseQuery({
-        ...userQueries.list({ q, sort, dir }),
+        ...adminQueries.users.list({ q, sort, dir }),
         select: selectAdminUsers,
     });
     const navigate = useNavigate({ from: "/admin/users" });

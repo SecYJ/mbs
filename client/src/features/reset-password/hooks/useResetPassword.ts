@@ -1,10 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
 
-import { resetPasswordFn } from "@/features/reset-password/functions/reset-password";
+import { resetPassword } from "@/features/auth/services/reset-password";
 import { resetPasswordSchema } from "@/features/reset-password/schema/reset-password.schema";
 
 type Args = {
@@ -31,7 +30,6 @@ export const useResetPassword = ({ token }: Args) => {
     });
 
     const navigate = useNavigate();
-    const reset = useServerFn(resetPasswordFn);
 
     const {
         mutate: submitReset,
@@ -39,7 +37,7 @@ export const useResetPassword = ({ token }: Args) => {
         isSuccess,
         // react-doctor-disable-next-line react-doctor/query-mutation-missing-invalidation -- Password reset completion has no cached query data to invalidate.
     } = useMutation({
-        mutationFn: reset,
+        mutationFn: resetPassword,
         onSuccess: () => {
             navigate({ to: "/login" });
         },
@@ -51,10 +49,8 @@ export const useResetPassword = ({ token }: Args) => {
     const onSubmit = form.handleSubmit((values) => {
         form.clearErrors("root");
         submitReset({
-            data: {
-                newPassword: values.newPassword,
-                token: values.token,
-            },
+            newPassword: values.newPassword,
+            token: values.token,
         });
     });
 

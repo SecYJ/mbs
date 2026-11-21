@@ -1,12 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
 
 import { createUserSchema } from "@/features/admin/schema/user.schema";
-import { createUserByAdminFn } from "@/features/admin/services/users/fns";
-import { userQueries } from "@/features/admin/services/users/queries";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import { createUser } from "@/features/admin/services/create-user";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 export const useCreateUser = ({ onSuccess }: { onSuccess: () => void }) => {
     const form = useForm({
@@ -20,13 +19,11 @@ export const useCreateUser = ({ onSuccess }: { onSuccess: () => void }) => {
         },
     });
 
-    const createUser = useServerFn(createUserByAdminFn);
-
     const { mutate: submitCreateUser, isPending } = useMutation({
         mutationFn: createUser,
         async onSuccess(_1, _2, _3, context) {
             await Promise.all([
-                context.client.invalidateQueries({ queryKey: userQueries.lists() }),
+                context.client.invalidateQueries({ queryKey: adminQueries.users.lists() }),
                 context.client.invalidateQueries({ ...bookingCalendarQueries.data(), exact: true }),
             ]);
 
@@ -40,12 +37,10 @@ export const useCreateUser = ({ onSuccess }: { onSuccess: () => void }) => {
 
     const onSubmit = form.handleSubmit((values) => {
         submitCreateUser({
-            data: {
-                name: values.name,
-                email: values.email,
-                password: values.password,
-                role: values.role,
-            },
+            name: values.name,
+            email: values.email,
+            password: values.password,
+            role: values.role,
         });
     });
 

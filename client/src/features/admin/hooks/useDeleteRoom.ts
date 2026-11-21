@@ -1,24 +1,22 @@
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
 import { roomsSearchDefaults } from "@/features/admin/schema/rooms-search.schema";
-import { deleteRoomFn } from "@/features/admin/services/rooms/fns";
-import { roomQueries } from "@/features/admin/services/rooms/queries";
-import { invalidateBookingQueries } from "@/features/bookings/services/invalidation";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import { deleteRoom as requestDeleteRoom } from "@/features/admin/services/delete-room";
+import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
 export const useDeleteRoom = ({ roomId }: { roomId: string }) => {
     const navigate = useNavigate({ from: "/admin/rooms/$roomId" });
     const router = useRouter();
-    const deleteRoomServerFn = useServerFn(deleteRoomFn);
 
     const { mutate: deleteSelectedRoom, isPending } = useMutation({
-        mutationFn: deleteRoomServerFn,
+        mutationFn: requestDeleteRoom,
         async onSuccess(_1, _2, _3, context) {
-            context.client.removeQueries(roomQueries.detail(roomId));
+            context.client.removeQueries(adminQueries.rooms.detail(roomId));
             await Promise.all([
-                context.client.invalidateQueries({ queryKey: roomQueries.lists() }),
+                context.client.invalidateQueries({ queryKey: adminQueries.rooms.lists() }),
                 invalidateBookingQueries(context.client),
             ]);
 
@@ -32,7 +30,7 @@ export const useDeleteRoom = ({ roomId }: { roomId: string }) => {
     });
 
     const deleteRoom = () => {
-        deleteSelectedRoom({ data: { roomId } });
+        deleteSelectedRoom(roomId);
     };
 
     return { deleteRoom, isPending };

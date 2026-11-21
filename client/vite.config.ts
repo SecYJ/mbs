@@ -5,34 +5,32 @@ import { fileURLToPath } from "node:url";
 import reactScan from "@react-scan/vite-plugin-react-scan";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { unstableRolldownAdapter } from "vite-bundle-analyzer";
 import { analyzer } from "vite-bundle-analyzer";
 import { configDefaults } from "vitest/config";
 
 const analyzeClientBundle = process.env.ANALYZE === "true";
 const enableReactScan = process.env.REACT_SCAN === "true";
-const clientBundleAnalyzer = {
-    ...unstableRolldownAdapter(
-        analyzer({
-            analyzerMode: "static",
-            enabled: analyzeClientBundle,
-            fileName: "client-stats",
-            openAnalyzer: false,
-            reportTitle: "Client Bundle Analyzer",
-        }),
-    ),
-    applyToEnvironment: (environment: { name: string }) => environment.name === "client",
-};
+const clientBundleAnalyzer = unstableRolldownAdapter(
+    analyzer({
+        analyzerMode: "static",
+        enabled: analyzeClientBundle,
+        fileName: "client-stats",
+        openAnalyzer: false,
+        reportTitle: "Client Bundle Analyzer",
+    }),
+);
 
-const config = defineConfig({
+const DEFAULT_SERVER_ORIGIN = "http://127.0.0.1:3000";
+
+const config = defineConfig(({ mode }) => ({
     test: {
         projects: [
             {
-                // Unit tests exercise handlers directly, without Start's RPC compiler.
                 resolve: {
                     alias: {
                         "@": fileURLToPath(new URL("./src", import.meta.url)),
@@ -76,31 +74,31 @@ const config = defineConfig({
             "@": fileURLToPath(new URL("./src", import.meta.url)),
         },
     },
-    // Vendor code-splitting for the client bundle only; the SSR build is left untouched.
-    environments: {
-        client: {
-            build: {
-                rolldownOptions: {
-                    output: {
-                        codeSplitting: {
-                            // minSize 0 so each requested group materializes even when small.
-                            minSize: 0,
-                            // `[\\/]` matches the path separator on both POSIX and Windows.
-                            // Base libs (react, zod) get higher priority so dependents like the
-                            // zod resolver reference those chunks instead of duplicating them.
-                            groups: [
-                                { name: "react", test: /node_modules[\\/](react-dom|react)[\\/]/, priority: 100 },
-                                { name: "zod", test: /node_modules[\\/]zod[\\/]/, priority: 1 },
-                                {
-                                    name: "form",
-                                    test: /node_modules[\\/](react-hook-form|@hookform[\\/]resolvers)[\\/]/,
-                                },
-                                { name: "calendar", test: /node_modules[\\/]@fullcalendar[\\/]/ },
-                                { name: "ui", test: /node_modules[\\/]@base-ui[\\/]/ },
-                                { name: "legend-list", test: /node_modules[\\/]@legendapp[\\/]list[\\/]/ },
-                            ],
+    server: {
+        proxy: {
+            "/api": loadEnv(mode, process.cwd(), "").SERVER_ORIGIN || DEFAULT_SERVER_ORIGIN,
+        },
+    },
+    build: {
+        rolldownOptions: {
+            output: {
+                codeSplitting: {
+                    // minSize 0 so each requested group materializes even when small.
+                    minSize: 0,
+                    // `[\\/]` matches the path separator on both POSIX and Windows.
+                    // Base libs (react, zod) get higher priority so dependents like the
+                    // zod resolver reference those chunks instead of duplicating them.
+                    groups: [
+                        { name: "react", test: /node_modules[\\/](react-dom|react)[\\/]/, priority: 100 },
+                        { name: "zod", test: /node_modules[\\/]zod[\\/]/, priority: 1 },
+                        {
+                            name: "form",
+                            test: /node_modules[\\/](react-hook-form|@hookform[\\/]resolvers)[\\/]/,
                         },
-                    },
+                        { name: "calendar", test: /node_modules[\\/]@fullcalendar[\\/]/ },
+                        { name: "ui", test: /node_modules[\\/]@base-ui[\\/]/ },
+                        { name: "legend-list", test: /node_modules[\\/]@legendapp[\\/]list[\\/]/ },
+                    ],
                 },
             },
         },
@@ -118,8 +116,8 @@ const config = defineConfig({
                 }
             },
         },
+        tanstackRouter({ target: "react", autoCodeSplitting: true }),
         tailwindcss(),
-        tanstackStart(),
         react(),
         babel({
             presets: [reactCompilerPreset()],
@@ -127,6 +125,6 @@ const config = defineConfig({
         ...(enableReactScan ? [reactScan({ enable: true })] : []),
         clientBundleAnalyzer,
     ],
-});
+}));
 
 export default config;

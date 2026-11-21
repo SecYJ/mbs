@@ -4,7 +4,7 @@ import { AdminError } from "@/features/admin/components/AdminError";
 import { AdminPending } from "@/features/admin/components/AdminPending";
 import { RoomsPage } from "@/features/admin/pages/RoomsPage";
 import { roomsSearchDefaults, roomsSearchSchema } from "@/features/admin/schema/rooms-search.schema";
-import { roomQueries } from "@/features/admin/services/rooms/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const Route = createFileRoute("/admin/rooms")({
     head: () => ({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/admin/rooms")({
         return { status, sort, q };
     },
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.ensureQueryData(roomQueries.list(deps));
+        queryClient.ensureQueryData(adminQueries.rooms.list(deps));
     },
     component: RoomsPage,
     pendingComponent: AdminPending,

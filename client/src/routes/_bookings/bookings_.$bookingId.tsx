@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { BookingDetailsPage } from "@/features/bookings/pages/BookingDetailsPage";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 export const Route = createFileRoute("/_bookings/bookings_/$bookingId")({
     loader: ({ context: { queryClient }, params }) =>

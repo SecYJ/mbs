@@ -1,10 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
 
-import { registerUserFn } from "@/features/register/functions/register";
+import { authQueries } from "@/features/auth/services/auth.queries";
+import { signUp } from "@/features/auth/services/sign-up";
 import { registerSchema } from "@/features/register/schema/register.schema";
 
 export const useRegister = () => {
@@ -19,13 +19,12 @@ export const useRegister = () => {
     });
 
     const navigate = useNavigate();
-    const registerFn = useServerFn(registerUserFn);
 
-    // react-doctor-disable-next-line react-doctor/query-mutation-missing-invalidation -- Register navigates into the authenticated app; no query cache exists yet.
     const { mutate: submitRegister, isPending } = useMutation({
-        mutationFn: registerFn,
-        onSuccess: () => {
-            navigate({ to: "/bookings" });
+        mutationFn: signUp,
+        onSuccess: async (_data, _values, _onMutateResult, context) => {
+            context.client.removeQueries(authQueries.session());
+            await navigate({ to: "/bookings" });
         },
         onError: (error) => {
             form.setError("root", { message: error.message });
@@ -35,11 +34,9 @@ export const useRegister = () => {
     const onSubmit = form.handleSubmit((values) => {
         form.clearErrors("root");
         submitRegister({
-            data: {
-                email: values.email,
-                name: values.name,
-                password: values.password,
-            },
+            email: values.email,
+            name: values.name,
+            password: values.password,
         });
     });
 

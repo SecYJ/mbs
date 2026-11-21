@@ -1,6 +1,6 @@
 import { createContext, use, type ReactNode } from "react";
 
-import type { BookingCalendarEvents } from "@/features/bookings/services/queries";
+import type { BookingCalendarEvents } from "@/features/bookings/services/get-booking-events";
 
 const BookingCalendarEventsContext = createContext<BookingCalendarEvents | null>(null);
 

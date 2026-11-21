@@ -6,8 +6,6 @@ const resetPasswordBaseSchema = z.object({
     token: z.string().min(1, "Reset token is missing"),
 });
 
-export const resetPasswordServerSchema = resetPasswordBaseSchema.omit({ confirmPassword: true });
-
 export const resetPasswordSchema = resetPasswordBaseSchema.refine((data) => data.newPassword === data.confirmPassword, {
     path: ["confirmPassword"],
     message: "Passphrases do not match",

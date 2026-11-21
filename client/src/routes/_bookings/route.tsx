@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_bookings")({
     head: () => ({
         meta: [{ title: "Meridian" }],
     }),
-    beforeLoad: async () => ({ session: await requireAuthenticatedUser() }),
+    beforeLoad: async ({ context }) => ({ session: await requireAuthenticatedUser({ context }) }),
     loader: ({ context }) => context.session,
     component: AppLayout,
     pendingComponent: AppPending,

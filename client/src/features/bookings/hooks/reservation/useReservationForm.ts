@@ -1,26 +1,21 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { addMinutes, format, startOfMinute } from "date-fns";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useShallow } from "zustand/shallow";
 
+import { bookingMutationKeys } from "@/features/bookings/constants/booking-mutation-keys";
 import { useBookingCalendarEventsContext } from "@/features/bookings/contexts/BookingCalendarEventsContext";
-import {
-    getBookingConflictMessage,
-    getOverlappingBookingConflict,
-} from "@/features/bookings/services/booking-conflicts";
-import { createBookingFn, updateBookingFn } from "@/features/bookings/services/fns";
-import { invalidateBookingQueries } from "@/features/bookings/services/invalidation";
-import { bookingMutations } from "@/features/bookings/services/mutations";
-import {
-    bookingCalendarQueries,
-    type BookingCalendarData,
-    type BookingCalendarEvents,
-} from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import { createBooking } from "@/features/bookings/services/create-booking";
+import type { BookingCalendarData } from "@/features/bookings/services/get-booking-calendar-data";
+import type { BookingCalendarEvents } from "@/features/bookings/services/get-booking-events";
+import { updateBooking } from "@/features/bookings/services/update-booking";
 import { useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
 import type { ReservationDialogState } from "@/features/bookings/types/reservation-editor.types";
+import { getBookingConflictMessage, getOverlappingBookingConflict } from "@/features/bookings/utils/booking-conflicts";
+import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
 export type ReservationFormValues = z.infer<typeof bookingReservationFormSchema>;
 type BookingSchedule = Pick<ReservationFormValues, "roomId" | "startTime" | "endTime">;
@@ -166,9 +161,6 @@ export const useReservationForm = () => {
         useShallow((s) => [s.activeReservationDialog, s.actions]),
     );
 
-    const createBooking = useServerFn(createBookingFn);
-    const updateBooking = useServerFn(updateBookingFn);
-
     const { eventId, title, initialSchedule, attendeeIds, description } = resolveDialogEvent(
         dialogState,
         calendarEvents,
@@ -195,7 +187,7 @@ export const useReservationForm = () => {
     });
 
     const bookingMutation = useMutation({
-        mutationKey: (isExistingBooking ? bookingMutations.update() : bookingMutations.create()).mutationKey,
+        mutationKey: isExistingBooking ? bookingMutationKeys.update : bookingMutationKeys.create,
         mutationFn: (values: ReservationFormValues) => {
             const payload = {
                 title: values.title,
@@ -206,9 +198,7 @@ export const useReservationForm = () => {
                 description: values.description,
             };
 
-            return eventId
-                ? updateBooking({ data: { bookingId: eventId, ...payload } })
-                : createBooking({ data: payload });
+            return eventId ? updateBooking({ bookingId: eventId, ...payload }) : createBooking(payload);
         },
         async onSuccess(data, _2, _3, context) {
             await invalidateBookingQueries(context.client, data.id);

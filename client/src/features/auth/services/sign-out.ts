@@ -1,11 +1,5 @@
-import { createServerFn } from "@tanstack/react-start";
+import { apiClient } from "@/lib/api-client";
 
-import { getServerApiClient } from "@/lib/server-api-client";
-
-type SignOutResponse = {
-    success: boolean;
-};
-
-export const signOutFn = createServerFn({ method: "POST" }).handler(async () => {
-    return getServerApiClient().post("auth/sign-out").json<SignOutResponse>();
-});
+export async function signOut() {
+    await apiClient.post("auth/sign-out");
+}

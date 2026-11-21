@@ -3,7 +3,7 @@ import z from "zod";
 
 import { RoomNotFound } from "@/features/bookings/components/room-day/RoomNotFound";
 import { RoomBookingDayPage } from "@/features/bookings/pages/RoomBookingDayPage";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 export const Route = createFileRoute("/_bookings/rooms/$roomId")({
     validateSearch: z.object({

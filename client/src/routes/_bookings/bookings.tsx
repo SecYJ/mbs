@@ -5,7 +5,7 @@ import {
     bookingCalendarSearchDefaults,
     bookingCalendarSearchSchema,
 } from "@/features/bookings/schemas/booking-calendar-search.schema";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { getBookingCalendarSearchRange } from "@/features/bookings/utils/date-formatter";
 
 export const Route = createFileRoute("/_bookings/bookings")({

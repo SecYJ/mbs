@@ -1,6 +1,6 @@
 # Login Schema Testing Guide
 
-This guide teaches how to test the login schema without involving React, forms, routing, or server functions.
+This guide teaches how to test the login schema without involving React, forms, routing, or API calls.
 
 ## File Location
 
@@ -32,7 +32,7 @@ Do not test these in the schema test:
 - whether a user can type into inputs
 - whether the submit button works
 - whether navigation happens after login
-- whether the server function signs in correctly
+- whether the sign-in API call succeeds
 
 Those belong to component, hook, or integration tests.
 

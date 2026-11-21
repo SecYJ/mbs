@@ -1,6 +1,6 @@
 import { Monitor } from "lucide-react";
 
-import type { BookingCalendarData } from "@/features/bookings/services/queries";
+import type { BookingCalendarData } from "@/features/bookings/services/get-booking-calendar-data";
 
 export const Equipment = ({ room }: { room: BookingCalendarData["rooms"][number] }) => (
     <aside className="space-y-7">

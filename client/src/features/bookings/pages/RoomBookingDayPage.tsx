@@ -10,7 +10,8 @@ import { NextOpening } from "@/features/bookings/components/room-day/NextOpening
 import { RoomDaySummary } from "@/features/bookings/components/room-day/RoomDaySummary";
 import { Schedule } from "@/features/bookings/components/room-day/Schedule";
 import { BookingCalendarEventsProvider } from "@/features/bookings/contexts/BookingCalendarEventsContext";
-import { bookingCalendarQueries, type BookingCalendarEvent } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import {
     BookingCalendarStoreProvider,
     useBookingCalendarActions,

@@ -6,36 +6,27 @@ afterEach(() => {
 });
 
 describe("client env", () => {
-    it("configures the BFF without a database connection string", async () => {
-        vi.stubEnv("DATABASE_URL", undefined);
-        vi.stubEnv("SERVER_ORIGIN", "http://localhost:3000");
-        vi.stubEnv("SERVER_API_VERSION", "v1");
+    it("uses the configured API version", async () => {
+        vi.stubEnv("VITE_API_VERSION", "v2");
 
         const { env } = await import("./env");
 
-        expect(env.SERVER_ORIGIN).toBe("http://localhost:3000");
-        expect(env.SERVER_API_VERSION).toBe("v1");
+        expect(env.VITE_API_VERSION).toBe("v2");
+    });
+
+    it("defaults the API version to v1 when it is missing or empty", async () => {
+        vi.stubEnv("VITE_API_VERSION", "");
+
+        const { env } = await import("./env");
+
+        expect(env.VITE_API_VERSION).toBe("v1");
+    });
+
+    it("does not expose server-only variables", async () => {
+        vi.stubEnv("DATABASE_URL", "postgresql://example");
+
+        const { env } = await import("./env");
+
         expect(env).not.toHaveProperty("DATABASE_URL");
-    });
-
-    it("fails when the module loads without SERVER_ORIGIN, so a bad deploy stops at startup", async () => {
-        vi.stubEnv("SERVER_ORIGIN", undefined);
-        vi.stubEnv("SERVER_API_VERSION", "v1");
-
-        await expect(import("./env")).rejects.toThrow("Invalid environment variables");
-    });
-
-    it("treats an empty value as missing", async () => {
-        vi.stubEnv("SERVER_ORIGIN", "http://localhost:3000");
-        vi.stubEnv("SERVER_API_VERSION", "");
-
-        await expect(import("./env")).rejects.toThrow("Invalid environment variables");
-    });
-
-    it("rejects a SERVER_ORIGIN that is not a URL", async () => {
-        vi.stubEnv("SERVER_ORIGIN", "not a url");
-        vi.stubEnv("SERVER_API_VERSION", "v1");
-
-        await expect(import("./env")).rejects.toThrow("Invalid environment variables");
     });
 });

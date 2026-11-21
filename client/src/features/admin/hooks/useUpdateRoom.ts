@@ -1,14 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { updateRoomSchema } from "@/features/admin/schema/room.schema";
-import { updateRoomFn } from "@/features/admin/services/rooms/fns";
-import { roomQueries } from "@/features/admin/services/rooms/queries";
-import { invalidateBookingQueries } from "@/features/bookings/services/invalidation";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import { updateRoom } from "@/features/admin/services/update-room";
+import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
 type Props = {
     roomId: string;
@@ -21,7 +20,6 @@ type Props = {
 
 export const useUpdateRoom = (defaults: Props) => {
     const router = useRouter();
-    const updateRoom = useServerFn(updateRoomFn);
     const form = useForm({
         resolver: zodResolver(updateRoomSchema),
         values: defaults,
@@ -31,7 +29,7 @@ export const useUpdateRoom = (defaults: Props) => {
         mutationFn: updateRoom,
         async onSuccess(_1, _2, _3, context) {
             await Promise.all([
-                context.client.invalidateQueries({ queryKey: roomQueries.all() }),
+                context.client.invalidateQueries({ queryKey: adminQueries.rooms.all() }),
                 invalidateBookingQueries(context.client),
             ]);
 
@@ -46,7 +44,7 @@ export const useUpdateRoom = (defaults: Props) => {
         },
     });
 
-    const onSubmit = form.handleSubmit((values) => submit({ data: values }));
+    const onSubmit = form.handleSubmit((values) => submit(values));
 
     return { form, onSubmit, isPending };
 };

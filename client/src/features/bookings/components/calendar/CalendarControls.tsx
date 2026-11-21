@@ -9,7 +9,7 @@ import {
     bookingCalendarViewMap,
     bookingCalendarViews,
 } from "@/features/bookings/schemas/booking-calendar-search.schema";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
 import { cn } from "@/lib/utils";
 

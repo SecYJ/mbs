@@ -1,13 +1,13 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { getUserSession } from "@/features/auth/services/getUserSession";
+import { authQueries } from "@/features/auth/services/auth.queries";
 
 export const Route = createFileRoute("/")({
     head: () => ({
         meta: [{ title: "Meridian" }],
     }),
-    beforeLoad: async () => {
-        const userSession = await getUserSession();
+    beforeLoad: async ({ context: { queryClient } }) => {
+        const userSession = await queryClient.ensureQueryData(authQueries.session());
 
         throw redirect({ to: userSession ? "/bookings" : "/login" });
     },

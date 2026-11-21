@@ -4,6 +4,9 @@
     "categories": {
         "suspicious": "warn"
     },
+    "rules": {
+        "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
+    },
     "settings": {
         "react": {
             "version": "19"

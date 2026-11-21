@@ -10,7 +10,7 @@ import {
 } from "@/features/notifications/constants/notificationConstants";
 import { useNotificationReadActions } from "@/features/notifications/hooks/useNotificationReadActions";
 import { notificationFilterSchema } from "@/features/notifications/schemas/notificationSchema";
-import { notificationQueries } from "@/features/notifications/services/queries";
+import { notificationQueries } from "@/features/notifications/services/notifications.queries";
 import {
     formatNotificationDate,
     formatNotificationDateTime,

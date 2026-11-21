@@ -1,7 +1,7 @@
 import { useMutationState } from "@tanstack/react-query";
 import { ArrowRight, Save } from "lucide-react";
 
-import { bookingMutations } from "@/features/bookings/services/mutations";
+import { bookingMutationKeys } from "@/features/bookings/constants/booking-mutation-keys";
 import { useBookingCalendarActions, useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
 
 export const ReservationFormActions = ({ submitDisabled }: { submitDisabled: boolean }) => {
@@ -11,9 +11,7 @@ export const ReservationFormActions = ({ submitDisabled }: { submitDisabled: boo
     const isSubmitting =
         useMutationState({
             filters: {
-                mutationKey: isExistingBooking
-                    ? bookingMutations.update().mutationKey
-                    : bookingMutations.create().mutationKey,
+                mutationKey: isExistingBooking ? bookingMutationKeys.update : bookingMutationKeys.create,
                 status: "pending",
             },
         }).length > 0;

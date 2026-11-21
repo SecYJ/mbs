@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
 import { useRoomFilters } from "@/features/bookings/hooks/calendar/useRoomFilters";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { cn } from "@/lib/utils";
 
 type RoomFiltersProps = {

@@ -8,7 +8,8 @@ import { AdminBookingsTable } from "@/features/admin/components/AdminBookingsTab
 import { AdminBookingStats } from "@/features/admin/components/AdminBookingStats";
 import { AdminHeader } from "@/features/admin/components/AdminHeader";
 import { AdminSearchInput } from "@/features/admin/components/AdminSearchInput";
-import { adminBookingQueries, type AdminBookingFilters } from "@/features/admin/services/bookings/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import type { AdminBookingFilters } from "@/features/admin/services/get-admin-bookings";
 import { cn } from "@/lib/utils";
 
 const Route = getRouteApi("/admin/bookings");
@@ -22,7 +23,7 @@ export const BookingsPage = () => {
     const status = useDeferredValue(filters.status);
 
     const { data: rooms } = useSuspenseQuery({
-        ...adminBookingQueries.list({ q, room, status }),
+        ...adminQueries.bookings.list({ q, room, status }),
         select: (data) => data.rooms,
     });
 

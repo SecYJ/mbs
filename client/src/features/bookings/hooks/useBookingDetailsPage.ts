@@ -1,11 +1,10 @@
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { compareAsc, format, formatDuration, intervalToDuration } from "date-fns";
 
-import { rsvpBookingInviteFn } from "@/features/bookings/services/fns";
-import { invalidateBookingAttendanceQueries } from "@/features/bookings/services/invalidation";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import { rsvpBookingInvite } from "@/features/bookings/services/rsvp-booking-invite";
+import { invalidateBookingAttendanceQueries } from "@/features/bookings/utils/invalidation";
 
 type BookingStateInput = {
     start: string;
@@ -46,12 +45,11 @@ const getBookingState = (booking: BookingStateInput) => {
 export const useBookingDetailsPage = () => {
     const { bookingId } = useParams({ from: "/_bookings/bookings_/$bookingId" });
     const { data } = useSuspenseQuery(bookingCalendarQueries.detail(bookingId));
-    const rsvpBookingInvite = useServerFn(rsvpBookingInviteFn);
 
     const rsvpMutation = useMutation({
         mutationFn: rsvpBookingInvite,
         onSuccess: (_1, variables, _3, context) =>
-            invalidateBookingAttendanceQueries(context.client, variables.data.bookingId),
+            invalidateBookingAttendanceQueries(context.client, variables.bookingId),
     });
 
     const attendanceStatus = data.currentUserAttendance?.status ?? null;
@@ -92,7 +90,7 @@ export const useBookingDetailsPage = () => {
     const rsvpError = rsvpMutation.error instanceof Error ? rsvpMutation.error.message : null;
 
     const respondToInvite = (status: "accepted" | "declined") => {
-        rsvpMutation.mutate({ data: { bookingId, status } });
+        rsvpMutation.mutate({ bookingId, status });
     };
 
     return {

@@ -11,14 +11,15 @@ import { EmptyState } from "@/features/admin/components/EmptyState";
 import { useDeleteRoom } from "@/features/admin/hooks/useDeleteRoom";
 import { useUpdateRoom } from "@/features/admin/hooks/useUpdateRoom";
 import { roomsSearchDefaults } from "@/features/admin/schema/rooms-search.schema";
-import { roomQueries, type RoomQueryData } from "@/features/admin/services/rooms/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
+import type { AdminRoomDetails } from "@/features/admin/services/get-admin-room";
 import type { Room } from "@/features/admin/types";
 import { cn } from "@/lib/utils";
 
 const MAX_BOOKING_DURATION_HOURS_LIMIT = 24;
 const Route = getRouteApi("/admin");
 
-const selectRoomDetails = (row: RoomQueryData) => {
+const selectRoomDetails = (row: AdminRoomDetails | null) => {
     if (!row) return null;
 
     return {
@@ -37,7 +38,7 @@ export const RoomDetailsPage = () => {
     const { roomId } = useParams({ from: "/admin/rooms_/$roomId" });
     const canDeleteRoom = isSuperAdminRole(user.role);
     const { data: room } = useSuspenseQuery({
-        ...roomQueries.detail(roomId),
+        ...adminQueries.rooms.detail(roomId),
         select: selectRoomDetails,
     });
 

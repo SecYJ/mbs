@@ -10,13 +10,13 @@ import { render } from "vitest-browser-react";
 import { page } from "vitest/browser";
 
 import { LoginForm } from "@/features/login/components/LoginForm";
-import { getContext } from "@/integrations/tanstack-query/RootProvider";
+import { createQueryClient } from "@/lib/query-client";
 
 type TestRouterContext = {
     queryClient: QueryClient;
 };
 
-const { queryClient } = getContext();
+const queryClient = createQueryClient({ onUnauthorized: () => {} });
 
 const rootRoute = createRootRouteWithContext<TestRouterContext>()({});
 

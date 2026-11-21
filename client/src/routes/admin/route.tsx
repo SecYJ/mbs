@@ -9,8 +9,8 @@ export const Route = createFileRoute("/admin")({
     head: () => ({
         meta: [{ title: "Admin | Meridian" }],
     }),
-    beforeLoad: async () => {
-        const session = await requireAdminUser();
+    beforeLoad: async ({ context }) => {
+        const session = await requireAdminUser({ context });
 
         return { user: session.user };
     },

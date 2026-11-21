@@ -6,7 +6,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { Label } from "@/components/ui/label";
 import { AttendeePickerDialog } from "@/features/bookings/components/reservation/AttendeePickerDialog";
 import type { ReservationFormValues } from "@/features/bookings/hooks/reservation/useReservationForm";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 export const ReservationAttendees = () => {
     const { control, setValue, getValues } = useFormContext<ReservationFormValues>();

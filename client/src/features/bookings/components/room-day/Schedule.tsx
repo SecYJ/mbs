@@ -1,7 +1,7 @@
 import { addDays, format, formatDuration, intervalToDuration, isPast as isPastDate, startOfDay } from "date-fns";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
-import type { BookingCalendarEvent } from "@/features/bookings/services/queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import type { RoomBookingDaySegment } from "@/features/bookings/utils/room-day";
 import { cn } from "@/lib/utils";
 

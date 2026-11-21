@@ -1,12 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { addMinutes, startOfMinute } from "date-fns";
 import { useForm } from "react-hook-form";
 
-import { updateBookingFn } from "@/features/bookings/services/fns";
-import { invalidateBookingQueries } from "@/features/bookings/services/invalidation";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import { updateBooking } from "@/features/bookings/services/update-booking";
+import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 import type { BookingHistoryItem } from "@/features/my-bookings/my-bookings.constants";
 import {
     createEditBookingValidator,
@@ -49,11 +48,10 @@ export const useEditBookingForm = ({ booking, onSuccess }: UseEditBookingFormPro
         values: defaultValues,
     });
 
-    const updateBooking = useServerFn(updateBookingFn);
     const updateBookingMutation = useMutation({
         mutationFn: updateBooking,
         async onSuccess(_data, variables, _onMutateResult, context) {
-            await invalidateBookingQueries(context.client, variables.data.bookingId);
+            await invalidateBookingQueries(context.client, variables.bookingId);
 
             onSuccess();
         },
@@ -63,15 +61,13 @@ export const useEditBookingForm = ({ booking, onSuccess }: UseEditBookingFormPro
 
     const onSubmit = form.handleSubmit((values) =>
         updateBookingMutation.mutate({
-            data: {
-                bookingId: booking.id,
-                title: values.title,
-                roomId: values.roomId,
-                startTime: new Date(values.startTime).toISOString(),
-                endTime: new Date(values.endTime).toISOString(),
-                attendeeIds: values.attendeeIds,
-                description: values.description,
-            },
+            bookingId: booking.id,
+            title: values.title,
+            roomId: values.roomId,
+            startTime: new Date(values.startTime).toISOString(),
+            endTime: new Date(values.endTime).toISOString(),
+            attendeeIds: values.attendeeIds,
+            description: values.description,
         }),
     );
 

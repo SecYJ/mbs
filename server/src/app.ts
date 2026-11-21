@@ -21,7 +21,7 @@ const JSON_BODY_LIMIT = "100kb";
 export const app = express();
 
 app.disable("x-powered-by");
-// Only the local reverse proxy (nginx, or the BFF) is trusted to set X-Forwarded-* headers.
+// Only the local reverse proxy (nginx) is trusted to set X-Forwarded-* headers.
 app.set("trust proxy", "loopback");
 
 // Registered before the request logger so frequent probes do not fill the logs.

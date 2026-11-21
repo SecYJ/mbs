@@ -60,7 +60,7 @@ vi.mock("@tanstack/react-query", () => ({
     },
 }));
 
-vi.mock("@/features/bookings/services/queries", () => ({
+vi.mock("@/features/bookings/services/bookings.queries", () => ({
     bookingCalendarQueries: {
         roomDayEvents: snapshot.eventsQuery,
         room: () => ({}),

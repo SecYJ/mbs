@@ -4,11 +4,8 @@ import { useState, useTransition } from "react";
 import { NOTIFICATION_DEFAULT_FILTER } from "@/features/notifications/constants/notificationConstants";
 import { useNotificationReadActions } from "@/features/notifications/hooks/useNotificationReadActions";
 import { type NotificationFilter } from "@/features/notifications/schemas/notificationSchema";
-import {
-    notificationQueries,
-    type NotificationItem,
-    type NotificationsData,
-} from "@/features/notifications/services/queries";
+import type { NotificationItem, NotificationsData } from "@/features/notifications/services/get-notifications";
+import { notificationQueries } from "@/features/notifications/services/notifications.queries";
 
 const NOTIFICATION_PREVIEW_LIMIT = 4;
 
