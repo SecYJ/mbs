@@ -3,17 +3,16 @@ import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { addMinutes, format, startOfMinute } from "date-fns";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { useShallow } from "zustand/shallow";
 
 import { bookingMutationKeys } from "@/features/bookings/constants/booking-mutation-keys";
 import { useBookingCalendarEventsContext } from "@/features/bookings/contexts/BookingCalendarEventsContext";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { createBooking } from "@/features/bookings/services/create-booking";
 import type { BookingCalendarData } from "@/features/bookings/services/get-booking-calendar-data";
-import type { BookingCalendarEvents } from "@/features/bookings/services/get-booking-events";
+import type { BookingCalendarEvent, BookingCalendarEvents } from "@/features/bookings/services/get-booking-events";
 import { updateBooking } from "@/features/bookings/services/update-booking";
-import { useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
-import type { ReservationDialogState } from "@/features/bookings/types/reservation-editor.types";
+import type { ReservationInitialDetails } from "@/features/bookings/types/reservation-editor.types";
 import { getBookingConflictMessage, getOverlappingBookingConflict } from "@/features/bookings/utils/booking-conflicts";
 import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
@@ -127,10 +126,15 @@ const createBookingReservationFormSchema = ({
         }
     });
 
-const resolveDialogEvent = (dialogState: ReservationDialogState | null, calendarEvents: BookingCalendarEvents) => {
-    const snapshotEvent = dialogState?.mode === "view" ? dialogState.event : null;
-    const initialDetails = dialogState?.mode === "create" ? dialogState.initialDetails : undefined;
+type ReservationDialogSelection = {
+    event: BookingCalendarEvent | null;
+    initialDetails: ReservationInitialDetails | undefined;
+};
 
+const resolveDialogEvent = (
+    { event: snapshotEvent, initialDetails }: ReservationDialogSelection,
+    calendarEvents: BookingCalendarEvents,
+) => {
     const eventId = snapshotEvent?.id ?? null;
     const event = (eventId ? calendarEvents.find((booking) => booking.id === eventId) : null) ?? snapshotEvent;
 
@@ -157,12 +161,12 @@ export const useReservationForm = () => {
 
     const calendarEvents = useBookingCalendarEventsContext();
 
-    const [dialogState, { closeReservation }] = useBookingCalendarStore(
-        useShallow((s) => [s.activeReservationDialog, s.actions]),
-    );
+    const calendarActor = BookingCalendarContext.useActorRef();
+    const dialogEvent = BookingCalendarContext.useSelector((snapshot) => snapshot.context.event);
+    const initialDetails = BookingCalendarContext.useSelector((snapshot) => snapshot.context.initialDetails);
 
     const { eventId, title, initialSchedule, attendeeIds, description } = resolveDialogEvent(
-        dialogState,
+        { event: dialogEvent, initialDetails },
         calendarEvents,
     );
     const isExistingBooking = eventId !== null;
@@ -203,7 +207,7 @@ export const useReservationForm = () => {
         onSuccess: async (data, _2, _3, context) => {
             await invalidateBookingQueries(context.client, data.id);
 
-            closeReservation();
+            calendarActor.send({ type: "CLOSE" });
         },
     });
 

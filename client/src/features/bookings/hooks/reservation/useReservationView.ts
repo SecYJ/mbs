@@ -4,15 +4,15 @@ import { useImmer } from "use-immer";
 import { useBookingCalendarEventsContext } from "@/features/bookings/contexts/BookingCalendarEventsContext";
 import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { cancelBooking } from "@/features/bookings/services/cancel-booking";
-import type { ReservationViewState } from "@/features/bookings/types/reservation-editor.types";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
 type Props = {
-    dialogState: ReservationViewState;
-    closeReservation: () => void;
+    event: BookingCalendarEvent;
+    close: () => void;
 };
 
-export const useReservationView = ({ dialogState, closeReservation }: Props) => {
+export const useReservationView = ({ event: snapshotEvent, close }: Props) => {
     const [cancel, setCancel] = useImmer({
         visible: false,
         reason: "",
@@ -25,15 +25,13 @@ export const useReservationView = ({ dialogState, closeReservation }: Props) => 
         onSuccess: async (_data, variables, _onMutateResult, context) => {
             await invalidateBookingQueries(context.client, variables.bookingId);
 
-            closeReservation();
+            close();
         },
     });
 
-    // dialogState.event is the FullCalendar event captured when the dialog
+    // snapshotEvent is the FullCalendar event captured when the dialog
     // opened. Prefer the same booking re-read from the latest query data; fall
     // back to the snapshot while the query catches up.
-    const snapshotEvent = dialogState.event;
-
     const eventBookingId = snapshotEvent.id;
 
     const event =

@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Ban, CalendarDays, Check, Clock, Eye, Pencil, UserRound, Users, XCircle } from "lucide-react";
 
 import { BookingCancellationForm } from "@/features/my-bookings/components/BookingCancellationForm";
-import { useMyBookingsEdit } from "@/features/my-bookings/components/MyBookingsEditProvider";
 import { useMyBookingsPage } from "@/features/my-bookings/hooks/useMyBookingsPage";
+import { MyBookingsEditContext } from "@/features/my-bookings/machines/my-bookings-edit.context";
 import {
     myBookingRsvpMeta,
     myBookingStatusMeta,
@@ -34,7 +34,7 @@ export const BookingRow = ({
         rsvpMutation,
         submitCancellation,
     } = useMyBookingsPage();
-    const { requestEdit } = useMyBookingsEdit((state) => state.actions);
+    const editActor = MyBookingsEditContext.useActorRef();
     const isOrganizer = booking.organizer.id === currentUserId;
     const canCancelAsAdmin = isAdminRole(currentUserRole);
     const canEdit = isOrganizer && (booking.status === "upcoming" || booking.status === "in-progress");
@@ -143,7 +143,7 @@ export const BookingRow = ({
                 {canEdit ? (
                     <button
                         type="button"
-                        onClick={() => requestEdit(booking)}
+                        onClick={() => editActor.send({ type: "OPEN", booking })}
                         className="inline-flex min-h-9 cursor-pointer items-center gap-2 border border-(--hairline) px-3 text-[0.62rem] font-semibold tracking-[0.22em] text-(--bone-dim) uppercase transition-colors hover:border-(--hairline-strong) hover:text-(--bone)"
                     >
                         <Pencil className="size-3.5" strokeWidth={1.4} />

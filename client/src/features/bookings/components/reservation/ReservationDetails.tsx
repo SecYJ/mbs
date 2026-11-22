@@ -9,11 +9,13 @@ import {
     ReservationFormFallback,
 } from "@/features/bookings/components/reservation/ReservationForm.lazy";
 import { useReservationView } from "@/features/bookings/hooks/reservation/useReservationView";
-import { useBookingCalendarActions } from "@/features/bookings/stores/BookingCalendarStore";
-import type { ReservationViewState } from "@/features/bookings/types/reservation-editor.types";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
+import { selectIsEditingReservation } from "@/features/bookings/machines/booking-calendar.machine";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 
-export const ReservationDetails = ({ dialogState }: { dialogState: ReservationViewState }) => {
-    const { closeReservation, onReservationEditing } = useBookingCalendarActions();
+export const ReservationDetails = ({ event }: { event: BookingCalendarEvent }) => {
+    const calendarActor = BookingCalendarContext.useActorRef();
+    const isEditing = BookingCalendarContext.useSelector(selectIsEditingReservation);
 
     const {
         cancel,
@@ -29,9 +31,9 @@ export const ReservationDetails = ({ dialogState }: { dialogState: ReservationVi
         selectedRoom,
         organizer,
         requestCancelBooking,
-    } = useReservationView({ dialogState, closeReservation });
+    } = useReservationView({ event, close: () => calendarActor.send({ type: "CLOSE" }) });
 
-    if (dialogState.isEditing) {
+    if (isEditing) {
         return (
             <Suspense fallback={<ReservationFormFallback />}>
                 <LazyReservationForm />
@@ -106,7 +108,7 @@ export const ReservationDetails = ({ dialogState }: { dialogState: ReservationVi
                         <ReservationActionButtons
                             isCancelling={isCancelling}
                             onCancel={requestCancelBooking}
-                            onEdit={() => onReservationEditing(true)}
+                            onEdit={() => calendarActor.send({ type: "START_EDIT" })}
                         />
                     )}
                     {canManage && cancel.visible && (

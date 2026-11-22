@@ -6,21 +6,22 @@ import {
     LazyReservationForm,
     ReservationFormFallback,
 } from "@/features/bookings/components/reservation/ReservationForm.lazy";
-import { useBookingCalendarActions, useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
+import { selectIsEditingReservation } from "@/features/bookings/machines/booking-calendar.machine";
 import { cn } from "@/lib/utils";
 
 const dialogContentClassName =
     "scrollbar-thin max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-none border border-(--hairline) bg-(--surface-01) text-(--bone) shadow-[0_40px_80px_rgba(0,0,0,0.6)]";
 
 export const ReservationEditorDialog = () => {
-    const isDialogVisible = useBookingCalendarStore((s) => s.activeReservationDialog !== null);
-    const { closeReservation } = useBookingCalendarActions();
+    const calendarActor = BookingCalendarContext.useActorRef();
+    const isDialogVisible = BookingCalendarContext.useSelector((snapshot) => !snapshot.matches("closed"));
 
     return (
         <Dialog
             open={isDialogVisible}
             onOpenChange={(open) => {
-                if (!open) closeReservation();
+                if (!open) calendarActor.send({ type: "CLOSE" });
             }}
         >
             <ReservationEditorContent />
@@ -29,13 +30,11 @@ export const ReservationEditorDialog = () => {
 };
 
 const ReservationEditorContent = () => {
-    const dialogState = useBookingCalendarStore((s) => s.activeReservationDialog);
+    const isCreating = BookingCalendarContext.useSelector((snapshot) => snapshot.matches("create"));
+    const isEditing = BookingCalendarContext.useSelector(selectIsEditingReservation);
+    const event = BookingCalendarContext.useSelector((snapshot) => snapshot.context.event);
 
-    if (!dialogState) {
-        return null;
-    }
-
-    if (dialogState.mode === "create") {
+    if (isCreating) {
         return (
             <DialogContent className={cn(dialogContentClassName, "sm:max-w-lg")}>
                 <Suspense fallback={<ReservationFormFallback />}>
@@ -45,12 +44,13 @@ const ReservationEditorContent = () => {
         );
     }
 
+    if (!event) {
+        return null;
+    }
+
     return (
-        <DialogContent className={cn(dialogContentClassName, dialogState.isEditing ? "sm:max-w-lg" : "sm:max-w-md")}>
-            <ReservationDetails
-                key={dialogState.event.id ? String(dialogState.event.id) : "unknown"}
-                dialogState={dialogState}
-            />
+        <DialogContent className={cn(dialogContentClassName, isEditing ? "sm:max-w-lg" : "sm:max-w-md")}>
+            <ReservationDetails key={event.id ? String(event.id) : "unknown"} event={event} />
         </DialogContent>
     );
 };

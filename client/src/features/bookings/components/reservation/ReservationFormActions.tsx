@@ -2,11 +2,11 @@ import { useMutationState } from "@tanstack/react-query";
 import { ArrowRight, Save } from "lucide-react";
 
 import { bookingMutationKeys } from "@/features/bookings/constants/booking-mutation-keys";
-import { useBookingCalendarActions, useBookingCalendarStore } from "@/features/bookings/stores/BookingCalendarStore";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 
 export const ReservationFormActions = ({ submitDisabled }: { submitDisabled: boolean }) => {
-    const isExistingBooking = useBookingCalendarStore((state) => state.activeReservationDialog?.mode === "view");
-    const { closeReservation, onReservationEditing } = useBookingCalendarActions();
+    const calendarActor = BookingCalendarContext.useActorRef();
+    const isExistingBooking = BookingCalendarContext.useSelector((snapshot) => snapshot.matches("view"));
 
     const isSubmitting =
         useMutationState({
@@ -16,7 +16,7 @@ export const ReservationFormActions = ({ submitDisabled }: { submitDisabled: boo
             },
         }).length > 0;
 
-    const onCancel = isExistingBooking ? () => onReservationEditing(false) : closeReservation;
+    const onCancel = () => calendarActor.send({ type: isExistingBooking ? "CANCEL_EDIT" : "CLOSE" });
     const submitLabel = isExistingBooking ? (isSubmitting ? "Saving" : "Save") : isSubmitting ? "Reserving" : "Reserve";
 
     return (

@@ -7,14 +7,14 @@ import { NewReservationButton } from "@/features/bookings/components/reservation
 import { ReservationEditorDialog } from "@/features/bookings/components/reservation/ReservationEditorDialog";
 import { BookingCalendarEventsProvider } from "@/features/bookings/contexts/BookingCalendarEventsContext";
 import { useBookingCalendarEvents } from "@/features/bookings/hooks/useCalendarEvents";
-import { BookingCalendarStoreProvider } from "@/features/bookings/stores/BookingCalendarStore";
+import { BookingCalendarContext } from "@/features/bookings/machines/booking-calendar.context";
 
 z.string().parse("1");
 
 export const BookingCalendarPage = () => (
-    <BookingCalendarStoreProvider>
+    <BookingCalendarContext.Provider>
         <BookingCalendarPageContent />
-    </BookingCalendarStoreProvider>
+    </BookingCalendarContext.Provider>
 );
 
 const BookingCalendarPageContent = () => {

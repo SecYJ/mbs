@@ -4,7 +4,7 @@ import { HeadContent, Outlet, createRootRouteWithContext } from "@tanstack/react
 
 import { DefaultError } from "@/components/DefaultError";
 import { NotFound } from "@/components/NotFound";
-import { PersistentClientStoreHydrator } from "@/stores/PersistentClientStoreHydrator";
+import { PreferencesProvider } from "@/stores/PreferencesProvider";
 
 type MyRouterContext = {
     queryClient: QueryClient;
@@ -12,12 +12,11 @@ type MyRouterContext = {
 
 function RootLayout() {
     return (
-        <>
+        <PreferencesProvider>
             <HeadContent />
-            <PersistentClientStoreHydrator />
             <Outlet />
             <ReactQueryDevtools buttonPosition="bottom-left" />
-        </>
+        </PreferencesProvider>
     );
 }
 
