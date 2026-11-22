@@ -7,7 +7,7 @@ import {
     ADMIN_BOOKING_SEARCH_DEFAULTS,
     adminBookingsSearchSchema,
 } from "@/features/admin/schema/bookings-search.schema";
-import { adminBookingQueries } from "@/features/admin/services/bookings/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const Route = createFileRoute("/admin/bookings")({
     validateSearch: adminBookingsSearchSchema,
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/admin/bookings")({
     },
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.query({ ...adminBookingQueries.list(deps), staleTime: "static" });
-        queryClient.query({ ...adminBookingQueries.stats(), staleTime: "static" });
+        queryClient.query({ ...adminQueries.bookings.list(deps), staleTime: "static" });
+        queryClient.query({ ...adminQueries.bookings.stats(), staleTime: "static" });
     },
     head: () => {
         return {

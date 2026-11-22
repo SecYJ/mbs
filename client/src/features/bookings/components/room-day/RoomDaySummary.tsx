@@ -2,7 +2,7 @@ import { formatDuration, intervalToDuration } from "date-fns";
 import { CalendarDays, Clock, MapPin, Users } from "lucide-react";
 import type { ReactNode } from "react";
 
-import type { BookingRoomResponse } from "@/features/bookings/services/booking-api.types";
+import type { BookingRoom } from "@/features/bookings/schemas/booking-api.schema";
 import { cn } from "@/lib/utils";
 
 export const RoomDaySummary = ({
@@ -14,7 +14,7 @@ export const RoomDaySummary = ({
     bookingCount: number;
     freeMinutes: number;
     hasLiveBooking: boolean;
-    room: Pick<BookingRoomResponse, "location" | "capacity">;
+    room: Pick<BookingRoom, "location" | "capacity">;
 }) => {
     return (
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

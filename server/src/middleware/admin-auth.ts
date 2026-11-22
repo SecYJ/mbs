@@ -3,7 +3,7 @@ import { APIError, createAuthMiddleware, getAuthoritativeSessionFromCtx } from "
 import { createAccessControl } from "better-auth/plugins/access";
 import { defaultStatements } from "better-auth/plugins/admin/access";
 
-// Better Auth's admin plugin exposes account endpoints under `/admin/*` (the BFF calls them through
+// Better Auth's admin plugin exposes account endpoints under `/admin/*` (the client calls them through
 // `/api/<version>/auth/admin/*`). Its built-in `adminAc` also allows setting any role, impersonating
 // users and deleting users, so this file narrows the permissions and adds the target-based rules.
 

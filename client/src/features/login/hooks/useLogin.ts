@@ -1,10 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useNavigate, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
+import { useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 
-import { signInFn } from "@/features/auth/services/sign-in";
+import { authQueries } from "@/features/auth/services/auth.queries";
+import { signIn } from "@/features/auth/services/sign-in";
 import { loginSchema } from "@/features/login/schema/login.schema";
 
 export const useLogin = () => {
@@ -17,14 +17,12 @@ export const useLogin = () => {
     });
 
     const navigate = useNavigate();
-    const router = useRouter();
-    const signIn = useServerFn(signInFn);
 
     const { mutate: submitLogin, isPending } = useMutation({
         mutationFn: signIn,
-        onSuccess: async () => {
-            await router.invalidate();
-            navigate({ to: "/bookings" });
+        onSuccess: async (_data, _values, _onMutateResult, context) => {
+            context.client.removeQueries(authQueries.session());
+            await navigate({ to: "/bookings" });
         },
         onError: (error) => {
             form.setError("root", {
@@ -35,7 +33,7 @@ export const useLogin = () => {
 
     const onSubmit = form.handleSubmit((values) => {
         form.clearErrors("root");
-        submitLogin({ data: values });
+        submitLogin(values);
     });
 
     return { form, onSubmit, isPending };

@@ -2,13 +2,13 @@
 
 This workspace owns authentication, application APIs, business rules, and runtime database operations.
 
-TanStack Start server functions in `client/` form the BFF: they validate input, forward cookies to Express, and preserve the types expected by the UI. They do not query the database. Migrations and seed scripts live here and use `DATABASE_URL`; the BFF does not need database credentials.
+The browser calls these APIs directly at the same origin: nginx (or the Vite dev server) proxies `/api/` to Express, so Better Auth session cookies need no CORS setup. The client's service functions parse each response with zod and never query the database. Migrations and seed scripts live here and use `DATABASE_URL`.
 
 The database schema has one source in [packages/shared](../packages/shared/README.md), imported through `@mbs/shared/db/schema`. Repos own queries; the shared package owns table definitions and opens no connections.
 
 ## Feature Structure
 
-Application features live under `src/modules/`. Keep their database operations and business rules in this workspace; client server functions forward requests to these APIs.
+Application features live under `src/modules/`. Keep their database operations and business rules in this workspace; the client's service functions call these APIs.
 
 Follow the [feature structure](./docs/feature-structure.md) and [database query conventions](./docs/database-queries.md) when changing existing features or migrating another feature into this workspace.
 
@@ -65,7 +65,7 @@ Environment variables (from the process environment; `pnpm dev` also reads `.env
 
 Password reset emails link to `${CLIENT_ORIGIN}/reset-password?token=<token>`. Reset links and tokens are never logged in production, and the request log records only the path.
 
-Behind nginx, the client's server functions forward `X-Forwarded-For` unchanged. Better Auth rate-limits by that address, trusting only loopback proxies. Code uses `APP_TIME_ZONE` from `@mbs/shared/time` rather than the process time zone.
+Behind nginx, `X-Forwarded-For` carries the browser's address. Better Auth rate-limits by that address, trusting only loopback proxies. Code uses `APP_TIME_ZONE` from `@mbs/shared/time` rather than the process time zone.
 
 ## Running
 

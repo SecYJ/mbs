@@ -11,7 +11,7 @@ import {
     startOfDay,
 } from "date-fns";
 
-import type { BookingCalendarEvent } from "@/features/bookings/services/queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import { parseRoomBookingDateKey } from "@/features/bookings/utils/date-formatter";
 
 type RoomBookingSlot = {

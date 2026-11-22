@@ -1,10 +1,10 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { getUserSession } from "@/features/auth/services/getUserSession";
+import { authQueries } from "@/features/auth/services/auth.queries";
 
 export const Route = createFileRoute("/")({
-    beforeLoad: async () => {
-        const userSession = await getUserSession();
+    beforeLoad: async ({ context: { queryClient } }) => {
+        const userSession = await queryClient.query({ ...authQueries.session(), staleTime: "static" });
 
         throw redirect({ to: userSession ? "/bookings" : "/login" });
     },

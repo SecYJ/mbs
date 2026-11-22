@@ -2,11 +2,11 @@
 
 This repository is a pnpm workspace:
 
-- `client/` contains the existing TanStack Start application.
+- `client/` contains the React single-page app (Vite + TanStack Router).
 - `server/` contains the Express backend.
 - `packages/shared/` contains the database schema and role definitions shared by the applications and database tools.
 
-TanStack Start server functions in `client/` act as a BFF that calls Express. Application database operations, business rules, migrations, and seed scripts live in `server/`. The shared package defines tables without opening a database connection.
+The client calls Express directly at `/api/...`; in development the Vite dev server proxies those requests to Express. Application database operations, business rules, migrations, and seed scripts live in `server/`. The shared package defines tables without opening a database connection.
 
 ## Development
 

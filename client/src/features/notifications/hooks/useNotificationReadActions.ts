@@ -1,18 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { produce } from "immer";
 
 import { type NotificationFilter } from "@/features/notifications/schemas/notificationSchema";
-import { markAllNotificationsReadFn, markNotificationReadFn } from "@/features/notifications/services/fns";
-import { notificationQueries, type NotificationsData } from "@/features/notifications/services/queries";
+import type { NotificationsData } from "@/features/notifications/services/get-notifications";
+import { markAllNotificationsRead } from "@/features/notifications/services/mark-all-notifications-read";
+import { markNotificationRead } from "@/features/notifications/services/mark-notification-read";
+import { notificationQueries } from "@/features/notifications/services/notifications.queries";
 
 export const useNotificationReadActions = (filter: NotificationFilter) => {
-    const markNotificationReadServer = useServerFn(markNotificationReadFn);
-    const markAllNotificationsReadServer = useServerFn(markAllNotificationsReadFn);
-
     const markNotificationReadMutation = useMutation({
-        mutationFn: markNotificationReadServer,
-        onMutate: async ({ data }, context) => {
+        mutationFn: markNotificationRead,
+        onMutate: async (notificationId, context) => {
             await context.client.cancelQueries(notificationQueries.list(filter));
 
             const previousNotifications = context.client.getQueryData(notificationQueries.list(filter).queryKey);
@@ -24,7 +22,7 @@ export const useNotificationReadActions = (filter: NotificationFilter) => {
                         draft.unreadCount -= 1;
 
                         const notification = draft.items.find((item) => {
-                            return item.id === data.notificationId;
+                            return item.id === notificationId;
                         });
 
                         if (notification) {
@@ -49,7 +47,7 @@ export const useNotificationReadActions = (filter: NotificationFilter) => {
     });
 
     const markAllNotificationsReadMutation = useMutation({
-        mutationFn: markAllNotificationsReadServer,
+        mutationFn: markAllNotificationsRead,
         onMutate: async (_variables, context) => {
             await context.client.cancelQueries({ queryKey: notificationQueries.all() });
 
@@ -83,10 +81,10 @@ export const useNotificationReadActions = (filter: NotificationFilter) => {
     });
 
     const markAsRead = (notificationId: string) => {
-        markNotificationReadMutation.mutate({ data: { notificationId } });
+        markNotificationReadMutation.mutate(notificationId);
     };
 
-    const markAllAsRead = () => markAllNotificationsReadMutation.mutate({ data: undefined });
+    const markAllAsRead = () => markAllNotificationsReadMutation.mutate();
 
     return {
         markAsRead,

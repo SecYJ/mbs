@@ -67,8 +67,8 @@ LoginForm
   -> useLogin
       -> react-hook-form and the login schema
       -> React Query mutation
-      -> TanStack server function
-      -> router invalidation and navigation
+      -> signIn service (ky → /api/v1/auth/sign-in/email)
+      -> session cache reset and navigation
 ```
 
 For your first component test, stop at the `useLogin` boundary. Give `LoginForm` a controlled replacement for that hook. This keeps the exercise focused on the form the user sees.

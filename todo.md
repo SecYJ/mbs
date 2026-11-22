@@ -188,7 +188,7 @@ Likely files:
 Implementation slices:
 
 - [ ] Add `user_preferences` table.
-- [ ] Add get/update preference server functions.
+- [ ] Add get/update preference API endpoints and client services.
 - [ ] Hydrate settings from the database.
 - [ ] Preserve localStorage as a migration/fallback path.
 

@@ -1,16 +1,19 @@
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowRight, RotateCcw } from "lucide-react";
 
-// Router-level fallback (router.tsx defaultErrorComponent): can render above any
+// Router-level fallback (the root route's errorComponent): can render above any
 // layout when a loader/render throws without a route-scoped errorComponent, so it
 // is a self-contained full-screen takeover rather than a content-area panel.
 export const DefaultError = ({ reset }: ErrorComponentProps) => {
     const router = useRouter();
+    const { reset: resetQueryErrors } = useQueryErrorResetBoundary();
     const year = new Date().getFullYear();
 
     // reset() clears the error boundary; invalidate() re-runs the failed
     // loaders so the retry actually refetches instead of replaying the error.
     const retry = () => {
+        resetQueryErrors();
         reset();
         router.invalidate();
     };

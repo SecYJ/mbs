@@ -6,8 +6,8 @@ import { AdminLayout } from "@/features/admin/components/AdminLayout";
 import { requireAdminUser } from "@/lib/session";
 
 export const Route = createFileRoute("/admin")({
-    beforeLoad: async () => {
-        const session = await requireAdminUser();
+    beforeLoad: async ({ context }) => {
+        const session = await requireAdminUser({ context });
 
         return { user: session.user };
     },

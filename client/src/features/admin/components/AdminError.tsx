@@ -1,12 +1,15 @@
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { RotateCcw, TriangleAlert } from "lucide-react";
 
 // Error fallback for admin pages; keeps the admin sidebar visible.
 export const AdminError = ({ error, reset }: ErrorComponentProps) => {
     const router = useRouter();
+    const { reset: resetQueryErrors } = useQueryErrorResetBoundary();
 
     // reset() clears the error boundary; invalidate() re-runs the failed loaders.
     const retry = () => {
+        resetQueryErrors();
         reset();
         router.invalidate();
     };

@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 import { useBookingCalendarActions } from "@/features/bookings/stores/BookingCalendarStore";
 import { cn } from "@/lib/utils";
 

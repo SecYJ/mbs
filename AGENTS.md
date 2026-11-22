@@ -13,7 +13,6 @@ pnpm knip
 pnpm -r typecheck
 pnpm lint --deny-warnings
 pnpm --filter @mbs/client test:run
-TEST_DATABASE_URL=<test-database-url> pnpm --filter @mbs/server test:run
 pnpm fmt:check
 ```
 

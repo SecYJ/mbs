@@ -4,7 +4,7 @@ import { createContext, use, useState, type ReactNode } from "react";
 import invariant from "tiny-invariant";
 import { createStore, useStore } from "zustand";
 
-import type { BookingCalendarEvent } from "@/features/bookings/services/queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 import type {
     ReservationDialogState,
     ReservationInitialDetails,

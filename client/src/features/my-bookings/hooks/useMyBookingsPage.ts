@@ -1,17 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useFormContext, useWatch } from "react-hook-form";
 
-import { cancelBookingFn, rsvpBookingInviteFn } from "@/features/bookings/services/fns";
-import {
-    invalidateBookingAttendanceQueries,
-    invalidateBookingQueries,
-} from "@/features/bookings/services/invalidation";
+import { cancelBooking } from "@/features/bookings/services/cancel-booking";
+import { rsvpBookingInvite } from "@/features/bookings/services/rsvp-booking-invite";
+import { invalidateBookingAttendanceQueries, invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 import type { BookingCancellationFormValues } from "@/features/my-bookings/components/MyBookingsFormProvider";
 
 export const useMyBookingsPage = () => {
-    const cancelBooking = useServerFn(cancelBookingFn);
-    const rsvpBookingInvite = useServerFn(rsvpBookingInviteFn);
     const cancellationForm = useFormContext<BookingCancellationFormValues>();
 
     const activeCancellationBookingId = useWatch({
@@ -22,14 +17,14 @@ export const useMyBookingsPage = () => {
     const cancelMutation = useMutation({
         mutationFn: cancelBooking,
         onSuccess: (_data, variables, _onMutateResult, context) => {
-            return invalidateBookingQueries(context.client, variables.data.bookingId);
+            return invalidateBookingQueries(context.client, variables.bookingId);
         },
     });
 
     const rsvpMutation = useMutation({
         mutationFn: rsvpBookingInvite,
         onSuccess: (_data, variables, _onMutateResult, context) => {
-            return invalidateBookingAttendanceQueries(context.client, variables.data.bookingId);
+            return invalidateBookingAttendanceQueries(context.client, variables.bookingId);
         },
     });
 
@@ -51,10 +46,8 @@ export const useMyBookingsPage = () => {
         cancellationForm.handleSubmit(({ reason }) => {
             cancelMutation.mutate(
                 {
-                    data: {
-                        bookingId,
-                        cancelReason: reason,
-                    },
+                    bookingId,
+                    cancelReason: reason,
                 },
                 {
                     onSuccess: () => clearCancellation(bookingId),

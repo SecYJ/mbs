@@ -7,8 +7,6 @@ const registerBaseSchema = z.object({
     confirmPassword: z.string().min(1, "Please confirm your passphrase"),
 });
 
-export const registerServerSchema = registerBaseSchema.omit({ confirmPassword: true });
-
 export const registerSchema = registerBaseSchema.refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
     message: "Passphrases do not match",

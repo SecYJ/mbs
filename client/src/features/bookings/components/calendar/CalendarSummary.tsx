@@ -1,12 +1,10 @@
 import { useSuspenseQueries } from "@tanstack/react-query";
 import { useSearch } from "@tanstack/react-router";
 
-import {
-    bookingCalendarQueries,
-    type BookingCalendarRoomCatalog,
-    type BookingCalendarRooms,
-    type CalendarSummary as CalendarSummaryData,
-} from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import type { BookingCalendarRoomCatalog } from "@/features/bookings/services/get-booking-room-catalog";
+import type { BookingCalendarRooms } from "@/features/bookings/services/get-booking-rooms";
+import type { BookingSummary } from "@/features/bookings/services/get-booking-summary";
 
 export const CalendarSummary = () => {
     const { capacity, equipment, location } = useSearch({ from: "/_bookings/bookings" });
@@ -15,7 +13,7 @@ export const CalendarSummary = () => {
         queries: [
             {
                 ...bookingCalendarQueries.summary(),
-                select: (data: CalendarSummaryData) => {
+                select: (data: BookingSummary) => {
                     return {
                         bookingCount: data.bookingCount,
                         liveBookingCount: data.liveBookingCount,

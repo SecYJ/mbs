@@ -10,7 +10,7 @@ import { NotificationNavigationMenu } from "@/features/notifications/components/
 import { requireAuthenticatedUser } from "@/lib/session";
 
 export const Route = createFileRoute("/_bookings")({
-    beforeLoad: async () => ({ session: await requireAuthenticatedUser() }),
+    beforeLoad: async ({ context }) => ({ session: await requireAuthenticatedUser({ context }) }),
     loader: ({ context }) => context.session,
     head: () => {
         return {

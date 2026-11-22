@@ -2,12 +2,12 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Building2, CalendarDays, TrendingUp } from "lucide-react";
 
 import { adminStatCardClasses } from "@/features/admin/admin-classes";
-import { adminBookingQueries } from "@/features/admin/services/bookings/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const AdminBookingStats = () => {
     const {
         data: { popularRoom, todayCount, weekCount },
-    } = useSuspenseQuery(adminBookingQueries.stats());
+    } = useSuspenseQuery(adminQueries.bookings.stats());
 
     return (
         <div className="mb-6 grid grid-cols-3 gap-4">

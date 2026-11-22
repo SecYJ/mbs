@@ -46,11 +46,11 @@ export const BookingRow = ({
     const meta = myBookingStatusMeta[booking.status];
     const responseMeta = attendanceStatus ? myBookingRsvpMeta[attendanceStatus] : null;
     const isConfirmingCancel = activeCancellationBookingId === booking.id;
-    const isCancellingBooking = cancelMutation.variables?.data.bookingId === booking.id && cancelMutation.isPending;
+    const isCancellingBooking = cancelMutation.variables?.bookingId === booking.id && cancelMutation.isPending;
     const cancelError =
-        isConfirmingCancel && cancelMutation.variables?.data.bookingId === booking.id ? cancelMutation.error : null;
-    const isResponding = rsvpMutation.variables?.data.bookingId === booking.id && rsvpMutation.isPending;
-    const rsvpError = rsvpMutation.variables?.data.bookingId === booking.id ? rsvpMutation.error : null;
+        isConfirmingCancel && cancelMutation.variables?.bookingId === booking.id ? cancelMutation.error : null;
+    const isResponding = rsvpMutation.variables?.bookingId === booking.id && rsvpMutation.isPending;
+    const rsvpError = rsvpMutation.variables?.bookingId === booking.id ? rsvpMutation.error : null;
     const cancelErrorMessage = cancelError instanceof Error ? cancelError.message : null;
     const rsvpMessage = rsvpError instanceof Error ? rsvpError.message : null;
 
@@ -163,7 +163,7 @@ export const BookingRow = ({
                 {canRespond && attendanceStatus !== "accepted" ? (
                     <button
                         type="button"
-                        onClick={() => rsvpMutation.mutate({ data: { bookingId: booking.id, status: "accepted" } })}
+                        onClick={() => rsvpMutation.mutate({ bookingId: booking.id, status: "accepted" })}
                         disabled={isResponding}
                         className="inline-flex min-h-9 cursor-pointer items-center gap-2 border border-(--signal)/40 bg-(--signal)/10 px-3 text-[0.62rem] font-semibold tracking-[0.22em] text-(--signal) uppercase transition-colors hover:border-(--signal) disabled:cursor-wait disabled:opacity-60"
                     >
@@ -174,7 +174,7 @@ export const BookingRow = ({
                 {canRespond && attendanceStatus !== "declined" ? (
                     <button
                         type="button"
-                        onClick={() => rsvpMutation.mutate({ data: { bookingId: booking.id, status: "declined" } })}
+                        onClick={() => rsvpMutation.mutate({ bookingId: booking.id, status: "declined" })}
                         disabled={isResponding}
                         className="inline-flex min-h-9 cursor-pointer items-center gap-2 border border-red-300/40 bg-red-500/10 px-3 text-[0.62rem] font-semibold tracking-[0.22em] text-red-100 uppercase transition-colors hover:border-red-200 hover:bg-red-500/20 disabled:cursor-wait disabled:opacity-60"
                     >

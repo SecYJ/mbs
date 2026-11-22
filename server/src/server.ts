@@ -40,7 +40,7 @@ const shutdown = (signal: NodeJS.Signals) => {
         process.exit(closeError ? 1 : 0);
     });
 
-    // Keep-alive connections from the BFF would otherwise hold close() open until they time out.
+    // Keep-alive connections from nginx would otherwise hold close() open until they time out.
     httpServer.closeIdleConnections();
 };
 

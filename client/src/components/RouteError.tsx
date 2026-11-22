@@ -1,3 +1,4 @@
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { RotateCcw, TriangleAlert } from "lucide-react";
 
@@ -5,9 +6,11 @@ import { RotateCcw, TriangleAlert } from "lucide-react";
 // usable while the content area shows the error.
 export const RouteError = ({ error, reset }: ErrorComponentProps) => {
     const router = useRouter();
+    const { reset: resetQueryErrors } = useQueryErrorResetBoundary();
 
     // reset() clears the error boundary; invalidate() re-runs the failed loaders.
     const retry = () => {
+        resetQueryErrors();
         reset();
         router.invalidate();
     };

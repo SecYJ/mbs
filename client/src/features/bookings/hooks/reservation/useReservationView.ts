@@ -1,12 +1,11 @@
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useImmer } from "use-immer";
 
 import { useBookingCalendarEventsContext } from "@/features/bookings/contexts/BookingCalendarEventsContext";
-import { cancelBookingFn } from "@/features/bookings/services/fns";
-import { invalidateBookingQueries } from "@/features/bookings/services/invalidation";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import { cancelBooking } from "@/features/bookings/services/cancel-booking";
 import type { ReservationViewState } from "@/features/bookings/types/reservation-editor.types";
+import { invalidateBookingQueries } from "@/features/bookings/utils/invalidation";
 
 type Props = {
     dialogState: ReservationViewState;
@@ -21,12 +20,10 @@ export const useReservationView = ({ dialogState, closeReservation }: Props) => 
 
     const calendarEvents = useBookingCalendarEventsContext();
 
-    const cancelBooking = useServerFn(cancelBookingFn);
-
     const cancelBookingMutation = useMutation({
         mutationFn: cancelBooking,
         onSuccess: async (_data, variables, _onMutateResult, context) => {
-            await invalidateBookingQueries(context.client, variables.data.bookingId);
+            await invalidateBookingQueries(context.client, variables.bookingId);
 
             closeReservation();
         },
@@ -58,7 +55,7 @@ export const useReservationView = ({ dialogState, closeReservation }: Props) => 
     const confirmCancelBooking = (cancelReason?: string) => {
         if (!eventBookingId || cancelBookingMutation.isPending) return;
 
-        cancelBookingMutation.mutate({ data: { bookingId: eventBookingId, cancelReason } });
+        cancelBookingMutation.mutate({ bookingId: eventBookingId, cancelReason });
     };
 
     const organizer = reservation.organizer || "Unknown";

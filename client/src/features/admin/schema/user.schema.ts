@@ -11,8 +11,6 @@ const userBaseSchema = z.object({
     role: userRoleSchema,
 });
 
-export const createUserServerSchema = userBaseSchema.omit({ confirmPassword: true });
-
 export const createUserSchema = userBaseSchema.refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
     message: "Passwords do not match",

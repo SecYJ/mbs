@@ -1,12 +1,10 @@
-import { createServerFn } from "@tanstack/react-start";
+import { apiClient } from "@/lib/api-client";
 
-import { loginSchema } from "@/features/login/schema/login.schema";
-import { getServerApiClient } from "@/lib/server-api-client";
+type SignInInput = {
+    email: string;
+    password: string;
+};
 
-export const signInFn = createServerFn({ method: "POST" })
-    .validator(loginSchema)
-    .handler(async ({ data }) => {
-        await getServerApiClient().post("auth/sign-in/email", {
-            json: data,
-        });
-    });
+export const signIn = async (input: SignInInput) => {
+    await apiClient.post("auth/sign-in/email", { json: input });
+};

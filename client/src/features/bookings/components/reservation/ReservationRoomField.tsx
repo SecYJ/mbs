@@ -4,7 +4,7 @@ import { useController, useFormContext } from "react-hook-form";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { ReservationFormValues } from "@/features/bookings/hooks/reservation/useReservationForm";
-import { bookingCalendarQueries } from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
 
 export const ReservationRoomField = () => {
     const { control } = useFormContext<ReservationFormValues>();

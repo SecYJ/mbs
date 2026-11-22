@@ -1,4 +1,4 @@
-import type { BookingCalendarEvent } from "@/features/bookings/services/queries";
+import type { BookingCalendarEvent } from "@/features/bookings/services/get-booking-events";
 
 export type ReservationInitialDetails = {
     roomId: string;

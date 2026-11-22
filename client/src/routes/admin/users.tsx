@@ -4,7 +4,7 @@ import { AdminError } from "@/features/admin/components/AdminError";
 import { AdminPending } from "@/features/admin/components/AdminPending";
 import { UsersPage } from "@/features/admin/pages/UsersPage";
 import { usersSearchDefaults, usersSearchSchema } from "@/features/admin/schema/users-search.schema";
-import { userQueries } from "@/features/admin/services/users/queries";
+import { adminQueries } from "@/features/admin/services/admin.queries";
 
 export const Route = createFileRoute("/admin/users")({
     validateSearch: usersSearchSchema,
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/admin/users")({
     },
     loaderDeps: (loaderDeps) => loaderDeps.search,
     loader: ({ context: { queryClient }, deps }) => {
-        queryClient.query({ ...userQueries.list(deps), staleTime: "static" });
+        queryClient.query({ ...adminQueries.users.list(deps), staleTime: "static" });
     },
     head: () => {
         return {

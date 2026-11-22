@@ -6,12 +6,10 @@ import { useDeferredValue } from "react";
 
 import { AvailabilityCalendar } from "@/features/bookings/components/calendar/AvailabilityCalendar";
 import { EmptyState } from "@/features/bookings/components/calendar/EmptyState";
-import {
-    bookingCalendarQueries,
-    type BookingCalendarData,
-    type BookingCalendarRoomCatalog,
-    type BookingCalendarRooms,
-} from "@/features/bookings/services/queries";
+import { bookingCalendarQueries } from "@/features/bookings/services/bookings.queries";
+import type { BookingCalendarData } from "@/features/bookings/services/get-booking-calendar-data";
+import type { BookingCalendarRoomCatalog } from "@/features/bookings/services/get-booking-room-catalog";
+import type { BookingCalendarRooms } from "@/features/bookings/services/get-booking-rooms";
 
 export const CalendarPanel = () => {
     const search = useSearch({ from: "/_bookings/bookings" });
