@@ -18,6 +18,7 @@
         "lint:fix": "oxlint --fix",
         "fmt": "oxfmt",
         "fmt:check": "oxfmt --check",
+        "verify": "pnpm fmt:check && pnpm knip && pnpm -r typecheck && pnpm lint --deny-warnings && pnpm test:run && pnpm build",
         "db:generate": "pnpm --filter @mbs/server db:generate",
         "db:migrate": "pnpm --filter @mbs/server db:migrate",
         "db:push": "pnpm --filter @mbs/server db:push",
@@ -39,7 +40,8 @@
         "simple-git-hooks": "^2.14.0"
     },
     "simple-git-hooks": {
-        "pre-commit": "corepack pnpm exec lint-staged"
+        "pre-commit": "corepack pnpm exec lint-staged",
+        "pre-push": "corepack pnpm verify"
     },
     "lint-staged": {
         "*": "oxfmt --write",

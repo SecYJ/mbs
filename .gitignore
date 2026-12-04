@@ -11,7 +11,9 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
-.claude
+.claude/*
+!.claude/settings.json
+!.claude/scripts/
 client-stats.html
 
 # Playwright

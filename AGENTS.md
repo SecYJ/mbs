@@ -6,15 +6,7 @@
 
 ## Verification
 
-Run these commands from the repository root to verify changes. Verification succeeds only when everything passes with no errors, warnings, failed or skipped tests, or unused code.
-
-```bash
-pnpm knip
-pnpm -r typecheck
-pnpm lint --deny-warnings
-pnpm --filter @mbs/client test:run
-pnpm fmt:check
-```
+Run `pnpm verify` from the repository root. It must pass with no errors, warnings, failed or skipped tests, or unused code.
 
 ## Latest Information
 
