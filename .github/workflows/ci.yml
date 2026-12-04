@@ -19,4 +19,16 @@ jobs:
 
             - run: pnpm ci
 
+            - run: pnpm fmt:check
+
+            - run: pnpm knip
+
+            - run: pnpm -r typecheck
+
+            - run: pnpm lint --deny-warnings
+
+            - run: pnpm --filter @mbs/client exec playwright install --with-deps chromium
+
+            - run: pnpm --filter @mbs/client test:run
+
             - run: pnpm build
