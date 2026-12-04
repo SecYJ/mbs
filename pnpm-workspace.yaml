@@ -7,8 +7,8 @@ minimumReleaseAge: 10080
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 10080
 catalog:
-    vite: ^8.3.8
-    vitest: ^5.1.0
+    vite: ^8.4.0
+    vitest: ^5.1.2
 overrides:
     vitest: "catalog:"
 peerDependencyRules:

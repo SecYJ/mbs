@@ -87,7 +87,7 @@ const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 const fromAddress = env.RESEND_FROM_EMAIL ?? "Meridian <onboarding@resend.dev>";
 
 // The database is a parameter so tests can run the real configuration against an in-memory adapter.
-export const createAuth = (database: BetterAuthOptions["database"]) => {
+const createAuth = (database: BetterAuthOptions["database"]) => {
     return betterAuth({
         baseURL: env.SERVER_ORIGIN,
         basePath: `/api/${env.API_VERSION}/auth/`,
