@@ -41,7 +41,7 @@
     },
     "simple-git-hooks": {
         "pre-commit": "corepack pnpm exec lint-staged",
-        "pre-push": "corepack pnpm verify"
+        "pre-push": "pnpm verify"
     },
     "lint-staged": {
         "*": "oxfmt --write",
